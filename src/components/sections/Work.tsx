@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Expand } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { workItems } from "@/data/site";
+import { WorkLightbox } from "./WorkLightbox";
 import styles from "./Work.module.css";
 
 const sizes: Record<string, string> = {
@@ -12,6 +16,8 @@ const sizes: Record<string, string> = {
 };
 
 export function Work() {
+  const [open, setOpen] = useState<number | null>(null);
+  const items = workItems.map((w) => ({ src: w.photo.src, alt: w.photo.alt, title: w.title, category: w.category }));
   return (
     <section id="work" className={`section ${styles.work}`} aria-labelledby="work-title">
       <div className="container">
@@ -41,19 +47,26 @@ export function Work() {
               variant="scale"
             >
               <figure className={styles.figure}>
+                <button
+                  type="button"
+                  className={styles.open}
+                  onClick={() => setOpen(i)}
+                  aria-label={`View ${item.title} photo`}
+                />
                 <Image src={item.photo.src} alt={item.photo.alt} fill sizes={sizes[item.layout]} className={styles.img} />
                 <figcaption className={styles.caption}>
                   <span className={styles.category}>{item.category}</span>
                   <span className={styles.title}>{item.title}</span>
                 </figcaption>
                 <span className={styles.badge} aria-hidden="true">
-                  <ArrowUpRight size={18} />
+                  <Expand size={17} />
                 </span>
               </figure>
             </Reveal>
           ))}
         </ul>
       </div>
+      <WorkLightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </section>
   );
 }

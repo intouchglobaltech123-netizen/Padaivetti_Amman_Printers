@@ -198,3 +198,27 @@
     height: 18px;
   }
 }
+
+/* no arrows: the whole card stays clickable through an invisible link */
+.card .link {
+  position: absolute;
+  inset: 0;
+  grid-area: auto;
+  border-radius: inherit;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+}
+
+.link svg {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas:
+      "icon title"
+      "icon text";
+  }
+}

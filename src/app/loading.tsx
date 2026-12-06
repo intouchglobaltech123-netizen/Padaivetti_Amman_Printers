@@ -7,7 +7,7 @@ export default function Loading() {
     <div className={styles.screen} role="status" aria-live="polite">
       <div className={styles.mark}>
         <span className={styles.ring} aria-hidden="true" />
-        <Image src="/images/pa-logo.png" alt="" width={512} height={448} className={styles.logo} priority />
+        <Image src="/images/pa-logo.png" alt="" width={512} height={448} className={styles.logo} loading="eager" />
       </div>
       <p className={styles.name}>PA Printers</p>
       <p className={styles.tag}>Your ideas, perfectly printed</p>

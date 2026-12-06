@@ -1,4 +1,4 @@
-import { ArrowRight, Flower2, IdCard, Mails, Newspaper, Package, Printer, Receipt, Sticker, type LucideIcon } from "lucide-react";
+import { Flower2, IdCard, Mails, Newspaper, Package, Printer, Receipt, Sticker, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services, type ServiceIcon } from "@/data/site";
@@ -41,8 +41,7 @@ export function Services() {
                 <h3 className={styles.title}>{service.title}</h3>
                 <p className={styles.text}>{service.description}</p>
                 <EnquireLink service={service.formValue} className={styles.link}>
-                  Enquire now <ArrowRight size={16} aria-hidden="true" />
-                  <span className="sr-only"> about {service.title}</span>
+                  <span className="sr-only">Enquire about {service.title}</span>
                 </EnquireLink>
               </Reveal>
             );
