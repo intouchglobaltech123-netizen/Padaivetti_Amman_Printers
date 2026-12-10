@@ -1,6 +1,10 @@
+"use client";
+
 import { Fragment } from "react";
-import { ArrowRight } from "lucide-react";
-import { HeroVisual } from "./HeroVisual";
+import { ArrowRight, Phone } from "lucide-react";
+import { business } from "@/data/site";
+import { HeroPhotoScene } from "./HeroPhotoScene";
+import { useHeroScroll } from "./HeroScroll";
 import styles from "./Hero.module.css";
 
 const leadWords = ["Print", "that", "makes", "your", "brand"];
@@ -11,6 +15,13 @@ const capabilities = [
   { label: "Custom Print Solutions", suffix: "" },
 ];
 
+/** The three scroll stages, shown as a small progress rail under the copy */
+const steps = [
+  { label: "Print", a: 0, b: 0.3 },
+  { label: "Gifts", a: 0.3, b: 0.68 },
+  { label: "Grow", a: 0.68, b: 1 },
+];
+
 function Word({ children, index }: { children: string; index: number }) {
   return (
     <span className={styles.word} style={{ "--i": index } as React.CSSProperties}>
@@ -19,57 +30,155 @@ function Word({ children, index }: { children: string; index: number }) {
   );
 }
 
-export function Hero() {
+function Rise({ children, k }: { children: React.ReactNode; k: number }) {
   return (
-    <section className={styles.hero} id="top" aria-labelledby="hero-title">
+    <span className={styles.rise} style={{ "--k": k } as React.CSSProperties}>
+      {children}
+    </span>
+  );
+}
+
+export function Hero({ id = "top" }: { id?: string }) {
+  const { active, stage, goToStage } = useHeroScroll();
+  const current = active ? stage : 0;
+  const pos = (i: number) => (i === current ? "current" : i < current ? "past" : "next");
+  const hidden = (i: number) => i !== current;
+
+  return (
+    <section className={styles.hero} id={id} aria-labelledby={`${id}-title`}>
       <div className={styles.halftone} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={`eyebrow ${styles.eyebrow}`}>Est. 2025 · Your ideas, perfectly printed</p>
+          <div className={styles.stack}>
+            {/* 1 · Print */}
+            <div className={styles.slide} data-pos={pos(0)} aria-hidden={hidden(0)} inert={hidden(0) || undefined}>
+              <p className={`eyebrow ${styles.eyebrow}`}>Est. 2025 · Your ideas, perfectly printed</p>
 
-          <h1 id="hero-title" className={styles.title}>
-            {leadWords.map((word, i) => (
-              <Fragment key={word}>
-                <Word index={i}>{word}</Word>{" "}
-              </Fragment>
-            ))}
-            <span className={styles.highlight}>
-              <Word index={5}>stand</Word> <Word index={6}>out.</Word>
-              <svg className={styles.underline} viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 13 C 70 5, 160 3, 296 8" pathLength={1} />
-              </svg>
-            </span>
-          </h1>
+              <h1 id={`${id}-title`} className={styles.title}>
+                {leadWords.map((word, i) => (
+                  <Fragment key={word}>
+                    <Word index={i}>{word}</Word>{" "}
+                  </Fragment>
+                ))}
+                <span className={styles.highlight}>
+                  <Word index={5}>stand</Word> <Word index={6}>out.</Word>
+                  <svg className={styles.underline} viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M4 13 C 70 5, 160 3, 296 8" pathLength={1} />
+                  </svg>
+                </span>
+              </h1>
 
-          <p className={styles.lead}>
-            Quality printing, fast and friendly.
-            <span className={styles.leadMore}>
-              {" "}
-              From visiting cards to branded diaries, we deliver precise colour, high-resolution output and consistent
-              quality on every job.
-            </span>
-          </p>
+              <p className={styles.lead}>
+                Quality printing, fast and friendly.
+                <span className={styles.leadMore}>
+                  {" "}
+                  From visiting cards to branded diaries, we deliver precise colour, high-resolution output and
+                  consistent quality on every job.
+                </span>
+              </p>
 
-          <div className={styles.actions}>
-            <a href="#work" className="btn btn-primary">
-              Explore Our Work <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a href="#order" className="btn btn-outline">
-              Start an Order <ArrowRight size={18} aria-hidden="true" />
-            </a>
+              <div className={styles.actions}>
+                <a href="#work" className="btn btn-primary">
+                  Explore Our Work <ArrowRight size={18} aria-hidden="true" />
+                </a>
+                <a href="#order" className="btn btn-outline">
+                  Start an Order <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+
+              <ul className={styles.capabilities} aria-label="What we offer">
+                {capabilities.map((c) => (
+                  <li key={c.label}>
+                    {c.label}
+                    {c.suffix && <span className={styles.suffix}>{c.suffix}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 2 · Diaries & gifts */}
+            <div className={styles.slide} data-pos={pos(1)} aria-hidden={hidden(1)} inert={hidden(1) || undefined}>
+              <p className={`eyebrow ${styles.eyebrowStatic}`}>
+                <Rise k={0}>Undated diaries · Corporate gifts</Rise>
+              </p>
+              <h2 className={styles.title}>
+                <Rise k={1}>Gifts that carry</Rise>{" "}
+                <Rise k={2}>
+                  <span className={styles.red}>your logo.</span>
+                </Rise>
+              </h2>
+              <p className={styles.leadStatic}>
+                <Rise k={3}>Diaries valid 2027–2029, with branded pens and keychains.</Rise>
+              </p>
+              <div className={styles.actionsStatic}>
+                <Rise k={4}>
+                  <a href="#diaries" className="btn btn-primary">
+                    See the Diaries <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                </Rise>
+                <Rise k={5}>
+                  <a href="#order" className="btn btn-outline">
+                    Start an Order <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                </Rise>
+              </div>
+            </div>
+
+            {/* 3 · Grow */}
+            <div className={styles.slide} data-pos={pos(2)} aria-hidden={hidden(2)} inert={hidden(2) || undefined}>
+              <p className={`eyebrow ${styles.eyebrowStatic}`}>
+                <Rise k={0}>Cards · Bill books · Stickers</Rise>
+              </p>
+              <h2 className={`${styles.title} ${styles.grow}`}>
+                <Rise k={1}>Design.</Rise> <Rise k={2}>Print.</Rise>{" "}
+                <Rise k={3}>Brand.</Rise> <Rise k={4}>Grow.</Rise>
+              </h2>
+              <p className={styles.leadStatic}>
+                <Rise k={5}>Open {business.hoursShort} in Erode.</Rise>
+              </p>
+              <div className={styles.actionsStatic}>
+                <Rise k={6}>
+                  <a href="#order" className="btn btn-primary">
+                    Get a Quote <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                </Rise>
+                <Rise k={7}>
+                  <a href={`tel:${business.phoneE164}`} className="btn btn-outline">
+                    <Phone size={17} aria-hidden="true" /> Call<span className={styles.callNumber}> {business.phoneDisplay}</span>
+                  </a>
+                </Rise>
+              </div>
+            </div>
           </div>
 
-          <ul className={styles.capabilities} aria-label="What we offer">
-            {capabilities.map((c) => (
-              <li key={c.label}>
-                {c.label}
-                {c.suffix && <span className={styles.suffix}>{c.suffix}</span>}
-              </li>
-            ))}
-          </ul>
+          {active && (
+            <nav className={styles.rail} aria-label="Hero stages">
+              {steps.map(({ label, a, b }, i) => (
+                <button
+                  key={label}
+                  style={{ "--a": a, "--b": b } as React.CSSProperties}
+                  type="button"
+                  className={styles.railStep}
+                  data-state={i < current ? "done" : i === current ? "current" : "todo"}
+                  aria-current={i === current ? "step" : undefined}
+                  onClick={() => goToStage(i)}
+                >
+                  <span className={styles.railBar}>
+                    <span />
+                  </span>
+                  <span className={styles.railLabel}>
+                    0{i + 1} <b>{label}</b>
+                  </span>
+                </button>
+              ))}
+              <span className={styles.scrollHint} aria-hidden="true">
+                Scroll
+              </span>
+            </nav>
+          )}
         </div>
 
-        <HeroVisual />
+        <HeroPhotoScene />
       </div>
     </section>
   );

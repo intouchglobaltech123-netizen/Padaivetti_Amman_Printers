@@ -410,3 +410,240 @@
 .capabilities {
   display: none !important;
 }
+
+/* ── Scroll stages ─────────────────────────────────────────── */
+.stack {
+  display: grid;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  align-self: center;
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.75s var(--ease),
+    filter 0.55s var(--ease),
+    visibility 0s linear 0s;
+}
+
+.slide[data-pos="past"],
+.slide[data-pos="next"] {
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.6s var(--ease),
+    filter 0.45s var(--ease),
+    visibility 0s linear 0.6s;
+}
+
+.slide[data-pos="past"] {
+  transform: translate3d(0, -42px, 0) scale(0.98);
+}
+
+.slide[data-pos="next"] {
+  transform: translate3d(0, 42px, 0) scale(0.98);
+}
+
+/* words of stages 2 and 3 rise in one after another */
+.rise {
+  display: inline-block;
+}
+
+.slide[data-pos="current"] .rise {
+  animation: riseIn 0.85s var(--ease) both;
+  animation-delay: calc(0.12s + var(--k) * 0.07s);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+    filter: blur(4px);
+  }
+}
+
+.eyebrowStatic {
+  display: flex;
+  text-align: left;
+}
+
+.red {
+  color: var(--red);
+}
+
+.grow .rise:nth-child(1) { color: var(--navy); }
+.grow .rise:nth-child(2) { color: var(--red); }
+.grow .rise:nth-child(3) { color: var(--teal, #1596b5); }
+.grow .rise:nth-child(4) { color: var(--gold-deep, #b8932f); }
+
+.leadStatic {
+  margin-top: 26px;
+  max-width: 34rem;
+  font-size: clamp(16.5px, 1.3vw, 18.5px);
+  line-height: 1.7;
+  color: var(--text);
+  text-align: left;
+}
+
+.actionsStatic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+/* progress rail: 01 Print · 02 Gifts · 03 Grow */
+.rail {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  margin-top: clamp(22px, 4svh, 44px);
+  max-width: 420px;
+  animation: fadeUp 0.9s var(--ease) 0.9s both;
+}
+
+.railStep {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--muted, #6b7488);
+}
+
+.railBar {
+  position: relative;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(7, 28, 67, 0.12);
+  overflow: hidden;
+}
+
+.railBar > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform-origin: left;
+  transform: scaleX(clamp(0, calc((var(--p, 0) - var(--a)) / (var(--b) - var(--a))), 1));
+}
+
+.railLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.railLabel b {
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+.railStep[data-state="current"],
+.railStep[data-state="done"] {
+  color: var(--navy);
+}
+
+.railStep[data-state="current"] .railLabel b {
+  color: var(--red);
+}
+
+.railStep:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.scrollHint {
+  position: absolute;
+  right: -64px;
+  top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  opacity: calc(1 - var(--p, 0) * 12);
+  animation: hintBob 1.6s ease-in-out infinite;
+}
+
+.scrollHint::after {
+  content: "↓";
+  margin-left: 6px;
+}
+
+@keyframes hintBob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 860px) {
+  .scrollHint {
+    display: none;
+  }
+  .rail {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .leadStatic {
+    margin-top: 12px;
+    font-size: 15.5px;
+  }
+  .actionsStatic {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .actionsStatic .rise {
+    flex: 1 1 0;
+  }
+  .actionsStatic :global(.btn) {
+    width: 100%;
+    --btn-h: 46px;
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .slide {
+    align-self: start;
+  }
+  .callNumber {
+    display: none;
+  }
+  .rail {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .railLabel {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* subtle depth while scrolling */
+.halftone {
+  translate: 0 calc(var(--p, 0) * -60px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide[data-pos="past"],
+  .slide[data-pos="next"] {
+    transition: none;
+    transform: none;
+    filter: none;
+  }
+  .slide[data-pos="current"] .rise,
+  .scrollHint {
+    animation: none;
+  }
+}

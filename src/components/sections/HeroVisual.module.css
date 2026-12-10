@@ -495,3 +495,15 @@
     min-height: min(clamp(540px, 48vw, 680px), calc(100svh - 134px - 100px));
   }
 }
+
+/* scroll-driven depth: the diary drifts and tilts a touch as the stages play */
+.stage {
+  translate: 0 calc(var(--p, 0) * -18px);
+  rotate: calc(var(--p, 0) * -2.5deg);
+  scale: calc(1 + var(--p, 0) * 0.04);
+  transition: translate 0.2s linear, rotate 0.2s linear, scale 0.2s linear;
+}
+
+.bands {
+  translate: calc(var(--p, 0) * 36px) calc(var(--p, 0) * 10px);
+}
