@@ -329,7 +329,7 @@ export function HeroPhotoScene() {
                     className={styles.print}
                     style={{ width: p.w, height: p.h, marginLeft: -p.w / 2, marginTop: -p.h / 2 }}
                   >
-                    <Image src={p.src} alt="" fill sizes={`${Math.round(p.w * 1.6)}px`} className={styles.img} />
+                    <Image src={p.src} alt="" fill sizes={`${Math.round(p.w * 1.6)}px`} className={styles.img} loading="eager" />
                     <span className={styles.sheen} />
                     {p.tag && <span className={styles.tag}>{p.tag}</span>}
                   </div>
@@ -339,7 +339,7 @@ export function HeroPhotoScene() {
               {/* PA Printers seal sticker */}
               <div className={styles.obj} ref={set("seal")}>
                 <div className={styles.seal}>
-                  <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" />
+                  <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" loading="eager" />
                   <span>Quality · Fast · Friendly</span>
                 </div>
               </div>
