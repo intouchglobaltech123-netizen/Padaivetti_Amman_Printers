@@ -15,6 +15,16 @@ const capabilities = [
   { label: "Custom Print Solutions", suffix: "" },
 ];
 
+/** Gold guilloche rosette, drawn once as an image so it costs nothing to animate */
+const ring = (n: number, rx: number, ry: number, step: number) =>
+  Array.from({ length: n }, (_, i) => `<ellipse rx='${rx}' ry='${ry}' transform='rotate(${i * step})'/>`).join("");
+const GUILLOCHE = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-300 -300 600 600' width='1200' height='1200'>` +
+    `<g fill='none' stroke='rgb(176,140,52)' stroke-width='.7'>` +
+    `<g stroke-opacity='.32'>${ring(36, 282, 118, 5)}${ring(30, 168, 64, 6)}</g>` +
+    `<g stroke-opacity='.5'><circle r='296'/><circle r='290'/></g></g></svg>`,
+)}")`;
+
 /** The three scroll stages, shown as a small progress rail under the copy */
 const steps = [
   { label: "Print", a: 0, b: 0.3 },
@@ -46,6 +56,13 @@ export function Hero({ id = "top" }: { id?: string }) {
 
   return (
     <section className={styles.hero} id={id} aria-labelledby={`${id}-title`}>
+      <div className={styles.lux} aria-hidden="true">
+        <span className={styles.luxTint} data-t="1" />
+        <span className={styles.luxTint} data-t="2" />
+        <span className={styles.luxTint} data-t="3" />
+        <span className={styles.guilloche} style={{ "--g": GUILLOCHE } as React.CSSProperties} />
+        <span className={styles.grain} />
+      </div>
       <div className={styles.halftone} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>

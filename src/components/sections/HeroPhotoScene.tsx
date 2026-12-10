@@ -228,11 +228,16 @@ export function HeroPhotoScene() {
     let raf = 0;
     let started = false;
 
-    const render = () => {
+    let last = 0;
+    const render = (time: number) => {
       raf = 0;
-      const k = reduce ? 1 : started ? 0.12 : 0.045;
+      // time-based easing: feels the same at 30, 60 or 120 frames a second
+      const dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60;
+      last = time;
+      const k = reduce ? 1 : 1 - Math.exp(-dt / (started ? 0.13 : 0.36));
+      const kt = 1 - Math.exp(-dt / 0.2);
       now += (target - now) * k;
-      tiltNow = { x: tiltNow.x + (tilt.x - tiltNow.x) * 0.08, y: tiltNow.y + (tilt.y - tiltNow.y) * 0.08 };
+      tiltNow = { x: tiltNow.x + (tilt.x - tiltNow.x) * kt, y: tiltNow.y + (tilt.y - tiltNow.y) * kt };
       if (Math.abs(target - now) < 0.0006) {
         now = target;
         started = true;
@@ -255,6 +260,7 @@ export function HeroPhotoScene() {
       const moving =
         Math.abs(target - now) > 0.0006 || Math.abs(tilt.x - tiltNow.x) > 0.002 || Math.abs(tilt.y - tiltNow.y) > 0.002;
       if (moving) raf = requestAnimationFrame(render);
+      else last = 0;
     };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(render);
@@ -319,6 +325,14 @@ export function HeroPhotoScene() {
         ))}
       </svg>
 
+      <div className={styles.numerals} aria-hidden="true">
+        {["01", "02", "03"].map((n, i) => (
+          <span key={n} data-on={i === current}>
+            {n}
+          </span>
+        ))}
+      </div>
+
       <div className={styles.sceneBox} ref={box} aria-hidden="true">
         <div className={styles.viewport}>
           <div className={styles.float}>
@@ -329,7 +343,7 @@ export function HeroPhotoScene() {
                     className={styles.print}
                     style={{ width: p.w, height: p.h, marginLeft: -p.w / 2, marginTop: -p.h / 2 }}
                   >
-                    <Image src={p.src} alt="" fill sizes={`${Math.round(p.w * 1.6)}px`} className={styles.img} />
+                    <Image src={p.src} alt="" fill sizes={`${Math.round(p.w * 1.6)}px`} className={styles.img} loading="eager" />
                     <span className={styles.sheen} />
                     {p.tag && <span className={styles.tag}>{p.tag}</span>}
                   </div>
@@ -339,7 +353,7 @@ export function HeroPhotoScene() {
               {/* PA Printers seal sticker */}
               <div className={styles.obj} ref={set("seal")}>
                 <div className={styles.seal}>
-                  <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" />
+                  <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" loading="eager" />
                   <span>Quality · Fast · Friendly</span>
                 </div>
               </div>

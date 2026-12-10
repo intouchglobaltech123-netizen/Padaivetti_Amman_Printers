@@ -12,7 +12,7 @@
   flex-direction: column;
   height: calc(100svh - var(--header-h));
   overflow: clip;
-  background: var(--white);
+  background: #fbf8f1;
 }
 
 .sticky > :first-child {

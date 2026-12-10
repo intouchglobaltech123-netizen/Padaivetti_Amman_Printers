@@ -1,7 +1,127 @@
 .hero {
+  --ivory: #fbf8f1;
   position: relative;
   overflow: clip;
-  background: var(--white);
+  isolation: isolate;
+  background: var(--ivory);
+}
+
+/* ── Luxury backdrop ───────────────────────────────────────────
+   Warm ivory paper, pearl light from the top right, a gold guilloche
+   rosette (the engraving used on fine stationery and banknotes) and a
+   soft ambient light whose colour follows the scroll stage:
+   teal for Print, champagne for Gifts, rose for Grow. */
+.lux {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 95% at 100% 0%, #edf1f8 0%, rgba(237, 241, 248, 0) 55%),
+    radial-gradient(85% 80% at 0% 100%, #f4ead4 0%, rgba(244, 234, 212, 0) 62%),
+    linear-gradient(180deg, #fdfbf6 0%, #f6f0e3 100%);
+}
+
+/* thin gold rule along the bottom edge */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(214, 180, 92, 0), rgba(214, 180, 92, 0.75) 30%, rgba(214, 180, 92, 0.75) 70%, rgba(214, 180, 92, 0));
+  pointer-events: none;
+}
+
+.luxTint {
+  --c: 0;
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  width: min(1100px, 82vw);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  opacity: max(0, 1 - max(var(--p, 0) - var(--c), var(--c) - var(--p, 0)) * 2.4);
+  transition: opacity 0.4s linear;
+}
+
+.luxTint[data-t="1"] {
+  --c: 0;
+  background: radial-gradient(closest-side, rgba(21, 150, 181, 0.2), rgba(7, 28, 67, 0.06) 55%, rgba(7, 28, 67, 0) 100%);
+}
+
+.luxTint[data-t="2"] {
+  --c: 0.5;
+  background: radial-gradient(closest-side, rgba(214, 180, 92, 0.38), rgba(214, 180, 92, 0.1) 55%, rgba(214, 180, 92, 0) 100%);
+}
+
+.luxTint[data-t="3"] {
+  --c: 1;
+  background: radial-gradient(closest-side, rgba(209, 13, 37, 0.13), rgba(214, 180, 92, 0.1) 55%, rgba(214, 180, 92, 0) 100%);
+}
+
+.guilloche {
+  position: absolute;
+  top: 50%;
+  right: max(-8%, calc((100% - var(--container)) / 2 - 160px));
+  width: min(86svh, 780px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  rotate: calc(var(--p, 0) * 40deg);
+  opacity: 0;
+  will-change: rotate;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, rgba(0, 0, 0, 0.25) 88%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, rgba(0, 0, 0, 0.25) 88%, transparent 100%);
+  animation: luxIn 2.2s var(--ease) 0.3s forwards;
+}
+
+.guilloche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--g) center / contain no-repeat;
+  will-change: transform;
+  animation: spin 240s linear infinite;
+}
+
+/* fine paper grain */
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes luxIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .luxTint {
+    top: auto;
+    bottom: -20%;
+    right: 50%;
+    width: 140vw;
+    translate: 50% 0;
+  }
+  .guilloche {
+    top: auto;
+    bottom: -4%;
+    right: 50%;
+    width: min(118vw, 560px);
+    translate: 50% 0;
+  }
 }
 
 /* Fine halftone dot screen, a quiet nod to offset printing */
@@ -11,7 +131,7 @@
   left: 0;
   width: min(62%, 820px);
   height: 92%;
-  background-image: radial-gradient(rgba(7, 28, 67, 0.13) 1.1px, transparent 1.6px);
+  background-image: radial-gradient(rgba(150, 116, 40, 0.26) 1.1px, transparent 1.6px);
   background-size: 15px 15px;
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 0% 0%, #000 0%, transparent 72%);
   mask-image: radial-gradient(ellipse 70% 70% at 0% 0%, #000 0%, transparent 72%);
@@ -635,6 +755,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .guilloche::before {
+    animation: none;
+  }
   .slide,
   .slide[data-pos="past"],
   .slide[data-pos="next"] {
