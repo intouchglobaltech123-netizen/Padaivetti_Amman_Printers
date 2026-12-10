@@ -4,6 +4,12 @@ import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
+import { HeroCompare } from "./HeroCompare";
+import { HeroDeck } from "./HeroDeck";
+import { HeroMosaic } from "./HeroMosaic";
+import { HeroProcess } from "./HeroProcess";
+import { HeroQuote } from "./HeroQuote";
+import { HeroStats } from "./HeroStats";
 import { HeroDesk } from "./HeroDesk";
 import { HeroDiagonal } from "./HeroDiagonal";
 import { HeroFoil } from "./HeroFoil";
@@ -81,6 +87,36 @@ export const heroDesigns = {
     name: "Dark gold foil",
     description: "A moody film behind a shimmering gold-foil headline and proof corner marks.",
     Component: HeroFoil,
+  },
+  quote: {
+    name: "Quick quote",
+    description: "Press film behind the headline and a 3-field quote card that opens WhatsApp with the message ready.",
+    Component: HeroQuote,
+  },
+  deck: {
+    name: "Card deck",
+    description: "Real jobs stacked like a deck of cards that deals itself, with arrows to flip through.",
+    Component: HeroDeck,
+  },
+  compare: {
+    name: "Idea → print slider",
+    description: "Drag a handle to turn a pencil sketch into the finished printed card.",
+    Component: HeroCompare,
+  },
+  stats: {
+    name: "Big numbers",
+    description: "A giant outlined 2025 behind the headline, with stats that count up.",
+    Component: HeroStats,
+  },
+  process: {
+    name: "Four steps",
+    description: "The whole ordering journey (message, proof, print, deliver) animating across the first screen.",
+    Component: HeroProcess,
+  },
+  mosaic: {
+    name: "Mosaic wall",
+    description: "All three films and real jobs fill a tilted wall behind a frosted navy card.",
+    Component: HeroMosaic,
   },
   "scroll-video": {
     name: "Scroll stages + framed press film",

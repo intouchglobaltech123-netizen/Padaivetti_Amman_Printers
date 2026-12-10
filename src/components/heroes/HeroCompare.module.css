@@ -1,0 +1,159 @@
+.hero {
+  background: linear-gradient(180deg, #f7f8fb, #eef1f7);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 52px;
+  height: 100%;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(2.3rem, 4.2vw, 3.7rem);
+}
+
+.title span {
+  display: block;
+}
+
+.lead {
+  margin: 16px 0 26px;
+  color: var(--text);
+  text-align: left;
+}
+
+.compare {
+  --pct: 55%;
+  position: relative;
+  aspect-ratio: 560 / 380;
+  border: 10px solid #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 70px -36px rgba(7, 28, 67, 0.55);
+  user-select: none;
+}
+
+.after,
+.before {
+  position: absolute;
+  inset: 0;
+}
+
+.after {
+  background: #dcdedf;
+}
+
+.after img {
+  object-fit: contain;
+}
+
+.before {
+  clip-path: inset(0 calc(100% - var(--pct)) 0 0);
+}
+
+.before svg {
+  width: 100%;
+  height: 100%;
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  padding: 6px 11px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badgeBefore {
+  left: 14px;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.badgeAfter {
+  right: 14px;
+  color: #fff;
+  background: var(--red);
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pct);
+  width: 0;
+  pointer-events: none;
+}
+
+.handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(7, 28, 67, 0.15);
+}
+
+.handle svg {
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 14px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--navy);
+  box-shadow: 0 8px 18px -6px rgba(7, 28, 67, 0.6);
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.range:focus-visible + .note {
+  outline: 2px solid var(--gold);
+}
+
+.note {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 28px 36px;
+  }
+  .note {
+    display: none;
+  }
+}

@@ -1,0 +1,144 @@
+.hero {
+  background:
+    radial-gradient(circle at 78% 40%, rgba(214, 180, 92, 0.22), transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(21, 150, 181, 0.14), transparent 40%),
+    #fbfaf7;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  height: 100%;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(2.3rem, 4.2vw, 3.7rem);
+}
+
+.lead {
+  margin: 16px 0 26px;
+  color: var(--text);
+  text-align: left;
+}
+
+.deckWrap {
+  justify-self: center;
+  width: min(400px, 100%);
+}
+
+.deck {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  perspective: 1200px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 8px solid #fff;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 30px 50px -28px rgba(7, 28, 67, 0.6);
+  transition:
+    transform 0.8s var(--ease),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.card img {
+  object-fit: cover;
+}
+
+.card[data-pos="0"] {
+  z-index: 5;
+  transform: rotate(-2deg);
+}
+.card[data-pos="1"] {
+  z-index: 4;
+  transform: translate(26px, -14px) rotate(4deg) scale(0.95);
+  filter: brightness(0.94);
+}
+.card[data-pos="2"] {
+  z-index: 3;
+  transform: translate(48px, -26px) rotate(9deg) scale(0.9);
+  filter: brightness(0.88);
+}
+.card[data-pos="3"],
+.card[data-pos="4"] {
+  z-index: 2;
+  opacity: 0;
+  transform: translate(60px, -34px) rotate(12deg) scale(0.86);
+}
+
+/* the card that was just dealt flies off to the left */
+.card[data-out="true"] {
+  z-index: 6;
+  opacity: 0;
+  transform: translate(-120%, 30px) rotate(-24deg);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.caption small {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--navy);
+  background: #fff;
+  cursor: pointer;
+}
+
+.nav button:hover {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 28px 40px;
+  }
+  .deckWrap {
+    width: min(300px, 82vw);
+  }
+}
