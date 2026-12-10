@@ -1,8 +1,46 @@
 /* ── Hero 3D photo scene ───────────────────────────────────── */
-.visual {
+.visual.visual {
   position: relative;
   justify-content: stretch;
   gap: 0;
+  /* warm spotlight on the prints instead of a grey patch */
+  background:
+    radial-gradient(ellipse 52% 48% at 54% 46%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* large engraved stage number behind the prints */
+.numerals {
+  position: absolute;
+  top: 2%;
+  left: 0;
+  z-index: -1;
+  display: grid;
+  pointer-events: none;
+}
+
+.numerals span {
+  grid-area: 1 / 1;
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 15vw, 230px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(176, 140, 52, 0.55);
+  background: linear-gradient(160deg, rgba(214, 180, 92, 0.22), rgba(214, 180, 92, 0) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.numerals span[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
 }
 
 .sceneBox {
@@ -219,6 +257,13 @@
   .captions {
     display: none;
   }
+  .numerals {
+    top: 2%;
+    left: 4%;
+  }
+  .numerals span {
+    font-size: 96px;
+  }
   .visual {
     min-height: 0;
   }
@@ -234,6 +279,9 @@
   .float,
   .shadow {
     animation: none;
+  }
+  .numerals span {
+    transition: none;
   }
   .caption {
     transition: none;
