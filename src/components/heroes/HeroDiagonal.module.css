@@ -1,0 +1,138 @@
+.hero {
+  background: var(--navy);
+  color: #fff;
+}
+
+.collage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  background: #fff;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.cell:nth-child(1) {
+  grid-row: span 2;
+}
+
+.cell:nth-child(4) {
+  grid-column: span 2;
+}
+
+.cell img {
+  object-fit: cover;
+  animation: kenburns 14s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 46%;
+  z-index: 1;
+  width: 18px;
+  background: linear-gradient(var(--red), var(--gold), var(--teal));
+  transform: skewX(-13deg);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  width: min(48%, 560px);
+  padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+}
+
+.eyebrow {
+  color: var(--gold);
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+  color: #fff;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.lead {
+  margin: 14px 0 26px;
+  max-width: 26rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+}
+
+.light {
+  color: var(--navy);
+  background: #fff;
+}
+
+.stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 36px;
+}
+
+.stats dt {
+  order: 2;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.stats dd {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell img {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .copy {
+    width: 100%;
+    height: auto;
+    padding: 32px var(--gutter) 300px;
+  }
+  .collage {
+    top: auto;
+    width: 100%;
+    height: 270px;
+    clip-path: none;
+  }
+  .stripe,
+  .stats {
+    display: none;
+  }
+}

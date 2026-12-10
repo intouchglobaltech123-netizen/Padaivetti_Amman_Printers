@@ -3,14 +3,17 @@ import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Diaries } from "@/components/sections/Diaries";
-import { Hero } from "@/components/sections/Hero";
-import { HeroScroll } from "@/components/sections/HeroScroll";
+import { heroDesigns, type HeroDesign } from "@/components/heroes";
 import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { Work } from "@/components/sections/Work";
-import { business, links } from "@/data/site";
+import { activeHero, business, links } from "@/data/site";
+
+/** The hero chosen in src/data/site.ts (compare every design at /heroes) */
+const hero: HeroDesign = heroDesigns[activeHero];
+const ActiveHero = hero.Component;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -50,10 +53,8 @@ export default function Home() {
       </a>
       <Navbar />
       <main id="main">
-        <HeroScroll>
-          <Hero />
-          <TrustHighlights />
-        </HeroScroll>
+        <ActiveHero />
+        {!hero.includesHighlights && <TrustHighlights />}
         <Services />
         <Diaries />
         <Work />

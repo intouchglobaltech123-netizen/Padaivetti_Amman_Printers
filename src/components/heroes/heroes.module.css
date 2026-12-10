@@ -1,0 +1,78 @@
+/* Shared bits for every hero design */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  height: calc(100svh - var(--header-h) - 134px);
+  max-height: 920px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  text-align: left;
+}
+
+.red {
+  color: var(--red);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+.reveal {
+  animation: up 0.8s var(--ease) both;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    height: auto;
+    min-height: calc(100svh - var(--header-h));
+    max-height: none;
+  }
+  .actions {
+    flex-wrap: nowrap;
+  }
+  .actions :global(.btn) {
+    flex: 1;
+    padding-inline: 12px;
+    --btn-h: 48px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

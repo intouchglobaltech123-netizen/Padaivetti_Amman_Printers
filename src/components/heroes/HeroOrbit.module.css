@@ -1,0 +1,127 @@
+.hero {
+  background: radial-gradient(circle at 70% 50%, #fff 0, #f2ede1 55%, #e9e0cb 100%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  height: 100%;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: clamp(2.3rem, 4.2vw, 3.7rem);
+}
+
+.lead {
+  margin: 14px 0 24px;
+  color: var(--text);
+  text-align: left;
+}
+
+.stage {
+  --size: min(440px, 52svh);
+  --r: calc(var(--size) / 2);
+  position: relative;
+  justify-self: center;
+  width: var(--size);
+  height: var(--size);
+}
+
+.circle {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow:
+    0 40px 70px -30px rgba(7, 28, 67, 0.6),
+    0 0 0 10px #fff;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed rgba(7, 28, 67, 0.25);
+  border-radius: 50%;
+  list-style: none;
+  animation: spin 40s linear infinite;
+}
+
+.ring li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)));
+}
+
+.ring span {
+  display: block;
+  translate: -50% -50%;
+  padding: 8px 14px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #fff;
+  box-shadow: 0 8px 18px -10px rgba(7, 28, 67, 0.5);
+  animation: spin 40s linear infinite reverse;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.sticker {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: #fff;
+  background: var(--red);
+  transform: rotate(12deg);
+  box-shadow: 0 10px 20px -8px rgba(209, 13, 37, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .ring span {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 28px 20px;
+  }
+  .stage {
+    --size: min(280px, 72vw);
+    margin-top: 20px;
+  }
+  .ring span {
+    font-size: 10.5px;
+    padding: 6px 10px;
+  }
+  .sticker {
+    width: 70px;
+    height: 70px;
+    font-size: 12px;
+  }
+}

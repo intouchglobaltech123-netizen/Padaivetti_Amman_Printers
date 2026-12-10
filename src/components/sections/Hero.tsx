@@ -3,6 +3,8 @@
 import { Fragment } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { business } from "@/data/site";
+import { HeroVideo } from "./HeroVideo";
+import { HeroScene } from "./HeroScene";
 import { HeroVisual } from "./HeroVisual";
 import { useHeroScroll } from "./HeroScroll";
 import styles from "./Hero.module.css";
@@ -38,14 +40,17 @@ function Rise({ children, k }: { children: React.ReactNode; k: number }) {
   );
 }
 
-export function Hero() {
+/** Which visual sits beside the copy: AI film, 3D brand kit or the opening diary. */
+export type HeroVisualKind = "video" | "3d" | "diary";
+
+export function Hero({ visual = "video", id = "top" }: { visual?: HeroVisualKind; id?: string }) {
   const { active, stage, goToStage } = useHeroScroll();
   const current = active ? stage : 0;
   const pos = (i: number) => (i === current ? "current" : i < current ? "past" : "next");
   const hidden = (i: number) => i !== current;
 
   return (
-    <section className={styles.hero} id="top" aria-labelledby="hero-title">
+    <section className={styles.hero} id={id} aria-labelledby={`${id}-title`}>
       <div className={styles.halftone} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>
@@ -54,7 +59,7 @@ export function Hero() {
             <div className={styles.slide} data-pos={pos(0)} aria-hidden={hidden(0)} inert={hidden(0) || undefined}>
               <p className={`eyebrow ${styles.eyebrow}`}>Est. 2025 · Your ideas, perfectly printed</p>
 
-              <h1 id="hero-title" className={styles.title}>
+              <h1 id={`${id}-title`} className={styles.title}>
                 {leadWords.map((word, i) => (
                   <Fragment key={word}>
                     <Word index={i}>{word}</Word>{" "}
@@ -178,7 +183,7 @@ export function Hero() {
           )}
         </div>
 
-        <HeroVisual />
+        {visual === "3d" ? <HeroScene /> : visual === "diary" ? <HeroVisual /> : <HeroVideo />}
       </div>
     </section>
   );

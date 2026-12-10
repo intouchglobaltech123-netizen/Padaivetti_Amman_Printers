@@ -206,3 +206,47 @@ export const steps = [
     text: "Neatly packed and ready on the agreed date for pickup or delivery.",
   },
 ] as const;
+
+/* ── Hero ──────────────────────────────────────────────────── */
+
+/** AI-generated films (Google Flow / Veo), muted loops in /public/images */
+export const heroFilms = {
+  press: {
+    src: "/images/hero-press.mp4",
+    poster: "/images/hero-press-poster.jpg",
+    alt: "A printing press printing colourful sheets next to a navy diary and pen",
+  },
+  gift: {
+    src: "/images/hero-gift.mp4",
+    poster: "/images/hero-gift-poster.jpg",
+    alt: "A corporate gift box with a navy diary, gold pens and a leather keychain",
+  },
+  cards: {
+    src: "/images/hero-cards.mp4",
+    poster: "/images/hero-cards-poster.jpg",
+    alt: "Red and gold edged business cards fanning out on navy velvet",
+  },
+} as const;
+
+export type HeroFilmId = keyof typeof heroFilms;
+
+/** Short service names used by the hero designs */
+export const serviceShortNames = [
+  "Visiting Cards",
+  "Brochures",
+  "Bill Books",
+  "Letterheads",
+  "Undated Diaries",
+  "Corporate Gifts",
+  "Stickers",
+  "Temple Festival Prints",
+  "Vibhuti Covers",
+  "Offset & Digital",
+] as const;
+
+/**
+ * Which hero the home page shows. Compare them all at /heroes.
+ * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
+ * | "scroll-video" | "scroll-3d" | "scroll-diary"
+ */
+export const activeHero = "cinema" as const;

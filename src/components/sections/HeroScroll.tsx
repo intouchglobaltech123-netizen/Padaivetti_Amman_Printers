@@ -18,6 +18,8 @@ type HeroScrollState = {
   page: number;
   goToStage: (stage: number) => void;
   goToPage: (page: number) => void;
+  /** listen to raw scroll progress 0–1 (called every animation frame while scrolling) */
+  subscribe: (fn: (p: number) => void) => () => void;
 };
 
 const Ctx = createContext<HeroScrollState>({
@@ -26,6 +28,7 @@ const Ctx = createContext<HeroScrollState>({
   page: 1,
   goToStage: () => {},
   goToPage: () => {},
+  subscribe: () => () => {},
 });
 
 export const useHeroScroll = () => useContext(Ctx);
@@ -41,6 +44,8 @@ export function HeroScroll({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState(false);
   const [stage, setStage] = useState(0);
   const [page, setPage] = useState(1);
+  const listeners = useRef(new Set<(p: number) => void>());
+  const progress = useRef(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -51,6 +56,8 @@ export function HeroScroll({ children }: { children: React.ReactNode }) {
       const total = el.offsetHeight - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 0;
       el.style.setProperty("--p", p.toFixed(4));
+      progress.current = p;
+      listeners.current.forEach((fn) => fn(p));
       setStage(stageFor(p));
       setPage(pageFor(p));
     };
@@ -84,6 +91,11 @@ export function HeroScroll({ children }: { children: React.ReactNode }) {
       page,
       goToStage: (s) => scrollToProgress(STAGE_AT[s] ?? 0),
       goToPage: (n) => scrollToProgress(PAGE_AT[n - 1] ?? 0),
+      subscribe: (fn) => {
+        listeners.current.add(fn);
+        fn(progress.current);
+        return () => listeners.current.delete(fn);
+      },
     }),
     [active, stage, page, scrollToProgress],
   );

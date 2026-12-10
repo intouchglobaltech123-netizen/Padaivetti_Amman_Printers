@@ -1,0 +1,120 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: #f7f1e3;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px) 32px max(var(--gutter), calc((100vw - var(--container)) / 2));
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 3px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  text-align: left;
+}
+
+.huge {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(88px, 12vw, 176px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: var(--navy);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.cols p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #34405a;
+}
+
+.cols b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--navy);
+  text-align: left;
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.cover {
+  position: relative;
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+.sticker {
+  position: absolute;
+  left: -26px;
+  top: 16%;
+  z-index: 2;
+  padding: 14px 18px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--red);
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+}
+
+.caption {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    padding: 24px var(--gutter);
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .cols p + p {
+    display: none;
+  }
+  .cover {
+    min-height: 300px;
+  }
+  .sticker {
+    left: 14px;
+    top: 14px;
+    font-size: 16px;
+  }
+}

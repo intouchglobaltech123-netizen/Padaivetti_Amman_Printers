@@ -1,0 +1,129 @@
+.hero {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #05070d;
+}
+
+.film {
+  z-index: -2;
+  opacity: 0.55;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, rgba(5, 7, 13, 0.25), rgba(5, 7, 13, 0.92) 70%);
+}
+
+.corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 0 solid rgba(214, 180, 92, 0.6);
+}
+
+.corner[data-c="tl"] {
+  left: 24px;
+  top: 24px;
+  border-width: 1px 0 0 1px;
+}
+.corner[data-c="tr"] {
+  right: 24px;
+  top: 24px;
+  border-width: 1px 1px 0 0;
+}
+.corner[data-c="bl"] {
+  left: 24px;
+  bottom: 24px;
+  border-width: 0 0 1px 1px;
+}
+.corner[data-c="br"] {
+  right: 24px;
+  bottom: 24px;
+  border-width: 0 1px 1px 0;
+}
+
+.copy {
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.4em;
+  color: var(--gold);
+}
+
+.foil {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  background: linear-gradient(100deg, #b8862b 0%, #f7e2a0 25%, #c89a3a 45%, #fff4c7 55%, #b8862b 75%, #f2d58a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.lead {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+
+.actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.gold {
+  color: #f2d58a;
+  border: 1px solid rgba(214, 180, 92, 0.7);
+  background: transparent;
+}
+
+.gold:hover {
+  background: rgba(214, 180, 92, 0.12);
+}
+
+.cmyk {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.cmyk i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00aeef;
+}
+.cmyk i:nth-child(2) {
+  background: #ec008c;
+}
+.cmyk i:nth-child(3) {
+  background: #ffe400;
+}
+.cmyk i:nth-child(4) {
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil {
+    animation: none;
+  }
+}
