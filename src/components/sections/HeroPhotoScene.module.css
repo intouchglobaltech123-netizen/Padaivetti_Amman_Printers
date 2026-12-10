@@ -287,3 +287,39 @@
     transition: none;
   }
 }
+
+/* ── on the midnight backdrop ── */
+[data-tone="midnight"] .visual.visual {
+  background: radial-gradient(ellipse 52% 48% at 54% 46%, rgba(255, 236, 196, 0.17) 0%, rgba(255, 236, 196, 0.06) 45%, rgba(255, 236, 196, 0) 72%);
+}
+
+[data-tone="midnight"] .numerals span {
+  -webkit-text-stroke-color: rgba(230, 200, 119, 0.6);
+  background: linear-gradient(160deg, rgba(230, 200, 119, 0.2), rgba(230, 200, 119, 0) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[data-tone="midnight"] .caption {
+  background: rgba(7, 28, 67, 0.6);
+  border-color: rgba(230, 200, 119, 0.4);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  color: #fff;
+}
+
+[data-tone="midnight"] .caption small {
+  color: #e6c877;
+}
+
+[data-tone="midnight"] .shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 70%);
+}
+
+[data-tone="midnight"] .print {
+  box-shadow:
+    0 0 0 1px rgba(230, 200, 119, 0.18),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 22px 40px -14px rgba(0, 0, 0, 0.6),
+    0 46px 70px -34px rgba(0, 0, 0, 0.55);
+}
+

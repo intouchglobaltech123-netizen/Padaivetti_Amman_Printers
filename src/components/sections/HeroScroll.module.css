@@ -1,8 +1,9 @@
-/* Pinned first screen: hero + highlights stay put while the 3 stages play */
+/* Pinned first screen: hero + highlights stay put while the 3 stages play.
+   Each stage gets about 70% of a screen of scrolling. */
 .scroller {
   --p: 0;
   position: relative;
-  height: calc((100svh - var(--header-h)) * 3);
+  height: calc((100svh - var(--header-h)) * 2.4);
 }
 
 .sticky {
@@ -28,7 +29,7 @@
 
 @media (max-width: 860px) {
   .scroller {
-    height: calc((100svh - var(--header-h)) * 2.6);
+    height: calc((100svh - var(--header-h)) * 2.2);
   }
 }
 
