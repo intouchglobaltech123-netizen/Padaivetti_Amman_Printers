@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { photos, workItems } from "@/data/site";
-import { useHeroScroll } from "./HeroScroll";
+import { STAGE_AT, useHeroScroll } from "./HeroScroll";
 import v from "./HeroVisual.module.css";
 import styles from "./HeroPhotoScene.module.css";
 
@@ -155,6 +155,9 @@ const FRAMES: { t: number; world: World; pose: Record<Key, Pose> }[] = [
   },
 ];
 
+/** where the scene rests for each stage (times in FRAMES) */
+const SCENE_AT = [0.08, 0.51, 0.94];
+
 const ease = (u: number) => u * u * (3 - 2 * u);
 const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 
@@ -234,7 +237,7 @@ export function HeroPhotoScene() {
       // time-based easing: feels the same at 30, 60 or 120 frames a second
       const dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60;
       last = time;
-      const k = reduce ? 1 : 1 - Math.exp(-dt / (started ? 0.13 : 0.36));
+      const k = reduce ? 1 : 1 - Math.exp(-dt / (started ? 0.2 : 0.36));
       const kt = 1 - Math.exp(-dt / 0.2);
       now += (target - now) * k;
       tiltNow = { x: tiltNow.x + (tilt.x - tiltNow.x) * kt, y: tiltNow.y + (tilt.y - tiltNow.y) * kt };
@@ -266,8 +269,10 @@ export function HeroPhotoScene() {
       if (!raf) raf = requestAnimationFrame(render);
     };
 
-    const unsubscribe = subscribe((p) => {
-      target = p;
+    // each stage glides to its own pose; a little of the raw scroll is mixed
+    // in so the prints still answer the finger or wheel before a stage commits
+    const unsubscribe = subscribe((p, s) => {
+      target = Math.max(0, Math.min(1, SCENE_AT[s] + (p - STAGE_AT[s]) * 0.3));
       kick();
     });
     kick();

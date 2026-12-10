@@ -26,11 +26,7 @@ const GUILLOCHE = `url("data:image/svg+xml,${encodeURIComponent(
 )}")`;
 
 /** The three scroll stages, shown as a small progress rail under the copy */
-const steps = [
-  { label: "Print", a: 0, b: 0.3 },
-  { label: "Gifts", a: 0.3, b: 0.68 },
-  { label: "Grow", a: 0.68, b: 1 },
-];
+const steps = [{ label: "Print" }, { label: "Gifts" }, { label: "Grow" }];
 
 function Word({ children, index }: { children: string; index: number }) {
   return (
@@ -55,12 +51,20 @@ export function Hero({ id = "top" }: { id?: string }) {
   const hidden = (i: number) => i !== current;
 
   return (
-    <section className={styles.hero} id={id} aria-labelledby={`${id}-title`}>
+    <section
+      className={styles.hero}
+      id={id}
+      aria-labelledby={`${id}-title`}
+      data-tone="midnight"
+    >
       <div className={styles.lux} aria-hidden="true">
         <span className={styles.luxTint} data-t="1" />
         <span className={styles.luxTint} data-t="2" />
         <span className={styles.luxTint} data-t="3" />
         <span className={styles.guilloche} style={{ "--g": GUILLOCHE } as React.CSSProperties} />
+        <span className={styles.beam} />
+        <span className={styles.dust} />
+        <span className={`${styles.dust} ${styles.dustFar}`} />
         <span className={styles.grain} />
       </div>
       <div className={styles.halftone} aria-hidden="true" />
@@ -170,10 +174,9 @@ export function Hero({ id = "top" }: { id?: string }) {
 
           {active && (
             <nav className={styles.rail} aria-label="Hero stages">
-              {steps.map(({ label, a, b }, i) => (
+              {steps.map(({ label }, i) => (
                 <button
                   key={label}
-                  style={{ "--a": a, "--b": b } as React.CSSProperties}
                   type="button"
                   className={styles.railStep}
                   data-state={i < current ? "done" : i === current ? "current" : "todo"}
