@@ -5,7 +5,6 @@ import { useEffect, useRef } from "react";
 import { photos, workItems } from "@/data/site";
 import { useHeroScroll } from "./HeroScroll";
 import v from "./HeroVisual.module.css";
-import sc from "./HeroScene.module.css";
 import styles from "./HeroPhotoScene.module.css";
 
 /**
@@ -300,7 +299,7 @@ export function HeroPhotoScene() {
   };
 
   return (
-    <div className={`${v.visual} ${sc.visual} ${styles.visual}`}>
+    <div className={`${v.visual} ${styles.visual}`}>
       <svg className={v.bands} viewBox="0 0 600 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
         {[
           [0, "#D6B45C"],
@@ -320,12 +319,12 @@ export function HeroPhotoScene() {
         ))}
       </svg>
 
-      <div className={`${sc.sceneBox} ${styles.sceneBox}`} ref={box} aria-hidden="true">
-        <div className={sc.viewport}>
-          <div className={sc.float}>
-            <div className={sc.world} ref={world}>
+      <div className={styles.sceneBox} ref={box} aria-hidden="true">
+        <div className={styles.viewport}>
+          <div className={styles.float}>
+            <div className={styles.world} ref={world}>
               {PANELS.map((p) => (
-                <div key={p.key} className={sc.obj} ref={set(p.key)}>
+                <div key={p.key} className={styles.obj} ref={set(p.key)}>
                   <div
                     className={styles.print}
                     style={{ width: p.w, height: p.h, marginLeft: -p.w / 2, marginTop: -p.h / 2 }}
@@ -338,7 +337,7 @@ export function HeroPhotoScene() {
               ))}
 
               {/* PA Printers seal sticker */}
-              <div className={sc.obj} ref={set("seal")}>
+              <div className={styles.obj} ref={set("seal")}>
                 <div className={styles.seal}>
                   <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" />
                   <span>Quality · Fast · Friendly</span>
@@ -346,7 +345,7 @@ export function HeroPhotoScene() {
               </div>
             </div>
           </div>
-          <span className={sc.shadow} />
+          <span className={styles.shadow} />
         </div>
       </div>
 

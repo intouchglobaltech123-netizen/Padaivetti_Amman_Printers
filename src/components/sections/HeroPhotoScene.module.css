@@ -1,6 +1,79 @@
 /* ── Hero 3D photo scene ───────────────────────────────────── */
 .visual {
   position: relative;
+  justify-content: stretch;
+  gap: 0;
+}
+
+.sceneBox {
+  --s: 1;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.viewport {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  transform: translateX(-4%) scale(var(--s));
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+}
+
+.float {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: float 6s ease-in-out infinite;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.obj {
+  --o: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 4%;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(7, 28, 67, 0.28), rgba(7, 28, 67, 0) 70%);
+  filter: blur(8px);
+  transform: translateZ(-400px);
+  animation: shadow 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes shadow {
+  50% {
+    opacity: 0.7;
+    transform: translateZ(-400px) scaleX(0.92);
+  }
 }
 
 /* a photographic print: thin white border, soft depth and a moving sheen */
@@ -146,12 +219,22 @@
   .captions {
     display: none;
   }
+  .visual {
+    min-height: 0;
+  }
+  .viewport {
+    transform: scale(var(--s));
+  }
   .sceneBox {
     transform: translateY(-7%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .float,
+  .shadow {
+    animation: none;
+  }
   .caption {
     transition: none;
   }
