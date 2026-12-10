@@ -1,0 +1,45 @@
+/* Pinned first screen: hero + highlights stay put while the 3 stages play */
+.scroller {
+  --p: 0;
+  position: relative;
+  height: calc((100svh - var(--header-h)) * 3);
+}
+
+.sticky {
+  position: sticky;
+  top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header-h));
+  overflow: clip;
+  background: var(--white);
+}
+
+.sticky > :first-child {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.sticky > :last-child {
+  flex: 0 0 auto;
+}
+
+/* very short screens (landscape phones): no pinning */
+@media (max-height: 520px) {
+  .scroller {
+    height: auto;
+  }
+  .sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .scroller {
+    height: calc((100svh - var(--header-h)) * 2.6);
+  }
+}

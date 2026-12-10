@@ -5,6 +5,7 @@ import { Gift, IdCard, NotebookPen, Printer, type LucideIcon } from "lucide-reac
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { diaryPages, photos } from "@/data/site";
+import { useHeroScroll } from "./HeroScroll";
 import styles from "./HeroVisual.module.css";
 
 const icons: Record<(typeof diaryPages)[number]["icon"], LucideIcon> = {
@@ -29,20 +30,30 @@ const DELAY = 3400;
  * one spread per service (photo on the left, what we do on the right).
  */
 export function HeroVisual() {
-  const [step, setStep] = useState(0);
+  const scroll = useHeroScroll();
+  const [autoStep, setStep] = useState(0);
+  const [opened, setOpened] = useState(false);
+  // Pinned scroll hero: pages follow the scroll (the cover opens by itself on load)
+  const step = scroll.active ? (opened ? scroll.page : 0) : autoStep;
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Auto-play, pausing on hover/focus and for reduced-motion users
   useEffect(() => {
-    if (paused) return;
+    if (!scroll.active) return;
+    const id = window.setTimeout(() => setOpened(true), 700);
+    return () => window.clearTimeout(id);
+  }, [scroll.active]);
+
+  // Auto-play (only when the scroll hero is not driving the pages)
+  useEffect(() => {
+    if (scroll.active || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStep((s) => (s === 0 ? 1 : s));
       return;
     }
-    const id = window.setTimeout(() => setStep((s) => (s + 1) % STEPS), step === 0 ? 1600 : DELAY);
+    const id = window.setTimeout(() => setStep((s) => (s + 1) % STEPS), autoStep === 0 ? 1600 : DELAY);
     return () => window.clearTimeout(id);
-  }, [step, paused]);
+  }, [autoStep, paused, scroll.active]);
 
   // Gentle pointer tilt on desktop
   useEffect(() => {
@@ -74,10 +85,18 @@ export function HeroVisual() {
     };
   }, []);
 
-  const go = useCallback((s: number) => {
-    setStep(s);
-    setPaused(true);
-  }, []);
+  const { active: scrollActive, goToPage } = scroll;
+  const go = useCallback(
+    (s: number) => {
+      if (scrollActive) {
+        goToPage(s);
+        return;
+      }
+      setStep(s);
+      setPaused(true);
+    },
+    [scrollActive, goToPage],
+  );
 
   const open = step > 0;
   const leaves = services.length + 1; // cover + 4 service pages
