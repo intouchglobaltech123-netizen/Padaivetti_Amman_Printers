@@ -248,6 +248,7 @@ export const serviceShortNames = [
  * Which hero the home page shows. Compare them all at /heroes.
  * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
  * | "quote" | "deck" | "compare" | "stats" | "process" | "mosaic"
+ * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
  * | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
 export const activeHero = "cinema" as const;

@@ -1,0 +1,142 @@
+.hero {
+  color: #fff;
+  background:
+    radial-gradient(circle at 80% 50%, rgba(214, 180, 92, 0.12), transparent 45%),
+    #0b0f19;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 48px;
+  height: 100%;
+}
+
+.eyebrow {
+  color: #ffc940;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  color: #fff;
+}
+
+.title span {
+  display: block;
+  color: #ffc940;
+}
+
+.lead {
+  margin: 16px 0 26px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: left;
+}
+
+.light {
+  color: #0b0f19;
+  background: #fff;
+}
+
+.board {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1a1f2b, #11151e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 70px -30px rgba(0, 0, 0, 0.8);
+}
+
+.head,
+.foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.head i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 10px #3ddc84;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.rows {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 3px;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.72;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2a303d 0 49%, #000 49% 51%, #232834 51%);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cell span {
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(14px, 1.9vw, 26px);
+  font-weight: 700;
+  color: #f3f3f3;
+}
+
+.row[data-tone="gold"] .cell span {
+  color: #ffc940;
+}
+
+.cell[data-flip="true"] span {
+  animation: flap 0.09s linear;
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(0.2) translateY(-30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head i,
+  .cell[data-flip="true"] span {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 28px;
+  }
+  .board {
+    padding: 12px;
+  }
+  .row {
+    gap: 2px;
+  }
+}

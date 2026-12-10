@@ -37,7 +37,7 @@ export function HeroMagazine({ id = "top" }: { id?: string }) {
         </div>
       </div>
       <div className={s.cover}>
-        <Image src={photos.bookDiaries.src} alt={photos.bookDiaries.alt} fill sizes="(max-width: 760px) 100vw, 45vw" priority />
+        <Image src={photos.bookDiaries.src} alt={photos.bookDiaries.alt} fill sizes="(max-width: 760px) 100vw, 45vw" loading="eager" />
         <span className={s.sticker}>Fast &amp; friendly!</span>
         <span className={s.caption}>Cover: branded gift set</span>
       </div>

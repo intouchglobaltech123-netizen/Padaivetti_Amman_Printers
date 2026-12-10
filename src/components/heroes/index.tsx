@@ -4,6 +4,12 @@ import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
+import { HeroBrochure } from "./HeroBrochure";
+import { HeroFlipboard } from "./HeroFlipboard";
+import { HeroHalftone } from "./HeroHalftone";
+import { HeroInk } from "./HeroInk";
+import { HeroLetterpress } from "./HeroLetterpress";
+import { HeroRoller } from "./HeroRoller";
 import { HeroCompare } from "./HeroCompare";
 import { HeroDeck } from "./HeroDeck";
 import { HeroMosaic } from "./HeroMosaic";
@@ -117,6 +123,36 @@ export const heroDesigns = {
     name: "Mosaic wall",
     description: "All three films and real jobs fill a tilted wall behind a frosted navy card.",
     Component: HeroMosaic,
+  },
+  letterpress: {
+    name: "Letterpress",
+    description: "Metal type blocks drop into a chase, press onto paper and lift away, leaving the inked word.",
+    Component: HeroLetterpress,
+  },
+  roller: {
+    name: "Off the roller",
+    description: "Sheets feed out from under a press roller, printing as they appear: poster, cards, festival notice.",
+    Component: HeroRoller,
+  },
+  ink: {
+    name: "CMYK ink",
+    description: "Cyan, magenta, yellow and black ink blobs drift, merge and overprint behind a giant headline.",
+    Component: HeroInk,
+  },
+  halftone: {
+    name: "Live halftone",
+    description: "The press photo redrawn as halftone dots that swell and turn red around the pointer.",
+    Component: HeroHalftone,
+  },
+  flipboard: {
+    name: "Now printing board",
+    description: "An airport-style split-flap board rolls through the jobs on the press.",
+    Component: HeroFlipboard,
+  },
+  brochure: {
+    name: "Tri-fold brochure",
+    description: "A brochure unfolds in 3D to reveal Print · Gift · Grow, with a fold/unfold button.",
+    Component: HeroBrochure,
   },
   "scroll-video": {
     name: "Scroll stages + framed press film",

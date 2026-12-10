@@ -1,0 +1,52 @@
+.hero {
+  background: #f8f6f1;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f8f6f1 0%, rgba(248, 246, 241, 0.92) 30%, rgba(248, 246, 241, 0.2) 58%, rgba(248, 246, 241, 0) 75%);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+}
+
+.copy > * {
+  max-width: 540px;
+}
+
+.title {
+  margin-top: 14px;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+
+.lead {
+  margin: 16px 0 26px;
+  color: var(--text);
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .fade {
+    background: linear-gradient(180deg, #f8f6f1 0%, rgba(248, 246, 241, 0.92) 45%, rgba(248, 246, 241, 0.1) 75%);
+  }
+  .copy {
+    justify-content: flex-start;
+    padding-top: 30px;
+  }
+}
