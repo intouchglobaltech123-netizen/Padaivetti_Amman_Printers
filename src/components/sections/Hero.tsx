@@ -5,6 +5,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { business } from "@/data/site";
 import { HeroVideo } from "./HeroVideo";
 import { HeroScene } from "./HeroScene";
+import { HeroPhotoScene } from "./HeroPhotoScene";
 import { HeroVisual } from "./HeroVisual";
 import { useHeroScroll } from "./HeroScroll";
 import styles from "./Hero.module.css";
@@ -40,8 +41,8 @@ function Rise({ children, k }: { children: React.ReactNode; k: number }) {
   );
 }
 
-/** Which visual sits beside the copy: AI film, 3D brand kit or the opening diary. */
-export type HeroVisualKind = "video" | "3d" | "diary";
+/** Which visual sits beside the copy: AI film, 3D brand kit, 3D photo prints or the opening diary. */
+export type HeroVisualKind = "video" | "3d" | "photo3d" | "diary";
 
 export function Hero({ visual = "video", id = "top" }: { visual?: HeroVisualKind; id?: string }) {
   const { active, stage, goToStage } = useHeroScroll();
@@ -183,7 +184,7 @@ export function Hero({ visual = "video", id = "top" }: { visual?: HeroVisualKind
           )}
         </div>
 
-        {visual === "3d" ? <HeroScene /> : visual === "diary" ? <HeroVisual /> : <HeroVideo />}
+        {visual === "3d" ? <HeroScene /> : visual === "photo3d" ? <HeroPhotoScene /> : visual === "diary" ? <HeroVisual /> : <HeroVideo />}
       </div>
     </section>
   );

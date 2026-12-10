@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Hero } from "@/components/sections/Hero";
+import { Hero, type HeroVisualKind } from "@/components/sections/Hero";
 import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -35,7 +35,7 @@ export type HeroDesign = {
 };
 
 /** Pinned 3-stage scroll hero with a choice of visual */
-function scrollHero(visual: "video" | "3d" | "diary") {
+function scrollHero(visual: HeroVisualKind) {
   function ScrollHero({ id }: HeroProps) {
     return (
       <HeroScroll>
@@ -49,6 +49,12 @@ function scrollHero(visual: "video" | "3d" | "diary") {
 }
 
 export const heroDesigns = {
+  "scroll-photo": {
+    name: "Scroll stages + 3D realistic photos (recommended)",
+    description: "The 3D scroll hero rebuilt with realistic photographs: cards, then diaries & gifts, then a flat-lay collage of every print.",
+    Component: scrollHero("photo3d"),
+    includesHighlights: true,
+  },
   cinema: {
     name: "Cinematic video banner",
     description: "Three AI films rotate behind big headlines, with colour chips, progress bars and a quick-action bar.",
