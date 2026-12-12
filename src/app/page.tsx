@@ -7,6 +7,7 @@ import { heroDesigns, type HeroDesign } from "@/components/heroes";
 import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
+import { Products } from "@/components/sections/Products";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { Work } from "@/components/sections/Work";
 import { activeHero, business, links } from "@/data/site";
@@ -56,6 +57,7 @@ export default function Home() {
         <ActiveHero />
         {!hero.includesHighlights && <TrustHighlights />}
         <Services />
+        <Products />
         <Diaries />
         <Work />
         <Process />

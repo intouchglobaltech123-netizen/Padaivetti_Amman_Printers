@@ -1,11 +1,23 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import { Building2, Clock3, Flower2, Layers, PencilRuler, Quote, ShieldCheck, Store } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { business } from "@/data/site";
 import styles from "./About.module.css";
 
-const pillars = ["Design", "Print", "Brand", "Grow"];
+/* wording from paprinters.in */
+const features = [
+  { icon: ShieldCheck, title: "Quality Printing", text: "Sharp, clean prints on good paper — every job is checked before delivery." },
+  { icon: PencilRuler, title: "Design Support", text: "Send your content and we help with the layout, or print your ready design." },
+  { icon: Layers, title: "Offset & Digital", text: "Offset for large quantities at the best rate, digital for quick short runs." },
+  { icon: Clock3, title: "On-Time Delivery", text: "Clear timelines and quick turnaround, so your print is ready when you need it." },
+];
+
+const audiences = [
+  { icon: Store, title: "Shops & Small Businesses", text: "Visiting cards, bill books, pamphlets and product stickers." },
+  { icon: Building2, title: "Companies & Offices", text: "Letterheads, envelopes, invoice books and bulk offset printing." },
+  { icon: Flower2, title: "Temples & Functions", text: "Festival notices, invitations and vibhuti covers." },
+];
 
 export function About() {
   return (
@@ -14,13 +26,23 @@ export function About() {
         <Reveal className={styles.company}>
           <p className="eyebrow">About us</p>
           <h2 id="about-title" className={`section-title ${styles.title}`}>
-            {business.promise}
+            Your Local Printing Press
           </h2>
-          <p className={styles.lead}>
-            {business.name} is a professional offset and digital printing company, established in {business.established}.
-            We deliver precise colour accuracy, high-resolution output and consistent quality across diverse papers,
-            substrates and finishes.
-          </p>
+          <p className={styles.lead}>{business.description}</p>
+
+          <ul className={styles.features}>
+            {features.map(({ icon: Icon, title, text }) => (
+              <li key={title}>
+                <span className={styles.featureIcon}>
+                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>{title}</strong>
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <dl className={styles.facts}>
             <div>
@@ -43,10 +65,13 @@ export function About() {
             </div>
           </dl>
 
-          <ul className={styles.pillars} aria-label="Our belief">
-            {pillars.map((p, i) => (
-              <li key={p} style={{ "--i": i } as React.CSSProperties}>
-                {p}
+          <h3 className={styles.serveTitle}>Who We Serve</h3>
+          <ul className={styles.serve}>
+            {audiences.map(({ icon: Icon, title, text }) => (
+              <li key={title}>
+                <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                <strong>{title}</strong>
+                <span>{text}</span>
               </li>
             ))}
           </ul>

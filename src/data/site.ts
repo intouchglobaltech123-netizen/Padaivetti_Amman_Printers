@@ -2,7 +2,7 @@
  * Single source of truth for business details, navigation and page content.
  * Edit this file to update text, contact details or photos across the site.
  *
- * Contact details follow the printed PAP visiting card.
+ * Business details match paprinters.in exactly.
  */
 
 export const business = {
@@ -10,31 +10,35 @@ export const business = {
   legalName: "Padaivetti Amman Printers",
   shortName: "PA Printers",
   established: 2025,
-  tagline: "Your ideas, perfectly printed.",
+  tagline: "Quality Printing, Delivered on Time",
   promise: "Quality printing, fast and friendly.",
-  category: "Offset & Digital Printing | Wholesale & Retail Stationery",
+  category: "Offset, Digital Printers",
   proprietor: "Hirishraj B",
   phoneDisplay: "+91 87540 89068",
   phoneE164: "+918754089068",
   whatsappNumber: "918754089068",
-  email: "padaivettiammanprinters2025@gmail.com",
+  email: "paprintersofficial@gmail.com",
   gstin: "33ABGFP8890E1ZY",
   hours: "Mon – Sat · 9:00 AM – 7:00 PM",
   hoursShort: "Mon–Sat, 9 AM – 7 PM",
   languages: "Tamil, Telugu & English",
   address: {
     line1: "No. 46C, Nehruji Street",
-    line2: "Shastri Nagar",
+    line2: "Erodetaxina Office, Sastri Nagar",
     city: "Erode",
     postalCode: "638002",
     region: "Tamil Nadu",
     country: "India",
   },
   description:
-    "PA Printers is a professional offset and digital printing company in Erode, established in 2025 — precise colour, high-resolution output and consistent quality across papers and finishes.",
+    "PA Printers is an offset and digital printing press in Erode. From visiting cards and bill books to pamphlets, stickers, temple festival notices and vibhuti covers, we print for shops, businesses, temples and families — with care for quality and on-time delivery.",
+  /** short line used in the footer and meta tags */
+  summary:
+    "Offset and digital printing in Erode — visiting cards, bill books, pamphlets, stickers, temple notices and more.",
 } as const;
 
-export const fullAddress = `${business.address.line1}, ${business.address.line2}, ${business.address.city} – ${business.address.postalCode}, ${business.address.region}, ${business.address.country}`;
+/** Address exactly as printed on paprinters.in */
+export const fullAddress = `${business.address.line1}, ${business.address.line2}, ${business.address.city} - ${business.address.postalCode}`;
 
 const mapsQuery = encodeURIComponent(
   `${business.name}, ${business.address.line1}, ${business.address.line2}, ${business.address.city} ${business.address.postalCode}`,
@@ -44,7 +48,7 @@ export const links = {
   tel: `tel:${business.phoneE164}`,
   mailto: `mailto:${business.email}?subject=${encodeURIComponent("Printing enquiry")}`,
   whatsapp: `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(
-    "Hello Padaivetti Amman Printers, I would like a quote for a printing order.",
+    "Hello, I would like to enquire about your printing services. Please share the details and prices.",
   )}`,
   maps: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
   mapsEmbed: `https://www.google.com/maps?q=${mapsQuery}&output=embed`,
@@ -54,8 +58,9 @@ export const whatsappWith = (message: string) =>
   `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const navLinks = [
-  { id: "work", label: "Work" },
   { id: "services", label: "Services" },
+  { id: "products", label: "Products" },
+  { id: "work", label: "Work" },
   { id: "how-it-works", label: "How it works" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
@@ -134,15 +139,56 @@ export const services: {
   icon: ServiceIcon;
   formValue: string;
 }[] = [
-  { id: "offset-digital", title: "Offset & Digital Printing", description: "Sharp, colour-accurate printing for short and long runs on a wide range of papers and finishes.", icon: "printer", formValue: "Offset & Digital Printing" },
-  { id: "visiting-cards", title: "Visiting Cards", description: "Premium business cards with matte, gloss and special finishes that make a strong first impression.", icon: "card", formValue: "Visiting Cards" },
-  { id: "brochures", title: "Pamphlets, Brochures & Flyers", description: "Eye-catching marketing prints for launches, offers and promotions.", icon: "brochure", formValue: "Pamphlets, Brochures & Flyers" },
-  { id: "bill-books", title: "Bill Books & Invoice Books", description: "Numbered, carbonless bill and invoice books made for daily business use.", icon: "billbook", formValue: "Bill Books & Invoice Books" },
-  { id: "letterheads", title: "Letterheads & Envelopes", description: "Professional business stationery that keeps your brand consistent.", icon: "letterhead", formValue: "Letterheads & Envelopes" },
+  { id: "visiting-cards", title: "Visiting Cards", description: "Business cards printed sharp and clean on quality card stock.", icon: "card", formValue: "Visiting Cards" },
+  { id: "pamphlets", title: "Pamphlets, Brochures & Flyers", description: "Full-colour pamphlets, folded brochures and flyers to promote your business.", icon: "brochure", formValue: "Pamphlets, Brochures & Flyers" },
+  { id: "bill-books", title: "Bill Books & Invoice Books", description: "Bill, invoice and receipt books with your business details and serial numbers.", icon: "billbook", formValue: "Bill Books & Invoice Books" },
+  { id: "letterheads", title: "Letterheads & Envelopes", description: "Matching letterheads and envelopes for professional business correspondence.", icon: "letterhead", formValue: "Letterheads & Envelopes" },
   { id: "stickers", title: "Stickers", description: "Custom stickers and labels for products, packaging and branding.", icon: "sticker", formValue: "Stickers" },
-  { id: "festival", title: "Notice & Temple Festival Printing", description: "Notices, invitations and festival prints, delivered on time for your event.", icon: "festival", formValue: "Notice & Temple Festival Printing" },
-  { id: "vibhuti-cover", title: "Vibhuti Covers", description: "Printed vibhuti (sacred ash) covers for temples, functions and festivals.", icon: "cover", formValue: "Vibhuti Covers" },
+  { id: "offset-digital", title: "Offset & Digital Printing", description: "Offset for bulk quantities at the best rate, digital for quick short runs.", icon: "printer", formValue: "Offset & Digital Printing" },
+  { id: "notices", title: "Notice & Temple Festival Printing", description: "Notices, invitations and festival announcements for temples and functions.", icon: "festival", formValue: "Notice & Temple Festival Printing" },
+  { id: "vibhuti-cover", title: "Vibhuti Cover", description: "Printed vibhuti (sacred ash) covers for temples and festivals, in bulk.", icon: "cover", formValue: "Vibhuti Cover" },
 ];
+
+/* ── Products (exactly as listed on paprinters.in) ───────────── */
+export type Product = { id: string; category: string; name: string; description: string; image: string };
+
+const product = (category: string, name: string, description: string, id: string): Product => ({
+  id,
+  category,
+  name,
+  description,
+  image: `/images/products/${id}.jpg`,
+});
+
+export const products: Product[] = [
+  product("visiting-cards", "Single Side Visiting Cards", "Clean one-sided business cards with your name, logo and contact details.", "single-side-visiting-cards"),
+  product("visiting-cards", "Double Side Visiting Cards", "Two-sided cards — use the back for your services, map or QR code.", "double-side-visiting-cards"),
+  product("visiting-cards", "Laminated Visiting Cards", "Matte or gloss lamination for a premium feel and longer life.", "laminated-visiting-cards"),
+  product("pamphlets", "Pamphlets & Handbills", "Low-cost pamphlets for shop openings, offers and door-to-door distribution.", "pamphlets-and-handbills"),
+  product("pamphlets", "3 in 1 Gift Set : Notebook | Pen | Keychain | Box", "A notebook, pen and keychain presented together in a gift box — printed with your company name or logo. Ideal for corporate gifts, employee welcome kits, events and festive gifting.", "3-in-1-gift-set-notebook-pen-keychain-box"),
+  product("pamphlets", "Flyers", "Bright, full-colour flyers for events, promotions and announcements.", "flyers"),
+  product("bill-books", "Bill Books", "Bill books with your shop name, address and serial numbering.", "bill-books"),
+  product("bill-books", "GST Invoice Books", "Invoice books with GSTIN and tax columns in duplicate or triplicate.", "gst-invoice-books"),
+  product("bill-books", "Receipt Books", "Cash and payment receipt books on carbon or NCR paper.", "receipt-books"),
+  product("letterheads", "Letterheads", "Company letterheads printed on quality bond paper.", "letterheads"),
+  product("letterheads", "Printed Envelopes", "Envelopes in all standard sizes with your logo and address.", "printed-envelopes"),
+  product("letterheads", "Letterhead & Envelope Set", "A matching set designed together for a consistent brand look.", "letterhead-and-envelope-set"),
+  product("stickers", "Product Label Stickers", "Labels for bottles, jars, boxes and packets with your product details.", "product-label-stickers"),
+  product("stickers", "Logo & Branding Stickers", "Logo stickers for packaging, bags, shop windows and vehicles.", "logo-and-branding-stickers"),
+  product("stickers", "Custom Shape Stickers", "Stickers cut to any shape or size you need.", "custom-shape-stickers"),
+  product("offset-digital", "Bulk Offset Printing", "High-volume offset printing at the best per-copy rate.", "bulk-offset-printing"),
+  product("offset-digital", "Digital Printing", "Quick short-run digital printing — small quantities, fast turnaround.", "digital-printing"),
+  product("offset-digital", "Multi-colour Printing", "Single, two-colour and full-colour printing jobs of every kind.", "multi-colour-printing"),
+  product("notices", "Temple Festival Notices", "Festival notices with programme details, deity images and donor lists.", "temple-festival-notices"),
+  product("notices", "Function & Event Notices", "Notices for functions, meetings and community events.", "function-and-event-notices"),
+  product("notices", "Invitations", "Invitations for temple festivals, functions and ceremonies.", "invitations"),
+  product("vibhuti-cover", "Printed Vibhuti Covers", "Vibhuti covers printed with the temple name and deity image.", "printed-vibhuti-covers"),
+  product("vibhuti-cover", "Custom Size Vibhuti Covers", "Vibhuti covers made to your size, in bulk quantities.", "custom-size-vibhuti-covers"),
+];
+
+/** WhatsApp enquiry for one product — same wording as paprinters.in */
+export const productEnquiry = (name: string) =>
+  whatsappWith(`Hello, I would like to enquire about ${name}. Please share the price, available options and delivery time.`);
 
 /** Pages of the animated 3D diary in the hero. */
 export const diaryPages = [
@@ -154,17 +200,17 @@ export const diaryPages = [
 
 /** Options for the "Required Printing Service" field. */
 export const serviceOptions = [
-  "Offset & Digital Printing",
+  "General enquiry",
   "Visiting Cards",
   "Pamphlets, Brochures & Flyers",
   "Bill Books & Invoice Books",
   "Letterheads & Envelopes",
   "Stickers",
+  "Offset & Digital Printing",
   "Notice & Temple Festival Printing",
-  "Vibhuti Covers",
+  "Vibhuti Cover",
   "Undated Diaries (2027–2029)",
   "Corporate Gifts (Diaries, Pens, Keychains)",
-  "Other",
 ] as const;
 
 export type WorkItem = {

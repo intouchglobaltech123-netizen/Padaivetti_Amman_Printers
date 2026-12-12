@@ -52,7 +52,7 @@ export function Contact() {
               Visit, call or message us.
             </h2>
             <p className={styles.lead}>
-              Drop by our shop in Shastri Nagar, Erode, or reach out — we&rsquo;re happy to help plan your next print
+              Drop by our shop in Sastri Nagar, Erode, or reach out — we&rsquo;re happy to help plan your next print
               job.
             </p>
           </Reveal>
@@ -133,7 +133,7 @@ export function Contact() {
         <Reveal className={styles.mapPanel} delay={120}>
           <iframe
             className={styles.map}
-            title={`Map showing ${business.name}, Shastri Nagar, Erode`}
+            title={`Map showing ${business.name}, Sastri Nagar, Erode`}
             src={links.mapsEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -143,7 +143,7 @@ export function Contact() {
               <MapPin size={18} aria-hidden="true" />
             </span>
             <span className={styles.mapText}>
-              <strong>Shastri Nagar, Erode</strong>
+              <strong>Sastri Nagar, Erode</strong>
               Tamil Nadu – {business.address.postalCode}
             </span>
             <a href={links.maps} target="_blank" rel="noopener noreferrer" className="btn btn-navy btn-sm">
