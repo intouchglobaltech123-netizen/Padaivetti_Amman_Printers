@@ -1,8 +1,8 @@
 import { Flower2, IdCard, Mails, Newspaper, Package, Printer, Receipt, Sticker, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services, type ServiceIcon } from "@/data/site";
-import { EnquireLink } from "./EnquireLink";
+import { products, services, type ServiceIcon } from "@/data/site";
+import { BrowseLink } from "./BrowseLink";
 import styles from "./Services.module.css";
 
 const icons: Record<ServiceIcon, LucideIcon> = {
@@ -24,12 +24,17 @@ export function Services() {
           eyebrow="What we print"
           title="Our Services"
           titleId="services-title"
-          lead="From visiting cards to festival prints — everything your business and events need on paper, printed with precise colour and consistent quality."
+          action={
+            <BrowseLink category="all" className="btn btn-outline">
+              View all {products.length} products
+            </BrowseLink>
+          }
         />
 
         <ul className={styles.grid}>
           {services.map((service, i) => {
             const Icon = icons[service.icon];
+            const count = products.filter((p) => p.category === service.id).length;
             return (
               <Reveal as="li" key={service.id} className={styles.card} delay={(i % 4) * 80}>
                 <span className={styles.index} aria-hidden="true">
@@ -38,11 +43,15 @@ export function Services() {
                 <span className={styles.icon}>
                   <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
                 </span>
+                <p className={styles.count}>
+                  {count} {count === 1 ? "product" : "products"}
+                </p>
                 <h3 className={styles.title}>{service.title}</h3>
                 <p className={styles.text}>{service.description}</p>
-                <EnquireLink service={service.formValue} className={styles.link}>
-                  <span className="sr-only">Enquire about {service.title}</span>
-                </EnquireLink>
+                <BrowseLink category={service.id} className={styles.link}>
+                  Browse
+                  <span className="sr-only"> {service.title}</span>
+                </BrowseLink>
               </Reveal>
             );
           })}

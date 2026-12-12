@@ -8,6 +8,7 @@ import { HeroScroll } from "@/components/sections/HeroScroll";
 import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
+import { Products } from "@/components/sections/Products";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { Work } from "@/components/sections/Work";
 import { business, links } from "@/data/site";
@@ -55,6 +56,7 @@ export default function Home() {
           <TrustHighlights />
         </HeroScroll>
         <Services />
+        <Products />
         <Diaries />
         <Work />
         <Process />

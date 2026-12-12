@@ -24,8 +24,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
             <Logo decorative />
           </a>
           <p className={styles.about}>
-            {business.promise} {business.name} is an offset &amp; digital printing company in Erode, established in{" "}
-            {business.established}. Design • Print • Brand • Grow.
+            {business.summary}
           </p>
         </div>
 

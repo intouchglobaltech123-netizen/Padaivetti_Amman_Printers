@@ -73,7 +73,7 @@ export function Hero({ id = "top" }: { id?: string }) {
           <div className={styles.stack}>
             {/* 1 · Print */}
             <div className={styles.slide} data-pos={pos(0)} aria-hidden={hidden(0)} inert={hidden(0) || undefined}>
-              <p className={`eyebrow ${styles.eyebrow}`}>Est. 2025 · Your ideas, perfectly printed</p>
+              <p className={`eyebrow ${styles.eyebrow}`}>PA Printers · Offset &amp; Digital Printers</p>
 
               <h1 id={`${id}-title`} className={styles.title}>
                 {leadWords.map((word, i) => (
@@ -90,17 +90,17 @@ export function Hero({ id = "top" }: { id?: string }) {
               </h1>
 
               <p className={styles.lead}>
-                Quality printing, fast and friendly.
+                Quality printing, delivered on time.
                 <span className={styles.leadMore}>
                   {" "}
-                  From visiting cards to branded diaries, we deliver precise colour, high-resolution output and
-                  consistent quality on every job.
+                  Visiting cards, pamphlets, bill books, letterheads, stickers, temple festival notices and vibhuti
+                  covers — printed in Erode by an offset &amp; digital printing press.
                 </span>
               </p>
 
               <div className={styles.actions}>
-                <a href="#work" className="btn btn-primary">
-                  Explore Our Work <ArrowRight size={18} aria-hidden="true" />
+                <a href="#products" className="btn btn-primary">
+                  View Our Products <ArrowRight size={18} aria-hidden="true" />
                 </a>
                 <a href="#order" className="btn btn-outline">
                   Start an Order <ArrowRight size={18} aria-hidden="true" />
