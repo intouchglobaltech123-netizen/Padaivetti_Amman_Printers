@@ -277,6 +277,36 @@
   transform: translateY(-1px);
 }
 
+/* wordmark beside the logo, as on paprinters.in */
+.brand {
+  gap: 12px;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordName {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.wordTag {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
 .callBtn {
   display: none;
 }
@@ -345,3 +375,34 @@
     border-radius: 22px;
   }
 }
+
+@media (max-width: 1180px) and (min-width: 961px) {
+  /* room for the link pill on small laptops */
+  .wordTag {
+    display: none;
+  }
+  .wordName {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  .brand {
+    gap: 9px;
+  }
+  .wordName {
+    font-size: 19px;
+  }
+  .wordTag {
+    margin-top: 4px;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 340px) {
+  .wordTag {
+    display: none;
+  }
+}
+

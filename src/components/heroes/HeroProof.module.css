@@ -1,0 +1,584 @@
+/* ── Proof sheet hero: CMYK plates separate, register and print ── */
+.hero {
+  --iso: rotate(-30deg) skewX(30deg) scaleY(0.864);
+  --ease-plate: cubic-bezier(0.65, 0, 0.2, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 560px;
+  height: calc(100svh - var(--header-h));
+  background:
+    radial-gradient(70% 80% at 75% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #faf8f3 0%, #f3efe6 100%);
+  color: var(--navy);
+}
+
+/* faint cutting-mat grid */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(7, 28, 67, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 28, 67, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(90% 90% at 70% 50%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(90% 90% at 70% 50%, #000 30%, transparent 85%);
+}
+
+.corner {
+  position: absolute;
+  top: 18px;
+  width: 22px;
+  height: 22px;
+  color: rgba(7, 28, 67, 0.35);
+}
+
+.tl {
+  left: 18px;
+}
+
+.tr {
+  right: 18px;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  width: 100%;
+}
+
+/* ── copy ── */
+.copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+}
+
+.copy p {
+  text-align: left;
+  hyphens: manual;
+}
+
+.slides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide {
+  grid-area: 1 / 1;
+  align-self: end;
+  pointer-events: none;
+}
+
+.slide[data-on="true"] {
+  pointer-events: auto;
+}
+
+.kicker {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5vw, 74px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line > span {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.85s var(--ease);
+}
+
+/* the accent word is printed in process colours */
+.accent {
+  color: transparent;
+  background: linear-gradient(90deg, #00a0e3 0%, #e5007e 45%, #d10d25 70%, #f0b400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.lead {
+  max-width: 460px;
+  margin: 20px 0 0;
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.slide[data-on="true"] .kicker {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+
+.slide[data-on="true"] .line > span {
+  transform: none;
+  transition-delay: calc(0.1s + var(--j) * 0.08s);
+}
+
+.slide[data-on="true"] .lead {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+}
+
+.slide[data-on="false"] .line > span {
+  transform: translate3d(0, -105%, 0);
+  transition-duration: 0.45s;
+  transition-delay: calc(var(--j) * 0.04s);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.wa {
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+}
+
+.wa:hover {
+  background: #1fa855;
+  border-color: #1fa855;
+  color: #fff;
+}
+
+/* step selector with ink dots */
+.steps {
+  display: flex;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.steps b {
+  font-size: 11px;
+  color: var(--red);
+}
+
+.steps button[data-state="current"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.steps button[data-state="current"] b {
+  color: #e6c877;
+}
+
+.steps button[data-state="done"] {
+  color: var(--navy);
+}
+
+.steps button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ── proof sheet ── */
+.visual {
+  position: relative;
+  height: min(78%, 640px);
+  min-height: 380px;
+}
+
+.sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 560px;
+  margin: -280px 0 0 -320px;
+  transform: scale(var(--fit, 1));
+}
+
+.plates {
+  position: absolute;
+  inset: 0 0 56px;
+  isolation: isolate;
+}
+
+.plate,
+.final {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 440px;
+  height: 329px;
+  margin: -164px 0 0 -220px;
+  transition:
+    transform 1.15s var(--ease-plate),
+    opacity 0.6s var(--ease),
+    box-shadow 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.plate {
+  background: #fff;
+  mix-blend-mode: multiply;
+  box-shadow: 0 0 0 1px rgba(7, 28, 67, 0.12);
+}
+
+.img {
+  object-fit: cover;
+}
+
+/* 01 · separate: plates float apart, stacked in isometric view */
+.hero[data-step="0"] .plate {
+  transform: translate3d(0, calc((var(--i) - 1.5) * 70px + 14px), 0) scale(0.84) var(--iso);
+  box-shadow:
+    0 0 0 1px rgba(7, 28, 67, 0.14),
+    0 26px 40px -24px rgba(7, 28, 67, 0.45);
+}
+
+/* 02 · register: the plates come together into one full-colour sheet */
+.hero[data-step="1"] .plate {
+  transform: var(--iso);
+}
+
+.hero[data-step="1"] .plate {
+  transition-delay: calc((3 - var(--i)) * 70ms);
+}
+
+/* 03 · print: the sheet lies flat as the finished proof */
+.hero[data-step="2"] .plate {
+  transform: translate3d(0, -6px, 0) scale(1.08);
+}
+
+.final {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(1.08);
+  box-shadow: 0 30px 60px -30px rgba(7, 28, 67, 0.55);
+  pointer-events: none;
+}
+
+.hero[data-step="0"] .final,
+.hero[data-step="1"] .final {
+  transform: var(--iso);
+}
+
+.hero[data-step="2"] .final {
+  opacity: 1;
+  transition-delay: 0.65s, 0.65s, 0.65s;
+}
+
+/* plate name tags */
+.tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  box-shadow: 0 0 0 1px rgba(7, 28, 67, 0.12);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.tag i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.plate[data-k="c"] .tag i,
+.bar i[data-b="c"] {
+  background: #00a0e3;
+}
+
+.plate[data-k="m"] .tag i,
+.bar i[data-b="m"] {
+  background: #e5007e;
+}
+
+.plate[data-k="y"] .tag i,
+.bar i[data-b="y"] {
+  background: #ffe600;
+}
+
+.plate[data-k="k"] .tag i,
+.bar i[data-b="k"] {
+  background: #1c1c20;
+}
+
+.hero[data-step="0"] .tag {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+
+/* registration marks: they meet as one mark when the plates are in register */
+.reg {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transition: opacity 0.5s var(--ease);
+}
+
+.regA {
+  right: 12px;
+  top: 12px;
+}
+
+.regB {
+  left: 12px;
+  bottom: 12px;
+}
+
+.plate[data-k="c"] .reg {
+  color: #00a0e3;
+}
+
+.plate[data-k="m"] .reg {
+  color: #e5007e;
+}
+
+.plate[data-k="y"] .reg {
+  color: #e0c400;
+}
+
+.plate[data-k="k"] .reg {
+  color: #1c1c20;
+}
+
+.hero[data-step="2"] .reg {
+  opacity: 0;
+}
+
+/* crop marks around the finished proof */
+.crop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 500px;
+  height: 386px;
+  margin: -199px 0 0 -250px;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  background:
+    linear-gradient(var(--navy), var(--navy)) left 0 top 18px / 14px 1px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) left 18px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) right 0 top 18px / 14px 1px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) right 18px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) left 0 bottom 18px / 14px 1px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) left 18px bottom 0 / 1px 14px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) right 0 bottom 18px / 14px 1px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) right 18px bottom 0 / 1px 14px no-repeat;
+}
+
+.hero[data-step="2"] .crop {
+  opacity: 0.55;
+  transition-delay: 0.9s;
+}
+
+/* the approval stamp */
+.stamp {
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--red);
+  border-radius: 50%;
+  outline: 1px solid rgba(209, 13, 37, 0.5);
+  outline-offset: -9px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -14deg;
+  opacity: 0;
+  transform: scale(1.8);
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.stamp small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans, inherit);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.hero[data-step="2"] .stamp {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.25s;
+}
+
+/* colour control bar under the sheet */
+.bar {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  translate: -50% 0;
+}
+
+.bar i {
+  width: 22px;
+  height: 14px;
+}
+
+.bar i[data-b="cm"] {
+  background: #2a3e9c;
+}
+
+.bar i[data-b="my"] {
+  background: #e62e2d;
+}
+
+.bar i[data-b="cy"] {
+  background: #009b4c;
+}
+
+.bar span {
+  margin-left: 10px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(7, 28, 67, 0.5);
+}
+
+/* ── phones: the sheet on top, words underneath ── */
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 6px;
+    padding-top: 12px;
+    padding-bottom: 22px;
+  }
+  .visual {
+    order: -1;
+    height: auto;
+    min-height: 0;
+  }
+  .title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+  .kicker {
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+  .lead {
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+  .actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .actions > :global(.btn) {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .waLong {
+    display: none;
+  }
+  .steps {
+    margin-top: 14px;
+  }
+  .steps button {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .corner {
+    display: none;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 861px) {
+  .title {
+    font-size: clamp(36px, 4.2vw, 56px);
+  }
+  .steps {
+    margin-top: 20px;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .final,
+  .stamp,
+  .line > span,
+  .lead,
+  .kicker {
+    transition: none;
+  }
+}

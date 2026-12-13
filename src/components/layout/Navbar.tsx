@@ -91,6 +91,10 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
       <div className={styles.bar}>
         <Link href={onHome ? "#top" : "/"} className={styles.brand} aria-label={`${business.name} — back to top`} onClick={close}>
           <Logo decorative />
+          <span className={styles.wordmark}>
+            <span className={styles.wordName}>PA Printers</span>
+            <span className={styles.wordTag}>Offset &amp; Digital Printing</span>
+          </span>
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Primary">

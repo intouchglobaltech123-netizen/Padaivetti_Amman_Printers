@@ -3,6 +3,7 @@ import { Hero, type HeroVisualKind } from "@/components/sections/Hero";
 import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
 import { HeroFilmScroll } from "./HeroFilmScroll";
+import { HeroProof } from "./HeroProof";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
 import { HeroBrochure } from "./HeroBrochure";
@@ -50,6 +51,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  proof: {
+    name: "Proof sheet: four inks to one print (new)",
+    description: "A real photo splits into its cyan, magenta, yellow and black plates, registers back into full colour, then lands as an approved proof — one step per scroll.",
+    Component: HeroProof,
+  },
   "film-scroll": {
     name: "Film scroll: ink to impression (new)",
     description: "A 10-second film fills the screen and plays chapter by chapter as you scroll: ink, press, delivered. Scrolling back rewinds it.",
