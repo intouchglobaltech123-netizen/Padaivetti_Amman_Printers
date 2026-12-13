@@ -27,6 +27,11 @@
   flex: 0 0 auto;
 }
 
+/* a single full-screen child fills the pinned area */
+.sticky[data-solo] > :first-child {
+  flex: 1 1 auto;
+}
+
 @media (max-width: 860px) {
   .scroller {
     height: calc((100svh - var(--header-h)) * 2.2);

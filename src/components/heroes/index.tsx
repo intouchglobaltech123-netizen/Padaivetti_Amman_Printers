@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { Hero, type HeroVisualKind } from "@/components/sections/Hero";
 import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
+import { HeroFilmScroll } from "./HeroFilmScroll";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
 import { HeroBrochure } from "./HeroBrochure";
@@ -49,6 +50,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  "film-scroll": {
+    name: "Film scroll: ink to impression (new)",
+    description: "A 10-second film fills the screen and plays chapter by chapter as you scroll: ink, press, delivered. Scrolling back rewinds it.",
+    Component: HeroFilmScroll,
+  },
   "scroll-photo": {
     name: "Scroll stages + 3D realistic photos (recommended)",
     description: "The 3D scroll hero rebuilt with realistic photographs: cards, then diaries & gifts, then a flat-lay collage of every print.",
