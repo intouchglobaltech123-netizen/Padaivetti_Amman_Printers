@@ -8,7 +8,7 @@
   display: flex;
   min-height: 560px;
   height: calc(100svh - var(--header-h));
-  background: #061633;
+  background: #0a2459;
   color: #fff;
 }
 
@@ -17,11 +17,14 @@
   position: absolute;
   inset: 0;
   z-index: -4;
+  /* royal sapphire: a deep jewel blue lit from behind the proof */
   background:
-    radial-gradient(55% 75% at 72% 48%, rgba(46, 96, 176, 0.55) 0%, rgba(20, 54, 112, 0.3) 40%, rgba(7, 28, 67, 0) 72%),
-    radial-gradient(45% 60% at 12% 10%, rgba(30, 70, 140, 0.35) 0%, rgba(30, 70, 140, 0) 70%),
-    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.14) 0%, rgba(214, 180, 92, 0) 62%),
-    linear-gradient(155deg, #0c2758 0%, #071c43 45%, #030c20 100%);
+    linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.85) 40px, rgba(10, 36, 89, 0) 190px),
+    linear-gradient(115deg, rgba(120, 165, 255, 0) 30%, rgba(120, 165, 255, 0.07) 46%, rgba(120, 165, 255, 0) 60%),
+    radial-gradient(52% 72% at 72% 50%, rgba(64, 124, 236, 0.62) 0%, rgba(30, 78, 178, 0.38) 38%, rgba(12, 40, 110, 0) 72%),
+    radial-gradient(40% 55% at 14% 18%, rgba(44, 96, 210, 0.38) 0%, rgba(44, 96, 210, 0) 70%),
+    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.16) 0%, rgba(214, 180, 92, 0) 62%),
+    linear-gradient(165deg, #0c2c6e 0%, #0a2459 32%, #061641 64%, #030b26 100%);
 }
 
 /* darker corners */
@@ -29,7 +32,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 100% at 60% 45%, rgba(2, 8, 22, 0) 55%, rgba(2, 8, 22, 0.6) 100%);
+  background: radial-gradient(120% 100% at 60% 55%, rgba(2, 8, 26, 0) 58%, rgba(2, 8, 26, 0.55) 100%);
 }
 
 .rosette {
@@ -91,6 +94,19 @@
   will-change: transform;
   animation: dustRise 70s linear infinite;
   pointer-events: none;
+}
+
+/* top fade: the backdrop melts seamlessly into the navy header */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.7) 35%, rgba(10, 36, 89, 0) 100%);
 }
 
 /* thin gold rule along the bottom */

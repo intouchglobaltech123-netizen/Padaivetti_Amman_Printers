@@ -413,3 +413,80 @@
   }
 }
 
+/* ═══ Over the dark hero: the header melts into the royal-blue backdrop ═══ */
+.header.onDark {
+  background: #0a2459;
+  box-shadow: none;
+}
+
+.onDark .brand {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(230, 200, 119, 0.35);
+}
+
+/* the logo keeps its own white badge so its colours stay true */
+.onDark .brand > img {
+  padding: 3px 5px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.onDark .wordName {
+  color: #fff;
+}
+
+.onDark .wordTag {
+  color: #e6c877;
+}
+
+.onDark .desktopNav {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.onDark .navLink {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.onDark .navLink:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.onDark .navLink.active {
+  color: #fff;
+  background: var(--red);
+}
+
+.onDark .quote {
+  box-shadow: 0 10px 24px -10px rgba(209, 13, 37, 0.8);
+}
+
+@media (max-width: 960px) {
+  .header.onDark {
+    background: #0a2459;
+  }
+
+  .onDark .bar {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(230, 200, 119, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .onDark .brand {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .onDark .callBtn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .onDark .toggle {
+    background: #e6c877;
+    color: var(--navy);
+  }
+}
+

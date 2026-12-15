@@ -88,7 +88,7 @@ function Proof({ id }: { id: string }) {
   }, []);
 
   return (
-    <section className={s.hero} id={id} aria-labelledby={`${id}-title`} data-step={current}>
+    <section className={s.hero} id={id} aria-labelledby={`${id}-title`} data-step={current} data-header-dark>
       <span className={s.velvet} aria-hidden="true" />
       <span className={s.rosette} style={{ "--g": ROSETTE } as React.CSSProperties} aria-hidden="true" />
       <span className={s.spot} aria-hidden="true" />
