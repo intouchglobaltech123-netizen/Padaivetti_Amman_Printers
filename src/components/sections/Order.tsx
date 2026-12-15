@@ -6,10 +6,9 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import styles from "./Order.module.css";
 
 const assurances = [
-  "Proof approval before printing",
-  "Small and bulk quantities",
-  "Offset and digital printing under one roof",
-  "Friendly, direct support",
+  "Help choosing the right paper, size and finish",
+  "Printing starts only after you approve the proof",
+  "Wholesale and retail orders welcome",
 ];
 
 export function Order() {
@@ -23,12 +22,13 @@ export function Order() {
 
       <div className={`container ${styles.layout}`}>
         <Reveal className={styles.intro}>
-          <p className="eyebrow">Contact us</p>
+          <p className="eyebrow">Start an order</p>
           <h2 id="order-title" className={`section-title ${styles.title}`}>
-            Let&rsquo;s Print It for You
+            Let&rsquo;s Bring Your Ideas to Print.
           </h2>
           <p className={styles.lead}>
-            Share your requirement and we will respond with paper options, design details and a quotation.
+            Tell us what you need and we&rsquo;ll get back to you with the best options, pricing and timeline for your
+            order.
           </p>
 
           <ul className={styles.assurances}>

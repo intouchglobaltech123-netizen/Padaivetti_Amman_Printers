@@ -28,7 +28,7 @@ const steps = [
   {
     no: "01",
     label: "Separate",
-    kicker: "PA Printers · Offset & Digital Printers",
+    kicker: "Est. 2025 · Your ideas, perfectly printed",
     title: ["Four inks.", "One perfect", "colour."],
     accent: 2,
     lead: "Every job is separated into cyan, magenta, yellow and black — the four process inks behind every great print.",
@@ -44,7 +44,7 @@ const steps = [
   {
     no: "03",
     label: "Print",
-    kicker: "Proof approval before printing",
+    kicker: "Approved by you before we print",
     title: ["Proofed.", "Printed.", "On time."],
     accent: 2,
     lead: "You approve the proof, we print it and deliver on time — visiting cards, bill books, stickers and more, in Erode.",
@@ -120,8 +120,8 @@ function Proof({ id }: { id: string }) {
           </div>
 
           <div className={s.actions}>
-            <a href="#products" className="btn btn-primary">
-              View Our Products <ArrowRight size={18} aria-hidden="true" />
+            <a href="#work" className="btn btn-primary">
+              Explore Our Work <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href={links.whatsapp} className={`btn ${s.wa}`} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} />

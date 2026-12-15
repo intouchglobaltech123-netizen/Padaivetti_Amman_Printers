@@ -12,9 +12,8 @@ export function Process() {
       <div className="container">
         <SectionHeading
           eyebrow="How it works"
-          title="Printing, Made Simple"
+          title="From idea to print in four simple steps."
           titleId="process-title"
-          lead="Tell us what you need printed, the quantity and when you need it. We suggest the right paper and printing method, share a proof for your approval and print it on time. Send your requirement on WhatsApp for a quick quotation."
         />
 
         <ProcessTimeline>

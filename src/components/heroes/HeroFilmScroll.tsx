@@ -31,18 +31,18 @@ const chapters = [
   {
     no: "01",
     label: "Ink",
-    kicker: "PA Printers · Offset & Digital Printers",
+    kicker: "Est. 2025 · Your ideas, perfectly printed",
     title: ["Every great print", "starts with a", "single drop."],
     accent: 2,
-    lead: "Quality printing, delivered on time — precise colour on every job, printed in Erode.",
+    lead: "Quality printing, fast and friendly — precise colour on every job, printed in Erode.",
   },
   {
     no: "02",
     label: "Press",
-    kicker: "Offset for bulk · Digital for short runs",
+    kicker: "Offset & digital printing",
     title: ["Pressed to", "perfection,", "sheet by sheet."],
     accent: 1,
-    lead: "Visiting cards, pamphlets, bill books, letterheads and stickers — every job checked before delivery.",
+    lead: "Visiting cards, brochures, bill books, letterheads and stickers — consistent quality on every job.",
   },
   {
     no: "03",
@@ -50,7 +50,7 @@ const chapters = [
     kicker: "Ready when you need it",
     title: ["Your brand,", "ready to", "hand over."],
     accent: 0,
-    lead: "Diaries, gift sets, temple festival notices and vibhuti covers — on time, every time.",
+    lead: "Undated diaries, corporate gifts, temple festival prints and vibhuti covers — on time, every time.",
   },
 ];
 
@@ -167,8 +167,8 @@ function Film({ id }: { id: string }) {
           ))}
 
           <div className={s.actions}>
-            <a href="#products" className="btn btn-primary">
-              View Our Products <ArrowRight size={18} aria-hidden="true" />
+            <a href="#work" className="btn btn-primary">
+              Explore Our Work <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href={links.whatsapp} className={`btn ${s.ghost}`} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} />
