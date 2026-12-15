@@ -35,9 +35,15 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // the hero may appear after the loading screen: check again when the page changes
+    const watch = new MutationObserver(onScroll);
+    watch.observe(document.body, { childList: true, subtree: true });
+    const stopWatching = window.setTimeout(() => watch.disconnect(), 10000);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      watch.disconnect();
+      window.clearTimeout(stopWatching);
     };
   }, [onHome]);
 
