@@ -155,7 +155,7 @@
   }
 }
 
-/* ══ Royal edition: brocade, stage light, bokeh, silk and a gilded frame ══ */
+/* ══ Royal edition: brocade, stage light, silk and a gold horizon ══ */
 .backdrop[data-royal] .velvet {
   background:
     linear-gradient(115deg, rgba(140, 180, 255, 0) 28%, rgba(140, 180, 255, 0.1) 45%, rgba(140, 180, 255, 0) 60%),
@@ -266,60 +266,8 @@
   box-shadow: 0 0 18px 2px rgba(246, 223, 157, 0.5);
 }
 
-/* the gilded double frame with ornate corners */
-.frame {
-  --inset: 16px;
-  --corner: 84px;
-  position: absolute;
-  inset: var(--inset);
-  border: 1px solid rgba(230, 200, 119, 0.32);
-  opacity: 0;
-  animation: fadeIn 1.8s var(--ease) 0.6s forwards;
-}
-
-.frame::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(230, 200, 119, 0.16);
-}
-
-.frame i {
-  position: absolute;
-  width: var(--corner);
-  height: var(--corner);
-  background: var(--f) center / contain no-repeat;
-  filter: drop-shadow(0 0 6px rgba(230, 200, 119, 0.35));
-}
-
-.frame i:nth-child(1) {
-  top: -1px;
-  left: -1px;
-}
-
-.frame i:nth-child(2) {
-  top: -1px;
-  right: -1px;
-  transform: scaleX(-1);
-}
-
-.frame i:nth-child(3) {
-  bottom: -1px;
-  left: -1px;
-  transform: scaleY(-1);
-}
-
-.frame i:nth-child(4) {
-  bottom: -1px;
-  right: -1px;
-  transform: scale(-1, -1);
-}
 
 @media (max-width: 860px) {
-  .frame {
-    --inset: 8px;
-    --corner: 48px;
-  }
   .damask {
     -webkit-mask-image: radial-gradient(80% 60% at 50% 30%, transparent 25%, #000 85%);
     mask-image: radial-gradient(80% 60% at 50% 30%, transparent 25%, #000 85%);
@@ -332,12 +280,9 @@
   .silk {
     animation: none;
   }
-  .frame {
-    animation: fadeIn 0.01s forwards;
-  }
 }
 
-/* royal edition, kept calm: quieter rosette and rays, faint brocade, one frame line */
+/* royal edition, kept calm: quieter rosette and rays, faint brocade */
 .backdrop[data-royal] .rosette {
   animation: fadeSoft 2.2s var(--ease) 0.3s forwards;
 }
@@ -362,27 +307,6 @@
   opacity: 0.3;
 }
 
-.backdrop[data-royal] .frame {
-  border-color: rgba(230, 200, 119, 0.28);
-}
 
-.backdrop[data-royal] .frame::before {
-  display: none;
-}
 
-.backdrop[data-royal] .frame i {
-  filter: none;
-  opacity: 0.85;
-}
 
-/* the frame's top edge and top corners are drawn around the header, so the
-   border wraps the whole first screen */
-.backdrop[data-royal] .frame {
-  top: 0;
-  border-top: 0;
-}
-
-.backdrop[data-royal] .frame i:nth-child(1),
-.backdrop[data-royal] .frame i:nth-child(2) {
-  display: none;
-}

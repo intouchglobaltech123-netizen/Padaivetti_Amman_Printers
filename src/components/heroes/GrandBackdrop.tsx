@@ -29,20 +29,6 @@ const DAMASK = `url("data:image/svg+xml,${encodeURIComponent(
     `</g></svg>`,
 )}")`;
 
-/** an ornate gold corner flourish (top-left; the others are mirrored in CSS) */
-const FLOURISH = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'>` +
-    `<g fill='none' stroke='rgb(230,200,119)' stroke-width='1.2' stroke-linecap='round'>` +
-    `<path d='M4 96V22Q4 4 22 4H96'/>` +
-    `<path d='M11 80V28Q11 11 28 11H80' stroke-opacity='.6'/>` +
-    `<path d='M20 52C20 30 30 20 52 20' stroke-opacity='.9'/>` +
-    `<path d='M20 52C28 52 32 46 30 40C28 34 21 36 22 42'/>` +
-    `<path d='M52 20C52 28 46 32 40 30C34 28 36 21 42 22'/>` +
-    `<path d='M26 26C34 34 40 36 46 36' stroke-opacity='.7'/>` +
-    `<path d='M26 26C34 34 36 40 36 46' stroke-opacity='.7'/>` +
-    `</g><g fill='rgb(230,200,119)'><circle cx='26' cy='26' r='3.2'/><circle cx='96' cy='4' r='1.8'/><circle cx='4' cy='96' r='1.8'/>` +
-    `<path d='M60 4l4 -3l4 3l-4 3z'/><path d='M4 60l-3 4l3 4l3 -4z'/></g></svg>`,
-)}")`;
 
 export function GrandBackdrop({ royal = false }: { royal?: boolean }) {
   return (
@@ -61,14 +47,6 @@ export function GrandBackdrop({ royal = false }: { royal?: boolean }) {
         </>
       )}
       <span className={s.top} />
-      {royal && (
-        <span className={s.frame} style={{ "--f": FLOURISH } as React.CSSProperties}>
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-      )}
     </div>
   );
 }
