@@ -374,3 +374,15 @@
   filter: none;
   opacity: 0.85;
 }
+
+/* the frame's top edge and top corners are drawn around the header, so the
+   border wraps the whole first screen */
+.backdrop[data-royal] .frame {
+  top: 0;
+  border-top: 0;
+}
+
+.backdrop[data-royal] .frame i:nth-child(1),
+.backdrop[data-royal] .frame i:nth-child(2) {
+  display: none;
+}
