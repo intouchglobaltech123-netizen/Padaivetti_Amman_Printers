@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { photos, workItems } from "@/data/site";
-import { STAGE_AT, useHeroScroll } from "./HeroScroll";
+import { useHeroScroll } from "./HeroScroll";
 import v from "./HeroVisual.module.css";
 import styles from "./HeroPhotoScene.module.css";
 
@@ -224,7 +224,7 @@ export function HeroPhotoScene() {
   // smooth, frame-by-frame scroll animation
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let target = 0;
+    let target = SCENE_AT[0];
     let now = reduce ? 0 : -0.3;
     let tilt = { x: 0, y: 0 };
     let tiltNow = { x: 0, y: 0 };
@@ -269,10 +269,11 @@ export function HeroPhotoScene() {
       if (!raf) raf = requestAnimationFrame(render);
     };
 
-    // each stage glides to its own pose; a little of the raw scroll is mixed
-    // in so the prints still answer the finger or wheel before a stage commits
-    const unsubscribe = subscribe((p, s) => {
-      target = Math.max(0, Math.min(1, SCENE_AT[s] + (p - STAGE_AT[s]) * 0.3));
+    // one scroll, one change: the prints hold still until a stage commits,
+    // then glide once to that stage's pose
+    const unsubscribe = subscribe((_p, s) => {
+      if (SCENE_AT[s] === target) return;
+      target = SCENE_AT[s];
       kick();
     });
     kick();
