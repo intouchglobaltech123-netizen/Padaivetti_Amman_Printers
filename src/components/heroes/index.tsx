@@ -5,6 +5,7 @@ import { HeroScroll } from "@/components/sections/HeroScroll";
 import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
 import { HeroCardStudio } from "./HeroCardStudio";
+import { HeroShowroom } from "./HeroShowroom";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
 import { HeroBrochure } from "./HeroBrochure";
@@ -52,6 +53,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  showroom: {
+    name: "Showroom ring: spin through real work (new)",
+    description: "PA Printers' real jobs on a 3D ring — drag or swipe to spin, tap a piece to open it and ask about it on WhatsApp. Each scroll turns the ring to a group.",
+    Component: HeroShowroom,
+  },
   "card-studio": {
     name: "Card studio: design your own visiting card (new)",
     description: "Visitors type their name and business, pick matte, gloss or gold foil, and watch a 3D card update live — then order it on WhatsApp. One step per scroll.",
