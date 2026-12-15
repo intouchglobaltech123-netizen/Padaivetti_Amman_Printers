@@ -58,7 +58,7 @@ function PremiumPhotoHero({ id }: HeroProps) {
   return (
     <HeroScroll>
       <Hero visual="photo3d" premium id={id} />
-      <TrustHighlights />
+      <TrustHighlights tone="royal" />
     </HeroScroll>
   );
 }

@@ -7,9 +7,9 @@ const highlights = [
   { icon: Clock3, title: "On-Time Delivery", text: "We value your time as much as you do." },
 ];
 
-export function TrustHighlights() {
+export function TrustHighlights({ tone }: { tone?: "royal" }) {
   return (
-    <section className={styles.strip} aria-label="Why choose PAP">
+    <section className={styles.strip} data-tone={tone} aria-label="Why choose PAP">
       <ul className={`container ${styles.list}`}>
         {highlights.map(({ icon: Icon, title, text }, i) => (
           <li key={title} className={styles.item} style={{ "--i": i } as React.CSSProperties}>

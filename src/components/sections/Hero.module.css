@@ -1164,3 +1164,9 @@
     animation: none;
   }
 }
+
+/* the grand backdrop spans the whole first screen (hero and highlights):
+   with the hero unpositioned, the backdrop sizes itself to the pinned area */
+.hero[data-premium] {
+  position: static;
+}
