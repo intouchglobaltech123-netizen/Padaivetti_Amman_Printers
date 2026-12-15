@@ -5,6 +5,7 @@ import { HeroScroll } from "@/components/sections/HeroScroll";
 import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
 import { HeroCardStudio } from "./HeroCardStudio";
+import { HeroSwatch } from "./HeroSwatch";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -54,6 +55,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  swatch: {
+    name: "Swatch book: a printer's colour guide (new)",
+    description: "A colour swatch guide on cream paper fans open; visitors pick a colour and see a diary printed in it, then order on WhatsApp. One step per scroll.",
+    Component: HeroSwatch,
+  },
   stamp: {
     name: "Stamp & letterpress: stamp the paper, then press and foil it (new)",
     description: "Visitors stamp the PA Printers seal on a sheet of cotton paper in red, navy, teal or gold foil; scrolls bring down a letterpress platen and fill the pressed headline with gold foil.",

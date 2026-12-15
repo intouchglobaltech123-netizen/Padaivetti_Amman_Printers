@@ -26,18 +26,26 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
 
   // Elevated header once the page scrolls; navy header while it sits over a dark hero
   const [onDark, setOnDark] = useState(false);
+  // a light hero can ask the header to take on its own paper colour
+  const [tint, setTint] = useState<string | null>(null);
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
       // use the hero that is actually on screen (a hidden copy can exist while the page streams in)
       let dark = false;
+      let paper: string | null = null;
       if (onHome) {
+        document.querySelectorAll<HTMLElement>("[data-header-tint]").forEach((hero) => {
+          const r = hero.getBoundingClientRect();
+          if (r.height > 0 && r.bottom > 72) paper = hero.dataset.headerTint || null;
+        });
         document.querySelectorAll<HTMLElement>("[data-header-dark]").forEach((hero) => {
           const r = hero.getBoundingClientRect();
           if (r.height > 0 && r.bottom > 72) dark = true;
         });
       }
       setOnDark(dark);
+      setTint(paper);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -113,6 +121,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
       className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""} ${
         onDark ? styles.onDark : ""
       }`}
+      style={tint && !open ? { background: tint, boxShadow: "none" } : undefined}
     >
       <div className={styles.bar}>
         <Link href={onHome ? "#top" : "/"} className={styles.brand} aria-label={`${business.name} — back to top`} onClick={close}>

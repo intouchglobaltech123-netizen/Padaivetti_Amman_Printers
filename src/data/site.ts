@@ -249,6 +249,6 @@ export const serviceShortNames = [
  * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
  * | "quote" | "deck" | "compare" | "stats" | "process" | "mosaic"
  * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
- * | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
+ * | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
-export const activeHero = "card-studio" as const;
+export const activeHero = "swatch" as const;
