@@ -54,7 +54,22 @@ function scrollHero(visual: HeroVisualKind) {
   return ScrollHero;
 }
 
+function PremiumPhotoHero({ id }: HeroProps) {
+  return (
+    <HeroScroll>
+      <Hero visual="photo3d" premium id={id} />
+      <TrustHighlights />
+    </HeroScroll>
+  );
+}
+
 export const heroDesigns = {
+  "premium-photo": {
+    name: "Premium edition: Print · Gifts · Grow with framed real photos (new)",
+    description: "The Print → Gifts → Grow photo hero in a grand sapphire edition: gold-foil headline, framed fine-art prints, gold numerals and rail, navy header.",
+    Component: PremiumPhotoHero,
+    includesHighlights: true,
+  },
   swatch: {
     name: "Swatch book: a printer's colour guide (new)",
     description: "A colour swatch guide on cream paper fans open; visitors pick a colour and see a diary printed in it, then order on WhatsApp. One step per scroll.",

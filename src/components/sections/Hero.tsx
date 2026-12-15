@@ -8,6 +8,7 @@ import { HeroScene } from "./HeroScene";
 import { HeroPhotoScene } from "./HeroPhotoScene";
 import { HeroVisual } from "./HeroVisual";
 import { useHeroScroll } from "./HeroScroll";
+import { GrandBackdrop } from "@/components/heroes/GrandBackdrop";
 import styles from "./Hero.module.css";
 
 const leadWords = ["Print", "that", "makes", "your", "brand"];
@@ -50,7 +51,16 @@ function Rise({ children, k }: { children: React.ReactNode; k: number }) {
 /** Which visual sits beside the copy: AI film, 3D brand kit, 3D photo prints or the opening diary. */
 export type HeroVisualKind = "video" | "3d" | "photo3d" | "diary";
 
-export function Hero({ visual = "video", id = "top" }: { visual?: HeroVisualKind; id?: string }) {
+export function Hero({
+  visual = "video",
+  id = "top",
+  premium = false,
+}: {
+  visual?: HeroVisualKind;
+  id?: string;
+  /** the grand royal-sapphire edition: jewel backdrop, gold-foil type, framed prints and a navy header */
+  premium?: boolean;
+}) {
   const { active, stage, goToStage } = useHeroScroll();
   const current = active ? stage : 0;
   const pos = (i: number) => (i === current ? "current" : i < current ? "past" : "next");
@@ -61,8 +71,11 @@ export function Hero({ visual = "video", id = "top" }: { visual?: HeroVisualKind
       className={styles.hero}
       id={id}
       aria-labelledby={`${id}-title`}
-      data-tone={visual === "photo3d" ? "midnight" : undefined}
+      data-tone={visual === "photo3d" || premium ? "midnight" : undefined}
+      data-premium={premium || undefined}
+      data-header-dark={premium || undefined}
     >
+      {premium && <GrandBackdrop />}
       <div className={styles.lux} aria-hidden="true">
         <span className={styles.luxTint} data-t="1" />
         <span className={styles.luxTint} data-t="2" />
