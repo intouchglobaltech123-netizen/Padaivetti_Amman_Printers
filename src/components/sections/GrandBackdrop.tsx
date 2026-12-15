@@ -56,7 +56,6 @@ export function GrandBackdrop({ royal = false }: { royal?: boolean }) {
         <>
           <span className={s.damask} style={{ "--d": DAMASK } as React.CSSProperties} />
           <span className={s.beams} />
-          <span className={s.bokeh} />
           <span className={s.silk} />
           <span className={s.horizon} />
         </>
