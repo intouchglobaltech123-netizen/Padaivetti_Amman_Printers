@@ -322,7 +322,10 @@
   position: relative;
   width: var(--w);
   height: calc(var(--w) / 1.75);
-  transform-style: preserve-3d;
+  /* Each card is drawn whole and layered in order (no card can slice
+     through another), with its own perspective for the 3D poses. */
+  transform-style: flat;
+  perspective: 1400px;
   animation: float 6s ease-in-out infinite;
 }
 
@@ -352,19 +355,19 @@
 }
 
 .hero[data-step="2"] .hero3d {
-  transform: translate3d(14%, -8%, 40px) rotateY(194deg) rotateX(8deg) rotateZ(-3deg);
+  transform: translate3d(20%, -24%, 0) rotateY(186deg) rotateX(6deg) rotateZ(-3deg) scale(0.94);
 }
 
 /* the printed stack fans out on the last step */
 .copyCard {
   opacity: 0;
-  transform: translate3d(0, 0, calc(var(--n) * -8px)) rotateY(-22deg) rotateX(12deg) rotateZ(-4deg);
+  transform: translate3d(0, 0, 0) rotateY(-22deg) rotateX(12deg) rotateZ(-4deg);
 }
 
 .hero[data-step="2"] .copyCard {
   opacity: 1;
-  transform: translate3d(calc(var(--n) * -26px - 6%), calc(var(--n) * 20px + 6%), calc(var(--n) * -30px))
-    rotateY(-14deg) rotateX(14deg) rotateZ(calc(-4deg - var(--n) * 5deg));
+  transform: translate3d(calc(-6% - var(--n) * 4%), calc(22% + var(--n) * 4.5%), 0) rotateY(-10deg) rotateX(8deg)
+    rotateZ(calc(1deg - var(--n) * 3deg));
   transition-delay: calc(0.25s + (3 - var(--n)) * 0.08s);
 }
 
@@ -662,11 +665,11 @@
     padding: 6px 10px;
   }
   .hero[data-step="2"] .copyCard {
-    transform: translate3d(calc(var(--n) * -12px - 2%), calc(var(--n) * 14px + 6%), calc(var(--n) * -30px))
-      rotateY(-14deg) rotateX(14deg) rotateZ(calc(-3deg - var(--n) * 4deg));
+    transform: translate3d(calc(-3% - var(--n) * 3%), calc(20% + var(--n) * 4%), 0) rotateY(-10deg) rotateX(8deg)
+      rotateZ(calc(1deg - var(--n) * 2.5deg));
   }
   .hero[data-step="2"] .hero3d {
-    transform: translate3d(8%, -8%, 40px) rotateY(194deg) rotateX(8deg) rotateZ(-3deg);
+    transform: translate3d(12%, -27%, 0) rotateY(186deg) rotateX(6deg) rotateZ(-3deg) scale(0.94);
   }
   .badge b {
     font-size: 14px;

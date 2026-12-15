@@ -251,4 +251,4 @@ export const serviceShortNames = [
  * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
  * | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
-export const activeHero = "stamp" as const;
+export const activeHero = "card-studio" as const;
