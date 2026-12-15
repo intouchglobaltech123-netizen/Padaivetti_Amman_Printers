@@ -4,6 +4,7 @@ import { HeroCinema } from "@/components/sections/HeroCinema";
 import { HeroScroll } from "@/components/sections/HeroScroll";
 import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
+import { HeroCardStudio } from "./HeroCardStudio";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
 import { HeroBrochure } from "./HeroBrochure";
@@ -51,6 +52,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  "card-studio": {
+    name: "Card studio: design your own visiting card (new)",
+    description: "Visitors type their name and business, pick matte, gloss or gold foil, and watch a 3D card update live — then order it on WhatsApp. One step per scroll.",
+    Component: HeroCardStudio,
+  },
   proof: {
     name: "Proof sheet: four inks to one print (new)",
     description: "A real photo splits into its cyan, magenta, yellow and black plates, registers back into full colour, then lands as an approved proof — one step per scroll.",

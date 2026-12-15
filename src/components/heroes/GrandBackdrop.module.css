@@ -1,0 +1,156 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* royal sapphire: a jewel-blue heart, deep midnight edges, warm gold underglow */
+.velvet {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(140, 180, 255, 0) 28%, rgba(140, 180, 255, 0.09) 45%, rgba(140, 180, 255, 0) 60%),
+    radial-gradient(48% 68% at 72% 50%, rgba(78, 140, 255, 0.72) 0%, rgba(38, 92, 210, 0.45) 34%, rgba(14, 46, 130, 0.12) 62%, rgba(12, 40, 110, 0) 75%),
+    radial-gradient(38% 52% at 14% 18%, rgba(50, 104, 222, 0.42) 0%, rgba(50, 104, 222, 0) 70%),
+    radial-gradient(70% 38% at 55% 112%, rgba(230, 196, 108, 0.34) 0%, rgba(230, 196, 108, 0.1) 45%, rgba(230, 196, 108, 0) 70%),
+    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.18) 0%, rgba(214, 180, 92, 0) 62%),
+    linear-gradient(165deg, #0d307a 0%, #0a2459 30%, #061442 62%, #020920 100%);
+}
+
+.velvet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 60% 55%, rgba(2, 8, 26, 0) 58%, rgba(2, 8, 26, 0.55) 100%);
+}
+
+.rays {
+  position: absolute;
+  top: 50%;
+  right: max(-30%, calc((100% - var(--container)) / 2 - 420px));
+  width: min(170svh, 1500px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(240, 210, 130, 0.16) 0deg 2.2deg, rgba(240, 210, 130, 0) 2.2deg 9deg);
+  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  will-change: transform;
+  animation:
+    fadeIn 2.4s var(--ease) 0.5s forwards,
+    spin 400s linear infinite reverse;
+}
+
+.rosette {
+  position: absolute;
+  top: 50%;
+  right: max(-10%, calc((100% - var(--container)) / 2 - 200px));
+  width: min(118svh, 1000px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.3) 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.3) 86%, transparent 100%);
+  animation: fadeIn 2.2s var(--ease) 0.3s forwards;
+}
+
+.rosette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--g) center / contain no-repeat;
+  will-change: transform;
+  animation: spin 260s linear infinite;
+}
+
+.spot {
+  position: absolute;
+  top: 50%;
+  right: max(-4%, calc((100% - var(--container)) / 2 - 60px));
+  width: min(80svh, 720px);
+  aspect-ratio: 1.15;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 238, 200, 0.26) 0%, rgba(255, 238, 200, 0.09) 50%, rgba(255, 238, 200, 0) 100%);
+}
+
+.dust {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -520px;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 12%, rgba(246, 222, 150, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 27% 64%, rgba(246, 222, 150, 0.8), transparent),
+    radial-gradient(2px 2px at 41% 28%, rgba(255, 238, 190, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 58% 86%, rgba(246, 222, 150, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 66% 40%, rgba(246, 222, 150, 0.85), transparent),
+    radial-gradient(1px 1px at 79% 9%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.8px 1.8px at 88% 72%, rgba(246, 222, 150, 0.9), transparent),
+    radial-gradient(1px 1px at 18% 92%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 95% 33%, rgba(246, 222, 150, 0.8), transparent);
+  background-size: 520px 520px;
+  opacity: 0.5;
+  will-change: transform;
+  animation: dustRise 70s linear infinite;
+}
+
+/* melts into the navy header above */
+.top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 150px;
+  background: linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.7) 35%, rgba(10, 36, 89, 0) 100%);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dustRise {
+  to {
+    transform: translate3d(0, -520px, 0);
+  }
+}
+
+@media (max-width: 860px) {
+  .rosette,
+  .spot,
+  .rays {
+    top: 30%;
+    right: 50%;
+    translate: 50% -50%;
+  }
+  .rosette {
+    width: 130vw;
+  }
+  .spot {
+    width: 110vw;
+  }
+  .rays {
+    width: 200vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rosette::before,
+  .dust {
+    animation: none;
+  }
+  .rays {
+    animation: fadeIn 0.01s forwards;
+  }
+}
