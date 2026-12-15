@@ -75,7 +75,7 @@ export function Hero({
       data-premium={premium || undefined}
       data-header-dark={premium || undefined}
     >
-      {premium && <GrandBackdrop />}
+      {premium && <GrandBackdrop royal />}
       <div className={styles.lux} aria-hidden="true">
         <span className={styles.luxTint} data-t="1" />
         <span className={styles.luxTint} data-t="2" />
