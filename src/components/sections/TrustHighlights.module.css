@@ -196,3 +196,32 @@
 .strip[data-tone="royal"] .text {
   color: rgba(226, 233, 247, 0.68);
 }
+
+/* a slow gold pulse travels across the three icons */
+.strip[data-tone="royal"] .icon {
+  animation: iconGlow 4.5s ease-in-out infinite;
+  animation-delay: calc(2s + var(--i) * 0.7s);
+}
+
+@keyframes iconGlow {
+  0%,
+  60%,
+  100% {
+    box-shadow:
+      inset 0 0 0 1px rgba(230, 200, 119, 0.7),
+      0 0 0 5px rgba(230, 200, 119, 0.08),
+      0 10px 22px -10px rgba(0, 0, 0, 0.7);
+  }
+  30% {
+    box-shadow:
+      inset 0 0 0 1px #f6df9d,
+      0 0 0 7px rgba(230, 200, 119, 0.18),
+      0 0 24px rgba(246, 214, 140, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip[data-tone="royal"] .icon {
+    animation: none;
+  }
+}
