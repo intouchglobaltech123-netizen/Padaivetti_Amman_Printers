@@ -6,6 +6,7 @@ import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
 import { HeroCardStudio } from "./HeroCardStudio";
 import { HeroShowroom } from "./HeroShowroom";
+import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { HeroBento } from "./HeroBento";
 import { HeroBrochure } from "./HeroBrochure";
@@ -53,6 +54,11 @@ function scrollHero(visual: HeroVisualKind) {
 }
 
 export const heroDesigns = {
+  stamp: {
+    name: "Stamp & letterpress: stamp the paper, then press and foil it (new)",
+    description: "Visitors stamp the PA Printers seal on a sheet of cotton paper in red, navy, teal or gold foil; scrolls bring down a letterpress platen and fill the pressed headline with gold foil.",
+    Component: HeroStamp,
+  },
   showroom: {
     name: "Showroom ring: spin through real work (new)",
     description: "PA Printers' real jobs on a 3D ring — drag or swipe to spin, tap a piece to open it and ask about it on WhatsApp. Each scroll turns the ring to a group.",
