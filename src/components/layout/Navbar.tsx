@@ -29,8 +29,15 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      const hero = onHome ? document.querySelector<HTMLElement>("[data-header-dark]") : null;
-      setOnDark(Boolean(hero && hero.getBoundingClientRect().bottom > 72));
+      // use the hero that is actually on screen (a hidden copy can exist while the page streams in)
+      let dark = false;
+      if (onHome) {
+        document.querySelectorAll<HTMLElement>("[data-header-dark]").forEach((hero) => {
+          const r = hero.getBoundingClientRect();
+          if (r.height > 0 && r.bottom > 72) dark = true;
+        });
+      }
+      setOnDark(dark);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -38,7 +45,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
     // the hero may appear after the loading screen: check again when the page changes
     const watch = new MutationObserver(onScroll);
     watch.observe(document.body, { childList: true, subtree: true });
-    const stopWatching = window.setTimeout(() => watch.disconnect(), 10000);
+    const stopWatching = window.setTimeout(() => watch.disconnect(), 30000);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
