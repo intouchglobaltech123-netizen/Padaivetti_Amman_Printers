@@ -361,6 +361,16 @@ export function HeroPhotoScene() {
                 <div className={styles.seal}>
                   <Image src="/images/pa-logo.png" alt="" width={512} height={448} sizes="80px" loading="eager" />
                   <span>Quality · Fast · Friendly</span>
+                  <svg className={styles.ring} viewBox="0 0 100 100" aria-hidden="true">
+                    <defs>
+                      <path id="pa-seal-ring" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
+                    </defs>
+                    <text>
+                      <textPath href="#pa-seal-ring" textLength="250" lengthAdjust="spacing">
+                        QUALITY · FAST · FRIENDLY · OFFSET &amp; DIGITAL ·
+                      </textPath>
+                    </text>
+                  </svg>
                 </div>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 import { business } from "@/data/site";
 import { HeroPhotoScene } from "./HeroPhotoScene";
@@ -54,6 +54,37 @@ export function Hero({
   premium?: boolean;
 }) {
   const { active, stage, goToStage } = useHeroScroll();
+  const glow = useRef<HTMLSpanElement>(null);
+
+  // premium: a soft gold spotlight follows the pointer (desktop only)
+  useEffect(() => {
+    const el = glow.current;
+    if (!premium || !el) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const area = el.parentElement;
+    if (!area) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      const r = area.getBoundingClientRect();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty("--gx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--gy", `${e.clientY - r.top}px`);
+        el.dataset.on = "true";
+      });
+    };
+    const onLeave = () => {
+      delete el.dataset.on;
+    };
+    area.addEventListener("pointermove", onMove);
+    area.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      area.removeEventListener("pointermove", onMove);
+      area.removeEventListener("pointerleave", onLeave);
+    };
+  }, [premium]);
   const current = active ? stage : 0;
   const pos = (i: number) => (i === current ? "current" : i < current ? "past" : "next");
   const hidden = (i: number) => i !== current;
@@ -68,6 +99,7 @@ export function Hero({
       data-header-dark={premium || undefined}
     >
       {premium && <GrandBackdrop royal />}
+      {premium && <span className={styles.glow} ref={glow} aria-hidden="true" />}
       <div className={styles.lux} aria-hidden="true">
         <span className={styles.luxTint} data-t="1" />
         <span className={styles.luxTint} data-t="2" />
@@ -97,6 +129,10 @@ export function Hero({
                   <svg className={styles.underline} viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M4 13 C 70 5, 160 3, 296 8" pathLength={1} />
                   </svg>
+                  {premium &&
+                    [0, 1, 2].map((n) => (
+                      <i key={n} className={styles.spark} style={{ "--s": n } as React.CSSProperties} aria-hidden="true" />
+                    ))}
                 </span>
               </h1>
 

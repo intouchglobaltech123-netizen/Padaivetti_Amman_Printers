@@ -416,3 +416,58 @@
 [data-premium] .shadow {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%);
 }
+
+/* the seal's rotating text ring (premium only) */
+.ring {
+  display: none;
+}
+
+[data-premium] .ring {
+  display: block;
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  overflow: visible;
+  pointer-events: none;
+  animation: ringSpin 26s linear infinite;
+}
+
+[data-premium] .ring text {
+  fill: #e6c877;
+  font-size: 7.4px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+[data-premium] .seal > span {
+  display: none;
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* prints lift and catch a gold glow under the pointer */
+[data-premium] .print {
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+[data-premium] .obj:hover .print {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 1px rgba(246, 214, 140, 0.9),
+    0 0 26px rgba(246, 214, 140, 0.35),
+    0 30px 50px -16px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-premium] .ring {
+    animation: none;
+  }
+}
