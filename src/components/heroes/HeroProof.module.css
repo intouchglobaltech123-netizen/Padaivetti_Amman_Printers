@@ -17,14 +17,15 @@
   position: absolute;
   inset: 0;
   z-index: -4;
-  /* royal sapphire: a deep jewel blue lit from behind the proof */
+  /* royal sapphire: a jewel-blue heart, deep midnight edges, warm gold underglow */
   background:
     linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.85) 40px, rgba(10, 36, 89, 0) 190px),
-    linear-gradient(115deg, rgba(120, 165, 255, 0) 30%, rgba(120, 165, 255, 0.07) 46%, rgba(120, 165, 255, 0) 60%),
-    radial-gradient(52% 72% at 72% 50%, rgba(64, 124, 236, 0.62) 0%, rgba(30, 78, 178, 0.38) 38%, rgba(12, 40, 110, 0) 72%),
-    radial-gradient(40% 55% at 14% 18%, rgba(44, 96, 210, 0.38) 0%, rgba(44, 96, 210, 0) 70%),
-    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.16) 0%, rgba(214, 180, 92, 0) 62%),
-    linear-gradient(165deg, #0c2c6e 0%, #0a2459 32%, #061641 64%, #030b26 100%);
+    linear-gradient(115deg, rgba(140, 180, 255, 0) 28%, rgba(140, 180, 255, 0.09) 45%, rgba(140, 180, 255, 0) 60%),
+    radial-gradient(48% 68% at 72% 50%, rgba(78, 140, 255, 0.72) 0%, rgba(38, 92, 210, 0.45) 34%, rgba(14, 46, 130, 0.12) 62%, rgba(12, 40, 110, 0) 75%),
+    radial-gradient(38% 52% at 14% 18%, rgba(50, 104, 222, 0.42) 0%, rgba(50, 104, 222, 0) 70%),
+    radial-gradient(70% 38% at 55% 112%, rgba(230, 196, 108, 0.34) 0%, rgba(230, 196, 108, 0.1) 45%, rgba(230, 196, 108, 0) 70%),
+    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.18) 0%, rgba(214, 180, 92, 0) 62%),
+    linear-gradient(165deg, #0d307a 0%, #0a2459 30%, #061442 62%, #020920 100%);
 }
 
 /* darker corners */
@@ -58,6 +59,29 @@
   animation: spin 260s linear infinite;
 }
 
+/* soft gold light rays fanning out from behind the proof */
+.rays {
+  position: absolute;
+  top: 50%;
+  right: max(-30%, calc((100% - var(--container)) / 2 - 420px));
+  z-index: -3;
+  width: min(170svh, 1500px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(240, 210, 130, 0.16) 0deg 2.2deg,
+    rgba(240, 210, 130, 0) 2.2deg 9deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  will-change: transform;
+  animation:
+    fadeIn 2.4s var(--ease) 0.5s forwards,
+    spin 400s linear infinite reverse;
+}
+
 /* warm light falling on the proof */
 .spot {
   position: absolute;
@@ -68,7 +92,7 @@
   aspect-ratio: 1.15;
   translate: 0 -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 236, 196, 0.2) 0%, rgba(255, 236, 196, 0.07) 50%, rgba(255, 236, 196, 0) 100%);
+  background: radial-gradient(closest-side, rgba(255, 238, 200, 0.26) 0%, rgba(255, 238, 200, 0.09) 50%, rgba(255, 238, 200, 0) 100%);
 }
 
 /* slowly rising gold dust */
@@ -701,6 +725,12 @@
     width: 110vw;
     translate: 50% -50%;
   }
+  .rays {
+    top: 30%;
+    right: 50%;
+    width: 200vw;
+    translate: 50% -50%;
+  }
 }
 
 @media (max-height: 700px) and (min-width: 861px) {
@@ -719,6 +749,9 @@
   .rosette::before,
   .dust {
     animation: none;
+  }
+  .rays {
+    animation: fadeIn 0.01s forwards;
   }
   .plate,
   .final,
