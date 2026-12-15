@@ -336,3 +336,41 @@
     animation: fadeIn 0.01s forwards;
   }
 }
+
+/* royal edition, kept calm: quieter rosette and rays, faint brocade, one frame line */
+.backdrop[data-royal] .rosette {
+  animation: fadeSoft 2.2s var(--ease) 0.3s forwards;
+}
+
+.backdrop[data-royal] .rays {
+  animation:
+    fadeSoft 2.4s var(--ease) 0.5s forwards,
+    spin 400s linear infinite reverse;
+}
+
+@keyframes fadeSoft {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.backdrop[data-royal] .damask {
+  opacity: 0.05;
+}
+
+.backdrop[data-royal] .dust {
+  opacity: 0.3;
+}
+
+.backdrop[data-royal] .frame {
+  border-color: rgba(230, 200, 119, 0.28);
+}
+
+.backdrop[data-royal] .frame::before {
+  display: none;
+}
+
+.backdrop[data-royal] .frame i {
+  filter: none;
+  opacity: 0.85;
+}

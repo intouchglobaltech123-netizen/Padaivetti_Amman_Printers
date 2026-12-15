@@ -507,3 +507,8 @@
 .bands {
   translate: calc(var(--p, 0) * 36px) calc(var(--p, 0) * 10px);
 }
+
+/* premium edition: no colour ribbons, for a calmer, cleaner hero */
+[data-premium] .bands {
+  display: none;
+}
