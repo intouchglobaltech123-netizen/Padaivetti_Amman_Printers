@@ -998,3 +998,175 @@
     animation: none;
   }
 }
+
+/* ══ Premium edition ══════════════════════════════════════════
+   Grand royal-sapphire backdrop, gold-foil type, a navy header that
+   merges with the hero, framed prints and gold details throughout. */
+.hero[data-premium] {
+  background: #0a2459;
+}
+
+.hero[data-premium] .lux,
+.hero[data-premium] .halftone {
+  display: none;
+}
+
+/* gold hairline eyebrow */
+.hero[data-premium] :global(.eyebrow) {
+  gap: 14px;
+  letter-spacing: 0.24em;
+  text-align: left;
+  color: #e6c877;
+}
+
+@media (max-width: 860px) {
+  .hero[data-premium] :global(.eyebrow) {
+    gap: 10px;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+  }
+  .hero[data-premium] :global(.eyebrow)::before {
+    flex: none;
+    width: 22px;
+  }
+}
+
+.hero[data-premium] :global(.eyebrow)::before {
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 200, 119, 0), #e6c877);
+  opacity: 1;
+}
+
+.hero[data-premium] .title {
+  letter-spacing: -0.028em;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* true gold foil: a slow band of light runs across the gold words */
+/* stage 3: white words with gold-foil accents */
+.hero[data-premium] .grow .rise:nth-child(1),
+.hero[data-premium] .grow .rise:nth-child(3) {
+  color: #fff;
+}
+
+.hero[data-premium] .highlight .word > span,
+.hero[data-premium] .red,
+.hero[data-premium] .grow .rise:nth-child(2),
+.hero[data-premium] .grow .rise:nth-child(4) {
+  background: linear-gradient(
+    100deg,
+    #c39a3c 0%,
+    #f6df9d 22%,
+    #fff6d8 30%,
+    #e3c26a 42%,
+    #b98d33 60%,
+    #f1d78f 78%,
+    #c39a3c 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.hero[data-premium] .highlight .word > span {
+  animation:
+    wordUp 0.95s var(--ease) calc(0.18s + var(--i) * 0.075s) forwards,
+    foilShine 7s ease-in-out 1.8s infinite alternate;
+}
+
+.hero[data-premium] .red {
+  animation: foilShine 7s ease-in-out infinite alternate;
+}
+
+@keyframes foilShine {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.hero[data-premium] .underline path {
+  stroke: #e6c877;
+  stroke-width: 2.5;
+  opacity: 0.9;
+}
+
+.hero[data-premium] .lead,
+.hero[data-premium] .leadStatic {
+  color: rgba(232, 238, 250, 0.82);
+}
+
+/* jewel-red primary with a gold hairline; glass secondary */
+.hero[data-premium] :global(.btn-primary) {
+  background: linear-gradient(180deg, #e4142f 0%, #c20b22 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 220, 160, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 18px 34px -14px rgba(209, 13, 37, 0.75);
+}
+
+.hero[data-premium] :global(.btn-primary):hover {
+  background: linear-gradient(180deg, #f01c38 0%, #ad0a1e 100%);
+}
+
+.hero[data-premium] :global(.btn-outline) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(230, 200, 119, 0.65);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.hero[data-premium] :global(.btn-outline):hover {
+  background: rgba(230, 200, 119, 0.12);
+  border-color: #e6c877;
+  color: #fff;
+}
+
+.hero[data-premium] .capabilities {
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.02em;
+}
+
+/* gold progress rail */
+.hero[data-premium] .railBar {
+  height: 2px;
+  background: rgba(230, 200, 119, 0.18);
+}
+
+.hero[data-premium] .railBar > span {
+  background: linear-gradient(90deg, #b98d33, #f6df9d 60%, #e6c877);
+  box-shadow: 0 0 12px rgba(230, 200, 119, 0.6);
+}
+
+.hero[data-premium] .railLabel {
+  letter-spacing: 0.16em;
+}
+
+.hero[data-premium] .railStep {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hero[data-premium] .railStep[data-state="current"] .railLabel b {
+  color: #e6c877;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-premium] .highlight .word > span {
+    animation: wordUp 0.01s linear forwards;
+  }
+  .hero[data-premium] .red {
+    animation: none;
+  }
+}
+
+/* the grand backdrop spans the whole first screen (hero and highlights):
+   with the hero unpositioned, the backdrop sizes itself to the pinned area */
+.hero[data-premium] {
+  position: static;
+}

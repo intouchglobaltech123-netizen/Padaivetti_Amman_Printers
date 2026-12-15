@@ -323,3 +323,96 @@
     0 46px 70px -34px rgba(0, 0, 0, 0.55);
 }
 
+
+/* ══ Premium edition: framed fine-art prints with gold details ══ */
+[data-premium] .visual.visual {
+  background: radial-gradient(ellipse 50% 46% at 54% 46%, rgba(255, 232, 180, 0.16) 0%, rgba(255, 232, 180, 0.05) 46%, rgba(255, 232, 180, 0) 72%);
+}
+
+/* a warm ivory mat, a gold hairline inside it and a deep, soft shadow */
+[data-premium] .print {
+  border: 7px solid #fbf7ee;
+  border-radius: 4px;
+  background: #fbf7ee;
+  box-shadow:
+    0 0 0 1px rgba(230, 200, 119, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    0 26px 44px -16px rgba(0, 0, 0, 0.65),
+    0 56px 80px -40px rgba(0, 0, 0, 0.6);
+}
+
+[data-premium] .print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(185, 141, 51, 0.55);
+  pointer-events: none;
+}
+
+[data-premium] .img,
+[data-premium] .sheen {
+  border-radius: 1px;
+}
+
+[data-premium] .sheen {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 246, 220, 0.3) 46%, rgba(255, 255, 255, 0) 60%);
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--sheen) * 60%) 0;
+}
+
+[data-premium] .tag {
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  background: linear-gradient(100deg, #c39a3c, #f6df9d 45%, #d8b866 70%, #b98d33);
+  color: #0a2459;
+  letter-spacing: 0.14em;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* the logo seal gets a gold-foil ring */
+[data-premium] .seal {
+  border: 0;
+  background:
+    radial-gradient(circle, #fff 0 60%, transparent 61%),
+    conic-gradient(from 210deg, #b98d33, #f6df9d, #c39a3c, #fff2c8, #b98d33, #e6c877, #b98d33);
+  box-shadow:
+    0 0 0 3px rgba(10, 36, 89, 0.9),
+    0 0 0 4px rgba(230, 200, 119, 0.7),
+    0 20px 36px -12px rgba(0, 0, 0, 0.7);
+}
+
+[data-premium] .seal span {
+  color: #0a2459;
+}
+
+/* engraved gold numeral */
+[data-premium] .numerals span {
+  font-size: clamp(130px, 16vw, 250px);
+  -webkit-text-stroke: 1.4px rgba(230, 200, 119, 0.7);
+  background: linear-gradient(165deg, rgba(246, 223, 157, 0.32), rgba(230, 200, 119, 0.04) 60%, rgba(230, 200, 119, 0) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 6px 30px rgba(230, 200, 119, 0.12));
+}
+
+/* glass caption with a gold rule */
+[data-premium] .caption {
+  padding: 12px 20px 13px 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(230, 200, 119, 0.35);
+  border-left: 2px solid #e6c877;
+  background: linear-gradient(120deg, rgba(10, 36, 89, 0.78), rgba(7, 22, 58, 0.62));
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.75);
+  font-size: 18px;
+  letter-spacing: 0.005em;
+}
+
+[data-premium] .caption small {
+  letter-spacing: 0.22em;
+}
+
+[data-premium] .shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 70%);
+}
