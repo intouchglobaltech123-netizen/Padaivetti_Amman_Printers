@@ -51,6 +51,16 @@ const steps = [
   },
 ];
 
+/** gold guilloche rosette (the engraving on fine stationery), drawn once as an image */
+const ring = (n: number, rx: number, ry: number, step: number) =>
+  Array.from({ length: n }, (_, i) => `<ellipse rx='${rx}' ry='${ry}' transform='rotate(${i * step})'/>`).join("");
+const ROSETTE = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='-300 -300 600 600' width='1200' height='1200'>` +
+    `<g fill='none' stroke='rgb(214,180,92)' stroke-width='.7'>` +
+    `<g stroke-opacity='.42'>${ring(36, 282, 118, 5)}${ring(30, 168, 64, 6)}</g>` +
+    `<g stroke-opacity='.6'><circle r='296'/><circle r='290'/></g></g></svg>`,
+)}")`;
+
 function Mark({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
@@ -78,7 +88,12 @@ function Proof({ id }: { id: string }) {
   }, []);
 
   return (
-    <section className={s.hero} id={id} aria-labelledby={`${id}-title`} data-step={current}>
+    <section className={s.hero} id={id} aria-labelledby={`${id}-title`} data-step={current} data-header-dark>
+      <span className={s.velvet} aria-hidden="true" />
+      <span className={s.rosette} style={{ "--g": ROSETTE } as React.CSSProperties} aria-hidden="true" />
+      <span className={s.rays} aria-hidden="true" />
+      <span className={s.spot} aria-hidden="true" />
+      <span className={s.dust} aria-hidden="true" />
       <span className={s.grid} aria-hidden="true" />
       <Mark className={`${s.corner} ${s.tl}`} />
       <Mark className={`${s.corner} ${s.tr}`} />

@@ -8,10 +8,158 @@
   display: flex;
   min-height: 560px;
   height: calc(100svh - var(--header-h));
+  background: #0a2459;
+  color: #fff;
+}
+
+/* ── Grand backdrop: navy velvet, gold engraving, a spotlight on the proof ── */
+.velvet {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  /* royal sapphire: a jewel-blue heart, deep midnight edges, warm gold underglow */
   background:
-    radial-gradient(70% 80% at 75% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(180deg, #faf8f3 0%, #f3efe6 100%);
-  color: var(--navy);
+    linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.85) 40px, rgba(10, 36, 89, 0) 190px),
+    linear-gradient(115deg, rgba(140, 180, 255, 0) 28%, rgba(140, 180, 255, 0.09) 45%, rgba(140, 180, 255, 0) 60%),
+    radial-gradient(48% 68% at 72% 50%, rgba(78, 140, 255, 0.72) 0%, rgba(38, 92, 210, 0.45) 34%, rgba(14, 46, 130, 0.12) 62%, rgba(12, 40, 110, 0) 75%),
+    radial-gradient(38% 52% at 14% 18%, rgba(50, 104, 222, 0.42) 0%, rgba(50, 104, 222, 0) 70%),
+    radial-gradient(70% 38% at 55% 112%, rgba(230, 196, 108, 0.34) 0%, rgba(230, 196, 108, 0.1) 45%, rgba(230, 196, 108, 0) 70%),
+    radial-gradient(60% 70% at 0% 100%, rgba(214, 180, 92, 0.18) 0%, rgba(214, 180, 92, 0) 62%),
+    linear-gradient(165deg, #0d307a 0%, #0a2459 30%, #061442 62%, #020920 100%);
+}
+
+/* darker corners */
+.velvet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 60% 55%, rgba(2, 8, 26, 0) 58%, rgba(2, 8, 26, 0.55) 100%);
+}
+
+.rosette {
+  position: absolute;
+  top: 50%;
+  right: max(-10%, calc((100% - var(--container)) / 2 - 200px));
+  z-index: -3;
+  width: min(118svh, 1000px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.3) 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, 0.3) 86%, transparent 100%);
+  animation: fadeIn 2.2s var(--ease) 0.3s forwards;
+}
+
+.rosette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--g) center / contain no-repeat;
+  will-change: transform;
+  animation: spin 260s linear infinite;
+}
+
+/* soft gold light rays fanning out from behind the proof */
+.rays {
+  position: absolute;
+  top: 50%;
+  right: max(-30%, calc((100% - var(--container)) / 2 - 420px));
+  z-index: -3;
+  width: min(170svh, 1500px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  opacity: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(240, 210, 130, 0.16) 0deg 2.2deg,
+    rgba(240, 210, 130, 0) 2.2deg 9deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  mask-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.95) 8%, rgba(0, 0, 0, 0.35) 45%, transparent 78%);
+  will-change: transform;
+  animation:
+    fadeIn 2.4s var(--ease) 0.5s forwards,
+    spin 400s linear infinite reverse;
+}
+
+/* warm light falling on the proof */
+.spot {
+  position: absolute;
+  top: 50%;
+  right: max(-4%, calc((100% - var(--container)) / 2 - 60px));
+  z-index: -2;
+  width: min(80svh, 720px);
+  aspect-ratio: 1.15;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 238, 200, 0.26) 0%, rgba(255, 238, 200, 0.09) 50%, rgba(255, 238, 200, 0) 100%);
+}
+
+/* slowly rising gold dust */
+.dust {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -520px;
+  z-index: -2;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 12%, rgba(246, 222, 150, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 27% 64%, rgba(246, 222, 150, 0.8), transparent),
+    radial-gradient(2px 2px at 41% 28%, rgba(255, 238, 190, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 58% 86%, rgba(246, 222, 150, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 66% 40%, rgba(246, 222, 150, 0.85), transparent),
+    radial-gradient(1px 1px at 79% 9%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.8px 1.8px at 88% 72%, rgba(246, 222, 150, 0.9), transparent),
+    radial-gradient(1px 1px at 18% 92%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 95% 33%, rgba(246, 222, 150, 0.8), transparent);
+  background-size: 520px 520px;
+  opacity: 0.5;
+  will-change: transform;
+  animation: dustRise 70s linear infinite;
+  pointer-events: none;
+}
+
+/* top fade: the backdrop melts seamlessly into the navy header */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0a2459 0%, rgba(10, 36, 89, 0.7) 35%, rgba(10, 36, 89, 0) 100%);
+}
+
+/* thin gold rule along the bottom */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(214, 180, 92, 0), rgba(214, 180, 92, 0.8) 30%, rgba(214, 180, 92, 0.8) 70%, rgba(214, 180, 92, 0));
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dustRise {
+  to {
+    transform: translate3d(0, -520px, 0);
+  }
 }
 
 /* faint cutting-mat grid */
@@ -20,8 +168,8 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(7, 28, 67, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(7, 28, 67, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(214, 180, 92, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 180, 92, 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
   -webkit-mask-image: radial-gradient(90% 90% at 70% 50%, #000 30%, transparent 85%);
   mask-image: radial-gradient(90% 90% at 70% 50%, #000 30%, transparent 85%);
@@ -32,7 +180,7 @@
   top: 18px;
   width: 22px;
   height: 22px;
-  color: rgba(7, 28, 67, 0.35);
+  color: rgba(230, 200, 119, 0.5);
 }
 
 .tl {
@@ -84,7 +232,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--red);
+  color: #e6c877;
   opacity: 0;
   transition: opacity 0.4s var(--ease);
 }
@@ -113,7 +261,7 @@
 /* the accent word is printed in process colours */
 .accent {
   color: transparent;
-  background: linear-gradient(90deg, #00a0e3 0%, #e5007e 45%, #d10d25 70%, #f0b400 100%);
+  background: linear-gradient(90deg, #35c2f2 0%, #ff3d9e 42%, #ff5560 66%, #ffd24a 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -123,7 +271,7 @@
   margin: 20px 0 0;
   font-size: clamp(15px, 1.2vw, 17.5px);
   line-height: 1.6;
-  color: var(--muted);
+  color: rgba(226, 233, 247, 0.82);
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   transition:
@@ -161,9 +309,10 @@
 }
 
 .wa {
-  color: var(--navy);
-  background: #fff;
-  border: 1px solid var(--line-strong);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(230, 200, 119, 0.6);
+  backdrop-filter: blur(6px);
 }
 
 .wa:hover {
@@ -184,10 +333,10 @@
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -204,17 +353,21 @@
 }
 
 .steps button[data-state="current"] {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #fff;
+  background: #fff;
+  border-color: #fff;
+  color: var(--navy);
 }
 
 .steps button[data-state="current"] b {
-  color: #e6c877;
+  color: var(--red);
 }
 
 .steps button[data-state="done"] {
-  color: var(--navy);
+  color: #fff;
+}
+
+.steps b {
+  color: #e6c877;
 }
 
 .steps button:focus-visible {
@@ -274,8 +427,8 @@
 .hero[data-step="0"] .plate {
   transform: translate3d(0, calc((var(--i) - 1.5) * 70px + 14px), 0) scale(0.84) var(--iso);
   box-shadow:
-    0 0 0 1px rgba(7, 28, 67, 0.14),
-    0 26px 40px -24px rgba(7, 28, 67, 0.45);
+    0 0 0 1px rgba(230, 200, 119, 0.25),
+    0 30px 50px -24px rgba(0, 0, 0, 0.6);
 }
 
 /* 02 · register: the plates come together into one full-colour sheet */
@@ -295,7 +448,9 @@
 .final {
   opacity: 0;
   transform: translate3d(0, -6px, 0) scale(1.08);
-  box-shadow: 0 30px 60px -30px rgba(7, 28, 67, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(230, 200, 119, 0.35),
+    0 40px 80px -30px rgba(0, 0, 0, 0.75);
   pointer-events: none;
 }
 
@@ -410,14 +565,14 @@
   opacity: 0;
   transition: opacity 0.5s var(--ease);
   background:
-    linear-gradient(var(--navy), var(--navy)) left 0 top 18px / 14px 1px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) left 18px top 0 / 1px 14px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) right 0 top 18px / 14px 1px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) right 18px top 0 / 1px 14px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) left 0 bottom 18px / 14px 1px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) left 18px bottom 0 / 1px 14px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) right 0 bottom 18px / 14px 1px no-repeat,
-    linear-gradient(var(--navy), var(--navy)) right 18px bottom 0 / 1px 14px no-repeat;
+    linear-gradient(#e6c877, #e6c877) left 0 top 18px / 14px 1px no-repeat,
+    linear-gradient(#e6c877, #e6c877) left 18px top 0 / 1px 14px no-repeat,
+    linear-gradient(#e6c877, #e6c877) right 0 top 18px / 14px 1px no-repeat,
+    linear-gradient(#e6c877, #e6c877) right 18px top 0 / 1px 14px no-repeat,
+    linear-gradient(#e6c877, #e6c877) left 0 bottom 18px / 14px 1px no-repeat,
+    linear-gradient(#e6c877, #e6c877) left 18px bottom 0 / 1px 14px no-repeat,
+    linear-gradient(#e6c877, #e6c877) right 0 bottom 18px / 14px 1px no-repeat,
+    linear-gradient(#e6c877, #e6c877) right 18px bottom 0 / 1px 14px no-repeat;
 }
 
 .hero[data-step="2"] .crop {
@@ -502,7 +657,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: rgba(7, 28, 67, 0.5);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* ── phones: the sheet on top, words underneath ── */
@@ -558,6 +713,24 @@
   .corner {
     display: none;
   }
+  .rosette {
+    top: 30%;
+    right: 50%;
+    width: 130vw;
+    translate: 50% -50%;
+  }
+  .spot {
+    top: 30%;
+    right: 50%;
+    width: 110vw;
+    translate: 50% -50%;
+  }
+  .rays {
+    top: 30%;
+    right: 50%;
+    width: 200vw;
+    translate: 50% -50%;
+  }
 }
 
 @media (max-height: 700px) and (min-width: 861px) {
@@ -573,6 +746,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rosette::before,
+  .dust {
+    animation: none;
+  }
+  .rays {
+    animation: fadeIn 0.01s forwards;
+  }
   .plate,
   .final,
   .stamp,

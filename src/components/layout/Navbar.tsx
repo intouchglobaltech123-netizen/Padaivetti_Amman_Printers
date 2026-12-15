@@ -24,13 +24,22 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
 
   const close = useCallback(() => setOpen(false), []);
 
-  // Elevated header once the page scrolls
+  // Elevated header once the page scrolls; navy header while it sits over a dark hero
+  const [onDark, setOnDark] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const hero = onHome ? document.querySelector<HTMLElement>("[data-header-dark]") : null;
+      setOnDark(Boolean(hero && hero.getBoundingClientRect().bottom > 72));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [onHome]);
 
   // Scroll-spy: highlight the section currently in view
   useEffect(() => {
@@ -87,7 +96,11 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
   }, [open]);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""}`}>
+    <header
+      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""} ${
+        onDark ? styles.onDark : ""
+      }`}
+    >
       <div className={styles.bar}>
         <Link href={onHome ? "#top" : "/"} className={styles.brand} aria-label={`${business.name} — back to top`} onClick={close}>
           <Logo decorative />
