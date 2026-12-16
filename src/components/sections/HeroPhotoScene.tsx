@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { photos, workItems } from "@/data/site";
 import { useHeroScroll } from "./HeroScroll";
 import v from "./HeroVisual.module.css";
 import styles from "./HeroPhotoScene.module.css";
@@ -20,20 +19,19 @@ type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: numbe
 type World = { rx: number; ry: number; rz: number; s: number };
 const P = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1, o = 1): Pose => ({ x, y, z, rx, ry, rz, s, o });
 
-const radiant = workItems.find((w) => w.id === "radiant") ?? workItems[0];
-
 /**
- * The pieces, back to front. Products are real cut-outs in their own shape
- * ("cut"); workshop shots fade softly into the background ("fade").
+ * The pieces, back to front: real products cut out in their own shape, each
+ * one whole (nothing cropped by its photo's edge). "none" keeps a slot in the
+ * timeline without showing anything.
  */
 const PANELS = [
-  { key: "press", src: photos.bookPrinting.src, w: 196, h: 262, tag: "", kind: "fade" },
-  { key: "gifts", src: "/images/cut/giftbag.webp", w: 200, h: 262, tag: "", kind: "cut" },
-  { key: "stationery", src: photos.stationery.src, w: 300, h: 224, tag: "", kind: "fade" },
-  { key: "brochure", src: "/images/cut/brochure.webp", w: 320, h: 188, tag: "", kind: "cut" },
-  { key: "offset", src: photos.swatches.src, w: 330, h: 184, tag: "", kind: "fade" },
+  { key: "press", src: "/images/cut/stationeryset.webp", w: 226, h: 264, tag: "", kind: "cut" },
+  { key: "gifts", src: "/images/cut/giftbag.webp", w: 196, h: 267, tag: "", kind: "cut" },
+  { key: "stationery", src: "", w: 0, h: 0, tag: "", kind: "none" },
+  { key: "brochure", src: "", w: 0, h: 0, tag: "", kind: "none" },
+  { key: "offset", src: "", w: 0, h: 0, tag: "", kind: "none" },
   { key: "giftbox", src: "/images/cut/giftbox.webp", w: 236, h: 257, tag: "", kind: "cut" },
-  { key: "diaries", src: "/images/cut/diaries.webp", w: 300, h: 264, tag: "", kind: "cut" },
+  { key: "diaries", src: "/images/cut/diaryset.webp", w: 290, h: 266, tag: "", kind: "cut" },
   { key: "cards", src: "/images/cut/cards.webp", w: 340, h: 174, tag: "", kind: "cut" },
   { key: "radiant", src: "/images/cut/radiant.webp", w: 214, h: 139, tag: "Real client work", kind: "cut" },
 ] as const;
@@ -125,35 +123,35 @@ const FRAMES: { t: number; world: World; pose: Record<Key, Pose> }[] = [
     },
   },
   {
-    t: 0.84, // 3 · Grow — a flat-lay collage on the table
-    world: { rx: 50, ry: 0, rz: -24, s: 0.9 },
+    t: 0.84, // 3 · Grow — every product laid out together on the table
+    world: { rx: 36, ry: 0, rz: -6, s: 0.94 },
     pose: {
-      press: P(-235, -40, 4, 0, 0, -12, 0.62, 1),
-      gifts: P(-215, 175, 6, 0, 0, 9, 0.56, 1),
-      stationery: P(150, 205, 8, 0, 0, -5, 0.6, 1),
-      brochure: P(160, -130, 10, 0, 0, 6, 0.7, 1),
-      offset: P(-55, -150, 12, 0, 0, -3, 0.82, 1),
-      giftbox: P(240, 70, 14, 0, 0, 10, 0.6, 1),
-      diaries: P(75, 45, 18, 0, 0, 3, 0.78, 1),
-      cards: P(-140, 45, 22, 0, 0, -6, 0.74, 1),
-      radiant: P(-40, 180, 28, 0, 0, -9, 0.74, 1),
-      seal: P(-110, -55, 40, 0, 0, -16, 0.84, 1),
+      press: P(-236, -64, 4, 0, 0, -9, 0.8, 1),
+      gifts: P(232, 176, 6, 0, 0, 7, 0.64, 1),
+      stationery: hide(150, 205),
+      brochure: hide(160, -130),
+      offset: hide(-55, -150),
+      giftbox: P(236, -40, 14, 0, 0, 8, 0.76, 1),
+      diaries: P(4, -74, 18, 0, 0, 3, 0.9, 1),
+      cards: P(-196, 148, 22, 0, 0, -6, 0.86, 1),
+      radiant: P(44, 172, 28, 0, 0, -7, 0.9, 1),
+      seal: P(-64, -196, 40, 0, 0, -16, 0.9, 1),
     },
   },
   {
     t: 1,
-    world: { rx: 52, ry: 0, rz: -28, s: 0.92 },
+    world: { rx: 38, ry: 0, rz: -8, s: 0.94 },
     pose: {
-      press: P(-235, -40, 4, 0, 0, -12, 0.62, 1),
-      gifts: P(-215, 175, 6, 0, 0, 9, 0.56, 1),
-      stationery: P(150, 205, 8, 0, 0, -5, 0.6, 1),
-      brochure: P(160, -130, 10, 0, 0, 6, 0.7, 1),
-      offset: P(-55, -150, 12, 0, 0, -3, 0.82, 1),
-      giftbox: P(240, 70, 14, 0, 0, 10, 0.6, 1),
-      diaries: P(75, 45, 18, 0, 0, 3, 0.78, 1),
-      cards: P(-140, 45, 22, 0, 0, -6, 0.74, 1),
-      radiant: P(-40, 180, 28, 0, 0, -9, 0.74, 1),
-      seal: P(-110, -55, 40, 0, 0, -16, 0.84, 1),
+      press: P(-236, -64, 4, 0, 0, -9, 0.8, 1),
+      gifts: P(232, 176, 6, 0, 0, 7, 0.64, 1),
+      stationery: hide(150, 205),
+      brochure: hide(160, -130),
+      offset: hide(-55, -150),
+      giftbox: P(236, -40, 14, 0, 0, 8, 0.76, 1),
+      diaries: P(4, -74, 18, 0, 0, 3, 0.9, 1),
+      cards: P(-196, 148, 22, 0, 0, -6, 0.86, 1),
+      radiant: P(44, 172, 28, 0, 0, -7, 0.9, 1),
+      seal: P(-64, -196, 40, 0, 0, -16, 0.9, 1),
     },
   },
 ];
@@ -376,7 +374,7 @@ export function HeroPhotoScene() {
         <div className={styles.viewport}>
           <div className={styles.float}>
             <div className={styles.world} ref={world}>
-              {PANELS.map((p) => (
+              {PANELS.filter((p) => p.kind !== "none").map((p) => (
                 <div key={p.key} className={styles.obj} ref={set(p.key)}>
                   <div
                     className={styles.print}
