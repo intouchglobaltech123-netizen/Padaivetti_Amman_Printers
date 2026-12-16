@@ -267,6 +267,15 @@ export function HeroScroll({ children, solo = false }: { children: React.ReactNo
     [topFor],
   );
 
+  // stable, so scenes that listen are not torn down and restarted on every stage change
+  const subscribe = useCallback((fn: (p: number, stage: number) => void) => {
+    listeners.current.add(fn);
+    fn(progress.current, committed.current);
+    return () => {
+      listeners.current.delete(fn);
+    };
+  }, []);
+
   const value = useMemo<HeroScrollState>(
     () => ({
       active,
@@ -274,13 +283,9 @@ export function HeroScroll({ children, solo = false }: { children: React.ReactNo
       page,
       goToStage: (s) => show(Math.max(0, Math.min(2, s))),
       goToPage: (n) => scrollToProgress(PAGE_AT[n - 1] ?? 0),
-      subscribe: (fn) => {
-        listeners.current.add(fn);
-        fn(progress.current, committed.current);
-        return () => listeners.current.delete(fn);
-      },
+      subscribe,
     }),
-    [active, stage, page, scrollToProgress, show],
+    [active, stage, page, scrollToProgress, show, subscribe],
   );
 
   return (
