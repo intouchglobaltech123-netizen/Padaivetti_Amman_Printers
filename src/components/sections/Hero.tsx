@@ -175,7 +175,7 @@ export function Hero({
             {/* 2 · Diaries & gifts */}
             <div className={styles.slide} data-pos={pos(1)} aria-hidden={hidden(1)} inert={hidden(1) || undefined}>
               <p className={`eyebrow ${styles.eyebrowStatic}`}>
-                <Rise k={0}>Undated diaries · Corporate gifts</Rise>
+                <Rise k={0}>Calendars · Corporate gifts</Rise>
               </p>
               <h2 className={styles.title}>
                 <Rise k={1}>Gifts that carry</Rise>{" "}
@@ -184,7 +184,7 @@ export function Hero({
                 </Rise>
               </h2>
               <p className={styles.leadStatic}>
-                <Rise k={3}>Diaries valid 2027–2029, with branded pens and keychains.</Rise>
+                <Rise k={3}>Calendars, diaries and gift sets, printed with your brand.</Rise>
               </p>
               <div className={styles.actionsStatic}>
                 <Rise k={4}>
