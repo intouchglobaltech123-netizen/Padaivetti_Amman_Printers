@@ -25,15 +25,15 @@ const P = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1, o = 1): Pose => (
  * timeline without showing anything.
  */
 const PANELS = [
-  { key: "press", src: "/images/cut/stationeryset.webp", w: 226, h: 264, tag: "", kind: "cut" },
-  { key: "gifts", src: "/images/cut/giftbag.webp", w: 196, h: 267, tag: "", kind: "cut" },
+  { key: "press", src: "/images/cut/cardbox.webp", w: 250, h: 183, tag: "", kind: "cut" },
+  { key: "gifts", src: "/images/cut/unionbank.webp", w: 300, h: 85, tag: "", kind: "cut" },
   { key: "stationery", src: "", w: 0, h: 0, tag: "", kind: "none" },
   { key: "brochure", src: "", w: 0, h: 0, tag: "", kind: "none" },
   { key: "offset", src: "", w: 0, h: 0, tag: "", kind: "none" },
-  { key: "giftbox", src: "/images/cut/giftbox.webp", w: 236, h: 257, tag: "", kind: "cut" },
-  { key: "diaries", src: "/images/cut/diaryset.webp", w: 290, h: 266, tag: "", kind: "cut" },
-  { key: "cards", src: "/images/cut/cards.webp", w: 340, h: 174, tag: "", kind: "cut" },
-  { key: "radiant", src: "/images/cut/radiant.webp", w: 214, h: 139, tag: "Real client work", kind: "cut" },
+  { key: "giftbox", src: "/images/cut/plantgift.webp", w: 112, h: 278, tag: "", kind: "cut" },
+  { key: "diaries", src: "/images/cut/calendar.webp", w: 190, h: 285, tag: "", kind: "cut" },
+  { key: "cards", src: "/images/cut/radiant.webp", w: 300, h: 229, tag: "", kind: "cut" },
+  { key: "radiant", src: "/images/cut/gamingcards.webp", w: 200, h: 181, tag: "Real client work", kind: "cut" },
 ] as const;
 
 type Key = (typeof PANELS)[number]["key"] | "seal";
@@ -96,12 +96,12 @@ const FRAMES: { t: number; world: World; pose: Record<Key, Pose> }[] = [
     pose: {
       press: P(-320, -220, -360, 0, 10, -6, 0.8, 0),
       stationery: P(280, -230, -320, 0, -20, 10, 0.8, 0),
-      cards: P(170, 150, 130, 0, -14, 8, 0.6, 1),
+      cards: P(150, 160, 130, 0, -14, 8, 0.58, 1),
       radiant: P(320, 220, 80, 0, -14, 14, 0.7, 0),
       seal: P(-182, 132, 200, 0, 0, -26, 1, 1),
-      diaries: P(-22, 6, 90, 0, -8, -3, 1.16, 1),
-      giftbox: P(150, -70, -40, 0, -16, 6, 1, 1),
-      gifts: P(-150, -112, -150, 0, 12, -7, 0.92, 1),
+      diaries: P(-70, 0, 90, 0, -8, -3, 1.12, 1),
+      giftbox: P(205, -40, 60, 0, -14, 5, 1.04, 1),
+      gifts: P(-150, -150, -110, 0, 12, -6, 1, 1),
       offset: hide(0, -340),
       brochure: hide(300, 200),
     },
@@ -112,12 +112,12 @@ const FRAMES: { t: number; world: World; pose: Record<Key, Pose> }[] = [
     pose: {
       press: P(-320, -220, -360, 0, 10, -6, 0.8, 0),
       stationery: P(280, -230, -320, 0, -20, 10, 0.8, 0),
-      cards: P(176, 156, 140, 0, -16, 10, 0.6, 1),
+      cards: P(156, 166, 140, 0, -16, 10, 0.58, 1),
       radiant: P(320, 220, 80, 0, -14, 14, 0.7, 0),
       seal: P(-188, 136, 210, 0, 0, -32, 1, 1),
-      diaries: P(-20, 2, 110, 2, -12, -4, 1.18, 1),
-      giftbox: P(160, -76, -60, 0, -18, 8, 1, 1),
-      gifts: P(-160, -118, -170, 0, 14, -8, 0.9, 1),
+      diaries: P(-68, -4, 110, 2, -12, -4, 1.14, 1),
+      giftbox: P(212, -46, 70, 0, -16, 7, 1.04, 1),
+      gifts: P(-160, -156, -120, 0, 14, -7, 0.98, 1),
       offset: hide(0, -320),
       brochure: hide(300, 200),
     },
@@ -197,7 +197,7 @@ function sample(t: number) {
 
 const captions = [
   { small: "Stage 01 · Print", text: "Visiting cards & stationery" },
-  { small: "Stage 02 · Gifts", text: "Undated diaries & gift sets" },
+  { small: "Stage 02 · Gifts", text: "Calendars & corporate gifts" },
   { small: "Stage 03 · Grow", text: "Every job, ready on time" },
 ];
 
