@@ -471,3 +471,53 @@
     animation: none;
   }
 }
+
+/* ══ Pieces in their own shape ══
+   cut:  real product cut-outs (no frame) with a natural, soft shadow
+   fade: workshop photos without a frame, their edges melting into the backdrop */
+.print[data-kind="cut"],
+[data-premium] .print[data-kind="cut"] {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35)) drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
+}
+
+.print[data-kind="cut"] .img {
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.print[data-kind="fade"],
+[data-premium] .print[data-kind="fade"] {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, rgba(0, 0, 0, 0.6) 74%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 52%, rgba(0, 0, 0, 0.6) 74%, transparent 100%);
+}
+
+.print[data-kind="fade"] .img {
+  border-radius: 0;
+  filter: saturate(0.9) brightness(0.92);
+}
+
+[data-premium] .print[data-kind="cut"]::after,
+[data-premium] .print[data-kind="fade"]::after {
+  display: none;
+}
+
+/* hover: the piece lifts and catches a gold glow around its own outline */
+[data-premium] .obj:hover .print[data-kind="cut"] {
+  transform: scale(1.05);
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(246, 214, 140, 0.5)) drop-shadow(0 26px 30px rgba(0, 0, 0, 0.5));
+}
+
+[data-premium] .obj:hover .print[data-kind="fade"] {
+  transform: scale(1.04);
+  box-shadow: none;
+}
