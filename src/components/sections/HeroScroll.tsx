@@ -43,9 +43,9 @@ export const useHeroScroll = () => useContext(Ctx);
 /** where each stage rests, as scroll progress */
 export const STAGE_AT = [0, 0.5, 1];
 /** a step plays for at least this long before another can start (ms) */
-const LOCK_MIN = 750;
+const LOCK_MIN = 1100;
 /** a gesture has ended once its events pause for this long (ms) */
-const GESTURE_GAP = 200;
+const GESTURE_GAP = 450;
 /** a touch swipe must travel this far to count (px) */
 const SWIPE = 36;
 /** pause after a native scroll before resting on the nearest stage (ms) */
