@@ -22,17 +22,20 @@ const P = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1, o = 1): Pose => (
 
 const radiant = workItems.find((w) => w.id === "radiant") ?? workItems[0];
 
-/** the photographs, back to front */
+/**
+ * The pieces, back to front. Products are real cut-outs in their own shape
+ * ("cut"); workshop shots fade softly into the background ("fade").
+ */
 const PANELS = [
-  { key: "press", src: photos.bookPrinting.src, w: 196, h: 262, tag: "" },
-  { key: "gifts", src: photos.gift.src, w: 300, h: 224, tag: "" },
-  { key: "stationery", src: photos.stationery.src, w: 300, h: 224, tag: "" },
-  { key: "brochure", src: photos.brochure.src, w: 300, h: 224, tag: "" },
-  { key: "offset", src: photos.swatches.src, w: 330, h: 184, tag: "" },
-  { key: "giftbox", src: photos.bookGifts.src, w: 196, h: 262, tag: "" },
-  { key: "diaries", src: photos.diaries.src, w: 310, h: 232, tag: "" },
-  { key: "cards", src: photos.businessCards.src, w: 310, h: 232, tag: "" },
-  { key: "radiant", src: radiant.photo.src, w: 206, h: 158, tag: "Real client work" },
+  { key: "press", src: photos.bookPrinting.src, w: 196, h: 262, tag: "", kind: "fade" },
+  { key: "gifts", src: "/images/cut/giftbag.webp", w: 200, h: 262, tag: "", kind: "cut" },
+  { key: "stationery", src: photos.stationery.src, w: 300, h: 224, tag: "", kind: "fade" },
+  { key: "brochure", src: "/images/cut/brochure.webp", w: 320, h: 188, tag: "", kind: "cut" },
+  { key: "offset", src: photos.swatches.src, w: 330, h: 184, tag: "", kind: "fade" },
+  { key: "giftbox", src: "/images/cut/giftbox.webp", w: 236, h: 257, tag: "", kind: "cut" },
+  { key: "diaries", src: "/images/cut/diaries.webp", w: 300, h: 264, tag: "", kind: "cut" },
+  { key: "cards", src: "/images/cut/cards.webp", w: 340, h: 174, tag: "", kind: "cut" },
+  { key: "radiant", src: "/images/cut/radiant.webp", w: 214, h: 139, tag: "Real client work", kind: "cut" },
 ] as const;
 
 type Key = (typeof PANELS)[number]["key"] | "seal";
@@ -377,10 +380,10 @@ export function HeroPhotoScene() {
                 <div key={p.key} className={styles.obj} ref={set(p.key)}>
                   <div
                     className={styles.print}
+                    data-kind={p.kind}
                     style={{ width: p.w, height: p.h, marginLeft: -p.w / 2, marginTop: -p.h / 2 }}
                   >
                     <Image src={p.src} alt="" fill sizes={`${Math.round(p.w * 1.6)}px`} className={styles.img} loading="eager" />
-                    <span className={styles.sheen} />
                     {p.tag && <span className={styles.tag}>{p.tag}</span>}
                   </div>
                 </div>
