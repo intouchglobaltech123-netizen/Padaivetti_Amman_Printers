@@ -221,31 +221,61 @@ export function HeroPhotoScene() {
     return () => ro.disconnect();
   }, []);
 
-  // smooth, frame-by-frame scroll animation
+  // one scroll, one movement: every print travels in a single straight,
+  // eased move from where it is now to its pose in the new stage
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let target = SCENE_AT[0];
-    let now = reduce ? 0 : -0.3;
+    type State = ReturnType<typeof sample>;
+    const rest: State[] = SCENE_AT.map((t) => sample(t));
+    const lerp = (a: State, b: State, u: number): State => {
+      const pose = {} as Record<Key, Pose>;
+      for (const k of KEYS) {
+        const pa = a.pose[k];
+        const pb = b.pose[k];
+        pose[k] = {
+          x: mix(pa.x, pb.x, u),
+          y: mix(pa.y, pb.y, u),
+          z: mix(pa.z, pb.z, u),
+          rx: mix(pa.rx, pb.rx, u),
+          ry: mix(pa.ry, pb.ry, u),
+          rz: mix(pa.rz, pb.rz, u),
+          s: mix(pa.s, pb.s, u),
+          o: mix(pa.o, pb.o, u),
+        };
+      }
+      return {
+        world: {
+          rx: mix(a.world.rx, b.world.rx, u),
+          ry: mix(a.world.ry, b.world.ry, u),
+          rz: mix(a.world.rz, b.world.rz, u),
+          s: mix(a.world.s, b.world.s, u),
+        },
+        pose,
+      };
+    };
+    const inOut = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+    const DURATION = 950;
+
+    let shown: State = reduce ? rest[0] : sample(0);
+    let from: State = shown;
+    let to: State = rest[0];
+    let startAt = -1;
+    let stageNow = 0;
     let tilt = { x: 0, y: 0 };
     let tiltNow = { x: 0, y: 0 };
     let raf = 0;
-    let started = false;
-
     let last = 0;
+
     const render = (time: number) => {
       raf = 0;
-      // time-based easing: feels the same at 30, 60 or 120 frames a second
+      if (startAt < 0) startAt = time;
+      const u = reduce ? 1 : Math.min(1, (time - startAt) / DURATION);
+      shown = u >= 1 ? to : lerp(from, to, inOut(u));
       const dt = last ? Math.min(0.1, (time - last) / 1000) : 1 / 60;
       last = time;
-      const k = reduce ? 1 : 1 - Math.exp(-dt / (started ? 0.2 : 0.36));
       const kt = 1 - Math.exp(-dt / 0.2);
-      now += (target - now) * k;
       tiltNow = { x: tiltNow.x + (tilt.x - tiltNow.x) * kt, y: tiltNow.y + (tilt.y - tiltNow.y) * kt };
-      if (Math.abs(target - now) < 0.0006) {
-        now = target;
-        started = true;
-      }
-      const { world: wd, pose } = sample(now);
+      const { world: wd, pose } = shown;
       if (world.current) {
         world.current.style.transform = `scale(${wd.s}) rotateX(${wd.rx - tiltNow.y * 6}deg) rotateY(${
           wd.ry + tiltNow.x * 8
@@ -260,8 +290,7 @@ export function HeroPhotoScene() {
         el.style.setProperty("--sheen", ((p.ry + wd.ry + tiltNow.x * 8) / 40).toFixed(3));
         el.style.visibility = p.o < 0.01 ? "hidden" : "visible";
       }
-      const moving =
-        Math.abs(target - now) > 0.0006 || Math.abs(tilt.x - tiltNow.x) > 0.002 || Math.abs(tilt.y - tiltNow.y) > 0.002;
+      const moving = u < 1 || Math.abs(tilt.x - tiltNow.x) > 0.002 || Math.abs(tilt.y - tiltNow.y) > 0.002;
       if (moving) raf = requestAnimationFrame(render);
       else last = 0;
     };
@@ -269,11 +298,12 @@ export function HeroPhotoScene() {
       if (!raf) raf = requestAnimationFrame(render);
     };
 
-    // one scroll, one change: the prints hold still until a stage commits,
-    // then glide once to that stage's pose
     const unsubscribe = subscribe((_p, s) => {
-      if (SCENE_AT[s] === target) return;
-      target = SCENE_AT[s];
+      if (s === stageNow) return;
+      stageNow = s;
+      from = shown; // start from exactly where the prints are, even mid-move
+      to = rest[s];
+      startAt = -1;
       kick();
     });
     kick();
