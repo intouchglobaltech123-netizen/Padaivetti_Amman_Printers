@@ -137,7 +137,14 @@ function Turntable() {
   return (
     <section className={s.hero} id="top" aria-labelledby="top-title" data-stage={current}>
       <div className={s.bg} aria-hidden="true">
+        <span className={s.halo} />
+        <span className={s.dots} />
+        <span className={s.beamL} />
+        <span className={s.beamR} />
         <span className={s.spot} />
+        <span className={s.stars} />
+        <span className={s.horizon} />
+        <span className={s.vignette} />
       </div>
 
       <header className={s.head}>
