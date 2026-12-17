@@ -54,6 +54,7 @@ export const whatsappWith = (message: string) =>
   `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const navLinks = [
+  { id: "top", label: "Home" },
   { id: "work", label: "Work" },
   { id: "services", label: "Services" },
   { id: "how-it-works", label: "How it works" },
@@ -249,6 +250,6 @@ export const serviceShortNames = [
  * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
  * | "quote" | "deck" | "compare" | "stats" | "process" | "mosaic"
  * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
- * | "turntable-3d" | "press-sheet" | "design-print" | "premium-photo" | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
+ * | "fly-through" | "turntable-3d" | "press-sheet" | "design-print" | "premium-photo" | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
-export const activeHero = "turntable-3d" as const;
+export const activeHero = "fly-through" as const;
