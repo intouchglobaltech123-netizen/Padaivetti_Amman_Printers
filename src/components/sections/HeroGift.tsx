@@ -144,8 +144,7 @@ function Gift() {
       {/* the printer and the job */}
       <div className={s.scene} ref={sceneRef} aria-hidden="true">
         <div className={s.machine}>
-          <span className={s.led} />
-          <span className={s.label}>PA · Press 01</span>
+          <Image src="/images/press/printhead.webp" alt="" fill sizes="(max-width: 760px) 92vw, 600px" priority />
           <span className={s.mouth} />
         </div>
 
@@ -165,17 +164,16 @@ function Gift() {
             </div>
 
             <span className={s.shadow} />
+            {/* the finished piece: the real plant gift we printed */}
+            <div className={s.real}>
+              <Image src="/images/cut/plantgift.webp" alt="" fill sizes="220px" />
+            </div>
             {/* the sleeve: four petal-topped panels and a glue tab */}
             <div className={s.net}>
               {[0, 1, 2, 3].map((k) => (
                 <Panel key={k} k={k} />
               ))}
               <Panel k="tab" />
-              <span className={s.ribbon} />
-              <span className={s.bow} />
-              <div className={s.plant}>
-                <Image src="/images/fold/plant.webp" alt="" fill sizes="160px" />
-              </div>
             </div>
           </div>
         </div>
