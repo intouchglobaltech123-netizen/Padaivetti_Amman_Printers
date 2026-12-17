@@ -54,6 +54,7 @@ export const whatsappWith = (message: string) =>
   `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const navLinks = [
+  { id: "top", label: "Home" },
   { id: "work", label: "Work" },
   { id: "services", label: "Services" },
   { id: "how-it-works", label: "How it works" },
