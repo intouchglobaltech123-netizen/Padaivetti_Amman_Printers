@@ -55,7 +55,19 @@ const PAGE_AT = [0.08, 0.38, 0.58, 0.86];
 const pageFor = (p: number) => (p < 0.3 ? 1 : p < 0.49 ? 2 : p < 0.68 ? 3 : 4);
 const nearest = (p: number) => (p < 0.25 ? 0 : p < 0.75 ? 1 : 2);
 
-export function HeroScroll({ children, solo = false }: { children: React.ReactNode; solo?: boolean }) {
+export function HeroScroll({
+  children,
+  solo = false,
+  under = false,
+  free = false,
+}: {
+  children: React.ReactNode;
+  solo?: boolean;
+  /** start at the very top of the page, behind a see-through header */
+  under?: boolean;
+  /** on phones, do not pin: the hero plays by itself and the page scrolls freely */
+  free?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
@@ -290,7 +302,15 @@ export function HeroScroll({ children, solo = false }: { children: React.ReactNo
 
   return (
     <Ctx.Provider value={value}>
-      <div ref={ref} className={styles.scroller} data-active={active} data-stage={stage} data-hero-stage={stage}>
+      <div
+        ref={ref}
+        className={styles.scroller}
+        data-active={active}
+        data-stage={stage}
+        data-hero-stage={stage}
+        data-under={under || undefined}
+        data-free={free || undefined}
+      >
         <div ref={pin} className={styles.sticky} data-solo={solo || undefined}>
           {children}
         </div>
