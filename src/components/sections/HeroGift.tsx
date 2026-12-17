@@ -102,14 +102,13 @@ function Gift() {
       data-header-clear=""
     >
       <div className={s.bg} aria-hidden="true">
-        <span className={s.glow} />
-        <span className={s.rays} />
-        <span className={s.damask} />
-        <span className={s.halo} />
+        {/* a real print hall, softly out of focus, behind everything */}
+        <span className={s.photo}>
+          <Image src="/images/press/hall.webp" alt="" fill sizes="100vw" priority />
+        </span>
+        <span className={s.tint} />
         <span className={s.beam} />
-        <span className={s.sparks} />
-        <span className={s.rings} />
-        <span className={s.dots} />
+        <span className={s.halo} />
         <span className={s.floor} />
         <span className={s.vignette} />
       </div>
