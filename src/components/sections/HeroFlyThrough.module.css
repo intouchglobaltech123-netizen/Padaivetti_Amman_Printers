@@ -6,7 +6,7 @@
   min-height: 680px;
   height: 100svh;
   color: #fff;
-  background: #14061f;
+  background: #061338;
 }
 
 .bg {
@@ -17,11 +17,11 @@
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(42% 34% at var(--cx) var(--cy), rgba(236, 178, 92, 0.36) 0%, rgba(160, 70, 150, 0.16) 50%, transparent 75%),
-    radial-gradient(70% 55% at var(--cx) var(--cy), rgba(126, 46, 170, 0.45) 0%, transparent 70%),
-    radial-gradient(42% 38% at 6% 8%, rgba(150, 50, 190, 0.4) 0%, transparent 70%),
-    radial-gradient(42% 38% at 94% 8%, rgba(150, 50, 190, 0.34) 0%, transparent 70%),
-    linear-gradient(180deg, #2c0c42 0%, #220935 38%, #16061f 72%, #0b0212 100%);
+    radial-gradient(40% 32% at var(--cx) var(--cy), rgba(240, 190, 100, 0.3) 0%, rgba(60, 110, 230, 0.16) 50%, transparent 75%),
+    radial-gradient(72% 58% at var(--cx) var(--cy), rgba(32, 84, 214, 0.55) 0%, transparent 70%),
+    radial-gradient(42% 38% at 6% 8%, rgba(40, 90, 230, 0.45) 0%, transparent 70%),
+    radial-gradient(42% 38% at 94% 8%, rgba(40, 90, 230, 0.4) 0%, transparent 70%),
+    linear-gradient(180deg, #0f2d8a 0%, #0b2270 38%, #071650 72%, #040c30 100%);
 }
 
 .bg > span {
@@ -65,7 +65,7 @@
 
 .vignette {
   inset: 0;
-  background: radial-gradient(120% 95% at 50% 50%, transparent 55%, rgba(8, 0, 16, 0.72) 100%);
+  background: radial-gradient(120% 95% at 50% 50%, transparent 55%, rgba(1, 6, 28, 0.72) 100%);
 }
 
 /* ── headline ── */
@@ -124,7 +124,7 @@
 
 .item img {
   object-fit: contain;
-  filter: drop-shadow(0 24px 28px rgba(8, 0, 20, 0.55)) drop-shadow(0 0 24px rgba(230, 180, 255, 0.12));
+  filter: drop-shadow(0 24px 28px rgba(0, 6, 30, 0.55)) drop-shadow(0 0 24px rgba(180, 210, 255, 0.12));
 }
 
 /* a golden ring that frames each group */
@@ -138,8 +138,8 @@
     0 0 0 10px rgba(240, 200, 120, 0.06),
     0 0 0 11px rgba(240, 200, 120, 0.32),
     0 0 60px rgba(240, 190, 110, 0.25),
-    inset 0 0 80px rgba(150, 70, 220, 0.25);
-  background: radial-gradient(closest-side, rgba(255, 215, 150, 0.12), rgba(120, 50, 170, 0.08) 70%, transparent 100%);
+    inset 0 0 80px rgba(60, 120, 240, 0.25);
+  background: radial-gradient(closest-side, rgba(255, 215, 150, 0.12), rgba(40, 90, 210, 0.1) 70%, transparent 100%);
   transform-origin: 50% 50%;
   will-change: transform, opacity;
 }
@@ -213,7 +213,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(40, 10, 60, 0.45);
+  background: rgba(8, 26, 90, 0.5);
   box-shadow: inset 0 0 0 1px rgba(232, 190, 110, 0.28);
   backdrop-filter: blur(10px);
 }
