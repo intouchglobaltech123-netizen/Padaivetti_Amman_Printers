@@ -101,7 +101,14 @@ function Gift() {
       data-header-dark=""
       data-header-clear=""
     >
-      <div className={s.bg} aria-hidden="true" />
+      <div className={s.bg} aria-hidden="true">
+        <span className={s.glow} />
+        <span className={s.beam} />
+        <span className={s.rings} />
+        <span className={s.dots} />
+        <span className={s.floor} />
+        <span className={s.vignette} />
+      </div>
 
       <div className={s.copy}>
         <p className={s.eyebrow}>PA Printers · Offset &amp; digital printing · Erode</p>
