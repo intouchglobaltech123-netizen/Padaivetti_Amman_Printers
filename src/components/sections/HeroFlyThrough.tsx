@@ -28,7 +28,7 @@ const ITEMS: Item[] = [
   { src: "/images/cut/cards.webp", w: 900, h: 461, x: -0.3, y: 0.13, z: -320, size: 0.3, tilt: 4 },
   { src: "/images/cut/gamingcards.webp", w: 671, h: 608, x: 0.3, y: -0.06, z: -420, size: 0.34, tilt: -5 },
 
-  { src: "/images/cut/calendar.webp", w: 541, h: 800, x: 0, y: 0, z: -D, size: 0.56, tilt: 2 },
+  { src: "/images/cut/calendar.webp", w: 541, h: 800, x: 0, y: 0.01, z: -D, size: 0.5, tilt: 2 },
   { src: "/images/cut/diaryset.webp", w: 720, h: 662, x: -0.29, y: 0.09, z: -D - 320, size: 0.36, tilt: -4 },
   { src: "/images/cut/giftbox.webp", w: 778, h: 846, x: 0.29, y: -0.04, z: -D - 400, size: 0.38, tilt: 4 },
 
