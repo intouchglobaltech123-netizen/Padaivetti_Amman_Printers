@@ -14,6 +14,7 @@ import { HeroFlyThrough } from "@/components/sections/HeroFlyThrough";
 import { HeroPress } from "@/components/sections/HeroPress";
 import { HeroRoll } from "@/components/sections/HeroRoll";
 import { HeroFold } from "@/components/sections/HeroFold";
+import { HeroGift } from "@/components/sections/HeroGift";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -76,6 +77,11 @@ export const heroDesigns = {
     name: "Flip pad: a wall calendar whose printed sheets turn up and over (new)",
     description: "A wire-bound pad on the wall; each scroll flips the top sheet over the binding: visiting cards, calendars, packaging.",
     Component: HeroFlip,
+  },
+  gift: {
+    name: "Print → Cut → Fold: a printed plant gift sleeve wraps up in 3D (new)",
+    description: "The loader's printer feeds out a printed sleeve sheet; scroll to die-cut it, then fold it round a sapling with a red ribbon.",
+    Component: HeroGift,
   },
   fold: {
     name: "Print → Cut → Fold: a printed sheet becomes a real 3D box (new)",

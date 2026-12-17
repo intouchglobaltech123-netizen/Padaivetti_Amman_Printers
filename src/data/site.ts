@@ -250,6 +250,6 @@ export const serviceShortNames = [
  * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
  * | "quote" | "deck" | "compare" | "stats" | "process" | "mosaic"
  * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
- * | "fold" | "roll" | "press" | "fly-through" | "turntable-3d" | "press-sheet" | "design-print" | "premium-photo" | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
+ * | "gift" | "fold" | "roll" | "press" | "fly-through" | "turntable-3d" | "press-sheet" | "design-print" | "premium-photo" | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
-export const activeHero = "fold" as const;
+export const activeHero = "gift" as const;
