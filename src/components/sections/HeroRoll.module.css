@@ -1,0 +1,451 @@
+/* ── Off the roll: a printer close-up feeding out printed jobs ── */
+.hero {
+  --mh: calc(var(--header-h) + 21svh);
+  --ww: min(40vw, 600px);
+  --L: calc((100svh - var(--mh)) * 0.84);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  height: 100svh;
+  color: #fff;
+  background: #040d2e;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 40% at 72% var(--mh), rgba(150, 190, 255, 0.3), transparent 70%),
+    radial-gradient(45% 50% at 10% 70%, rgba(30, 80, 210, 0.35), transparent 70%),
+    radial-gradient(circle, rgba(240, 200, 120, 0.35) 0.8px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(180deg, #0a2266 0%, #071a4f 40%, #041039 75%, #020820 100%);
+  background-blend-mode: normal, normal, soft-light, normal;
+}
+
+/* ── the machine across the top, the header sits on its lid ── */
+.machine {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--mh);
+  box-shadow: 0 30px 60px rgba(0, 4, 20, 0.6);
+}
+
+.machine img {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+/* the exit light flares up as the paper feeds */
+.led {
+  position: absolute;
+  left: calc(50% + 0px);
+  bottom: calc(max(var(--mh), 100vw / 3.56) * 0.105);
+  width: var(--ww);
+  height: 10px;
+  margin-left: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(170, 210, 255, 0.5) 50%, transparent);
+  filter: blur(6px);
+  opacity: 0;
+  animation: flare 1.4s ease-in-out;
+}
+
+@keyframes flare {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+.status {
+  position: absolute;
+  right: calc(100% - 50% - var(--ww));
+  bottom: -40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(4, 14, 50, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(120, 190, 255, 0.3);
+  backdrop-filter: blur(8px);
+  transform: translateX(calc(100% + 14px));
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ee08f;
+  box-shadow: 0 0 8px #3ee08f;
+}
+
+/* ── the paper web ── */
+.web {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--mh) - 4px);
+  bottom: 0;
+  width: var(--ww);
+  overflow: hidden;
+  transform: perspective(1800px) rotateX(8deg);
+  transform-origin: 50% 0;
+}
+
+.roll {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc((var(--pos) - 3) * var(--L) + 10px));
+  transition: transform 1.35s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.roll[data-snap] {
+  transition: none;
+}
+
+/* the slot casts a shadow on the paper just below it */
+.fresh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(2, 6, 24, 0.75), rgba(2, 6, 24, 0.25) 35%, transparent);
+  pointer-events: none;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 10, 40, 0.28), transparent 9%, transparent 91%, rgba(0, 10, 40, 0.28)),
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);
+  pointer-events: none;
+}
+
+/* one printed job on the web */
+.job {
+  position: relative;
+  flex: 0 0 var(--L);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 5% 12px;
+  color: #1b2235;
+  background: linear-gradient(180deg, #ffffff, #f6f4ef);
+  border-top: 1px dashed rgba(20, 30, 60, 0.25);
+}
+
+.slug {
+  margin: 0;
+  align-self: stretch;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #8a91a3;
+}
+
+.art {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 4%;
+  width: 100%;
+  min-height: 0;
+  padding: 3% 0;
+}
+
+.card {
+  position: relative;
+  width: 44%;
+  aspect-ratio: 900 / 586;
+  box-shadow:
+    0 0 0 1px rgba(20, 30, 60, 0.08),
+    0 0 0 6px #fff,
+    0 0 0 7px rgba(20, 30, 60, 0.12);
+}
+
+.job[data-job="01"] .art {
+  row-gap: 7%;
+}
+
+.cal {
+  position: relative;
+  height: 92%;
+  aspect-ratio: 601 / 900;
+  align-self: center;
+  box-shadow: 0 0 0 1px rgba(20, 30, 60, 0.1);
+}
+
+.job[data-job="02"] .art {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.box {
+  width: 92%;
+  height: auto;
+  align-self: center;
+}
+
+.card img,
+.cal img {
+  object-fit: cover;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  align-self: flex-end;
+}
+
+.bar i {
+  width: 11px;
+  height: 7px;
+}
+
+/* a registration mark at the side of each job */
+.reg {
+  position: absolute;
+  left: 2%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 1px solid #1b2235;
+  border-radius: 50%;
+  background:
+    linear-gradient(#1b2235, #1b2235) center / 1px 100% no-repeat,
+    linear-gradient(#1b2235, #1b2235) center / 100% 1px no-repeat;
+  opacity: 0.5;
+}
+
+/* ── copy, left ── */
+.copy {
+  position: absolute;
+  z-index: 4;
+  left: clamp(20px, 5vw, 80px);
+  top: calc(var(--mh) + clamp(26px, 6vh, 60px));
+  width: min(40vw, 540px);
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5.2vw, 82px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.lede {
+  margin: 18px 0 0;
+  max-width: 38ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.cta {
+  gap: 10px;
+}
+
+.ghost {
+  gap: 8px;
+  border: 1px solid rgba(232, 190, 110, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── step rail, bottom left ── */
+.rail {
+  position: absolute;
+  z-index: 4;
+  left: clamp(20px, 5vw, 80px);
+  bottom: clamp(16px, 3.4vh, 34px);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(8, 26, 90, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(232, 190, 110, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+
+.rail button b {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.rail button[data-on="true"] {
+  background: #fff;
+  color: var(--navy);
+}
+
+.rail button[data-on="true"] b {
+  color: var(--red);
+}
+
+/* ── tablet ── */
+@media (max-width: 1100px) {
+  .hero {
+    --ww: 44vw;
+  }
+
+  .status {
+    display: none;
+  }
+}
+
+/* ── phone ── */
+@media (max-width: 760px) {
+  .hero {
+    --mh: calc(var(--header-h) + 12svh);
+    --ww: 76vw;
+    --L: calc((100svh - var(--mh)) * 0.46);
+  }
+
+  .led {
+    left: 12vw;
+  }
+
+  .web {
+    left: 12vw;
+    bottom: auto;
+    height: calc(var(--L) + 30px);
+    mask: linear-gradient(180deg, #000 85%, transparent);
+  }
+
+  .copy {
+    left: 18px;
+    right: 18px;
+    top: auto;
+    bottom: 74px;
+    width: auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .lede {
+    display: none;
+  }
+
+  .actions {
+    margin-top: 16px;
+    flex-wrap: nowrap;
+  }
+
+  .actions a {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .rail {
+    left: 18px;
+    right: 18px;
+    justify-content: space-between;
+  }
+
+  .rail button {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .job {
+    padding: 8px 5% 8px;
+  }
+
+  .slug {
+    font-size: 7.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll {
+    transition-duration: 0.01s;
+  }
+}
