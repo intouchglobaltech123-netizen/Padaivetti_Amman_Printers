@@ -82,6 +82,7 @@ export const heroDesigns = {
     name: "Print → Cut → Fold: a printed plant gift sleeve wraps up in 3D (new)",
     description: "The loader's printer feeds out a printed sleeve sheet; scroll to die-cut it, then fold it round a sapling with a red ribbon.",
     Component: HeroGift,
+    includesHighlights: true,
   },
   fold: {
     name: "Print → Cut → Fold: a printed sheet becomes a real 3D box (new)",

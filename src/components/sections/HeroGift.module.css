@@ -1,5 +1,6 @@
 /* ── Print → Cut → Fold: a plant gift sleeve ── */
 .hero {
+  --trust-h: 112px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -249,7 +250,7 @@
   position: absolute;
   z-index: 4;
   left: clamp(32px, 8.5vw, 160px);
-  bottom: clamp(16px, 3.4vh, 34px);
+  bottom: calc(var(--trust-h) + clamp(12px, 2.4vh, 24px));
 }
 
 /* ── the scene, right ── */
@@ -259,7 +260,7 @@
   left: 46%;
   right: 0;
   top: calc(var(--header-h) + 34px);
-  bottom: 12px;
+  bottom: var(--trust-h);
 }
 
 /* the printer: a real large-format machine, its paper exit at the bottom */
@@ -641,7 +642,7 @@
   .scene {
     left: 0;
     top: calc(var(--header-h) + 34px);
-    bottom: 300px;
+    bottom: calc(300px + var(--trust-h));
   }
 
   .machine {
@@ -653,7 +654,7 @@
     left: 18px;
     right: 18px;
     top: auto;
-    bottom: 74px;
+    bottom: calc(var(--trust-h) + 62px);
     width: auto;
     text-align: center;
   }
@@ -722,5 +723,60 @@
   .panel,
   .sheet {
     transition-duration: 0.01s;
+  }
+}
+
+/* ── the "why choose us" strip, along the bottom of the hero ── */
+.trust {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--trust-h);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(2, 8, 30, 0) 0%, rgba(2, 8, 30, 0.72) 38%, rgba(2, 8, 30, 0.88) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.trust > section {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --trust-h: 84px;
+  }
+
+  .trust ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding-block: 10px !important;
+  }
+
+  .trust li {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .trust li::before {
+    display: none !important;
+  }
+
+  .trust li > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .trust li strong {
+    font-size: 12px !important;
+  }
+
+  .trust li > span:last-child > span {
+    display: none;
   }
 }
