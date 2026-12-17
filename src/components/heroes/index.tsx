@@ -6,6 +6,7 @@ import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
 import { HeroCardStudio } from "./HeroCardStudio";
 import { HeroSwatch } from "./HeroSwatch";
+import { HeroDesignPrint } from "@/components/sections/HeroDesignPrint";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -64,6 +65,11 @@ function PremiumPhotoHero({ id }: HeroProps) {
 }
 
 export const heroDesigns = {
+  "design-print": {
+    name: "Design → Printed: split screen, flat artwork to the real printed job (new)",
+    description: "Left half a design canvas with the flat artwork, right half the real printed piece; three scrolls: visiting card, calendar, card box.",
+    Component: HeroDesignPrint,
+  },
   "premium-photo": {
     name: "Premium edition: Print · Gifts · Grow with framed real photos (new)",
     description: "The Print → Gifts → Grow photo hero in a grand sapphire edition: gold-foil headline, framed fine-art prints, gold numerals and rail, navy header.",

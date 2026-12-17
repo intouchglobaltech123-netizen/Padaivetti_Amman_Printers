@@ -1,0 +1,645 @@
+/* ── Design → Printed: a split-screen hero ── */
+.hero {
+  --navy-deep: #081a42;
+  --paper: #f3efe8;
+  --cyan: #23d5ff;
+  --gold: #e6c877;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: 620px;
+  height: calc(100svh - var(--header-h));
+  color: var(--navy);
+}
+
+/* the two halves of the screen */
+.halves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.left {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(90% 70% at 60% 55%, #11306f 0%, var(--navy-deep) 70%);
+}
+
+.right {
+  background:
+    radial-gradient(70% 60% at 45% 52%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f6f3ee 0%, #e9e3da 100%);
+}
+
+.inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  padding-top: clamp(18px, 3vh, 34px);
+  padding-bottom: clamp(16px, 2.6vh, 28px);
+  gap: clamp(8px, 1.6vh, 18px);
+}
+
+/* ── the headline, split across the seam ── */
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 8px;
+}
+
+.eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold);
+  /* sits on both halves: a soft plate keeps it readable */
+  justify-self: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 26, 66, 0.92);
+}
+
+.title {
+  display: contents;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.tDesign,
+.tPrint {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.tDesign {
+  padding-right: clamp(18px, 2.4vw, 40px);
+  text-align: right;
+  color: #fff;
+}
+
+.tPrint {
+  padding-left: clamp(18px, 2.4vw, 40px);
+  color: var(--navy);
+}
+
+/* ── the split stage ── */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 0 1fr;
+  min-height: 0;
+}
+
+.designSide,
+.printSide {
+  position: relative;
+  display: grid;
+  min-height: 0;
+}
+
+.sideLabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(214, 226, 255, 0.7);
+}
+
+.sideLabelDark {
+  left: auto;
+  right: 0;
+  color: rgba(7, 28, 67, 0.55);
+}
+
+/* design canvas */
+.canvas {
+  position: relative;
+  margin: 22px clamp(16px, 2.4vw, 40px) 0 0;
+  border-radius: 10px;
+  background: rgba(3, 12, 34, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rulerX,
+.rulerY {
+  position: absolute;
+  z-index: 2;
+  background-color: rgba(3, 12, 34, 0.85);
+}
+
+.rulerX {
+  top: 0;
+  left: 18px;
+  right: 0;
+  height: 18px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(214, 226, 255, 0.45) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(214, 226, 255, 0.25) 0 1px, transparent 1px 8px);
+  background-size: 100% 100%, 100% 6px;
+  background-position: 0 0, 0 100%;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rulerY {
+  top: 18px;
+  left: 0;
+  bottom: 0;
+  width: 18px;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(214, 226, 255, 0.45) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(180deg, rgba(214, 226, 255, 0.25) 0 1px, transparent 1px 8px);
+  background-size: 100% 100%, 6px 100%;
+  background-position: 0 0, 100% 0;
+  background-repeat: no-repeat;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guideV,
+.guideH {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.guideV {
+  top: 18px;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  border-left: 1px dashed var(--cyan);
+}
+
+.guideH {
+  left: 18px;
+  right: 0;
+  top: 52%;
+  height: 0;
+  border-top: 1px dashed var(--cyan);
+}
+
+.slide,
+.piece,
+.metaSlide {
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.slide {
+  position: absolute;
+  inset: 18px 0 0 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 9% 12% 13%;
+  transform: translate3d(0, 18px, 0);
+}
+
+.slide[data-on="true"],
+.piece[data-on="true"],
+.metaSlide[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.slide {
+  container-type: size;
+}
+
+.artboard {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--r)));
+  aspect-ratio: var(--r);
+}
+
+.art {
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+.dieline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* printer's crop marks around the artboard */
+.crop {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  background:
+    linear-gradient(#cfd8ef, #cfd8ef) left 14px top 0 / 1px 9px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) left 0 top 14px / 9px 1px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) right 14px top 0 / 1px 9px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) right 0 top 14px / 9px 1px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) left 14px bottom 0 / 1px 9px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) left 0 bottom 14px / 9px 1px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) right 14px bottom 0 / 1px 9px no-repeat,
+    linear-gradient(#cfd8ef, #cfd8ef) right 0 bottom 14px / 9px 1px no-repeat;
+  opacity: 0.7;
+}
+
+/* selection box with handles */
+.select {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--cyan);
+  pointer-events: none;
+}
+
+.select i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 1px solid var(--cyan);
+}
+
+.select i:nth-child(1) {
+  top: -5px;
+  left: -5px;
+}
+
+.select i:nth-child(2) {
+  top: -5px;
+  right: -5px;
+}
+
+.select i:nth-child(3) {
+  bottom: -5px;
+  left: -5px;
+}
+
+.select i:nth-child(4) {
+  bottom: -5px;
+  right: -5px;
+}
+
+.dim {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  translate: -50% 0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #04243a;
+}
+
+.file {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(214, 226, 255, 0.75);
+}
+
+.swatches {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.swatches b {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(214, 226, 255, 0.7);
+}
+
+/* the seam between the halves */
+.seam {
+  position: relative;
+  z-index: 4;
+}
+
+.seamBadge {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.9),
+    0 14px 30px -10px rgba(209, 13, 37, 0.7);
+}
+
+/* the printed piece on the studio table */
+.table {
+  position: relative;
+  margin: 22px 0 0 clamp(16px, 2.4vw, 40px);
+  container-type: size;
+}
+
+.piece {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 6% 6% 8%;
+  transform: translate3d(0, 26px, 0) scale(0.96);
+}
+
+.piece {
+  container-type: size;
+}
+
+.pieceInner {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--r)));
+  aspect-ratio: var(--r);
+}
+
+/* the calendar turns a little, so it reads as the real printed board */
+.piece[data-job="02"] .pieceInner {
+  transform: perspective(1200px) rotateY(-16deg) rotateX(4deg) rotateZ(1deg);
+}
+
+.photo {
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(40, 30, 20, 0.25)) drop-shadow(0 26px 30px rgba(40, 30, 20, 0.28));
+}
+
+/* ── footer: job details, steps and actions ── */
+.foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 18px;
+}
+
+.meta {
+  display: grid;
+}
+
+.metaSlide {
+  grid-area: 1 / 1;
+  transform: translate3d(0, 10px, 0);
+}
+
+.kind {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.client {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 700;
+  color: #fff;
+}
+
+.line {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgba(214, 226, 255, 0.75);
+}
+
+.rail {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px -14px rgba(7, 28, 67, 0.5);
+}
+
+.rail button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+
+.rail button b {
+  font-size: 11px;
+  color: var(--red);
+}
+
+.rail button[data-state="current"] {
+  background: var(--navy);
+  color: #fff;
+}
+
+.rail button[data-state="current"] b {
+  color: var(--gold);
+}
+
+.rail button[data-state="done"] {
+  color: var(--navy);
+}
+
+.railBar {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid rgba(7, 28, 67, 0.25);
+  color: var(--navy);
+}
+
+.ghost:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+/* ── shorter laptop screens ── */
+@media (max-height: 760px) and (min-width: 861px) {
+  .tDesign,
+  .tPrint {
+    font-size: clamp(30px, 3.6vw, 52px);
+  }
+  .line {
+    display: none;
+  }
+}
+
+/* ── tablets ── */
+@media (max-width: 1100px) and (min-width: 861px) {
+  .foot {
+    grid-template-columns: 1fr auto;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .rail button {
+    padding: 8px 10px;
+  }
+}
+
+/* ── phones: design on top, the printed piece below ── */
+@media (max-width: 860px) {
+  .hero {
+    min-height: 640px;
+  }
+  .halves {
+    grid-template-columns: 1fr;
+    grid-template-rows: 47% 53%;
+  }
+  .inner {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 8px;
+  }
+  .head {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .tDesign,
+  .tPrint {
+    padding: 0;
+    white-space: normal;
+    text-align: center;
+    font-size: clamp(28px, 8.4vw, 38px);
+  }
+  .tPrint {
+    color: #fff;
+  }
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 0 1fr;
+  }
+  .canvas {
+    margin: 18px 0 14px;
+  }
+  .table {
+    margin: 26px 0 0;
+  }
+  .sideLabelDark {
+    top: 8px;
+    left: auto;
+    right: 0;
+  }
+  .seamBadge {
+    left: 50%;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    rotate: 90deg;
+  }
+  .dim {
+    bottom: -24px;
+    font-size: 10px;
+  }
+  .swatches b {
+    display: none;
+  }
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .meta {
+    display: none;
+  }
+  .rail {
+    justify-content: center;
+  }
+  .rail button {
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+    padding: 9px 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .actions {
+    justify-content: stretch;
+  }
+  .actions > :global(.btn) {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .piece,
+  .metaSlide {
+    transition: opacity 0.2s linear;
+    transform: none;
+  }
+}
