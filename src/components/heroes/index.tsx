@@ -6,7 +6,9 @@ import { HeroFilmScroll } from "./HeroFilmScroll";
 import { HeroProof } from "./HeroProof";
 import { HeroCardStudio } from "./HeroCardStudio";
 import { HeroSwatch } from "./HeroSwatch";
+import { HeroFlip } from "@/components/sections/HeroFlip";
 import { HeroDesignPrint } from "@/components/sections/HeroDesignPrint";
+import { HeroPressSheet } from "@/components/sections/HeroPressSheet";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -65,6 +67,16 @@ function PremiumPhotoHero({ id }: HeroProps) {
 }
 
 export const heroDesigns = {
+  "flip-pad": {
+    name: "Flip pad: a wall calendar whose printed sheets turn up and over (new)",
+    description: "A wire-bound pad on the wall; each scroll flips the top sheet over the binding: visiting cards, calendars, packaging.",
+    Component: HeroFlip,
+  },
+  "press-sheet": {
+    name: "Press sheet: one huge word, the real product, an ink-roller wipe (new)",
+    description: "A freshly printed sheet with crop marks and a colour bar; each scroll the ink roller sweeps once and prints the next job: cards, calendars, boxes.",
+    Component: HeroPressSheet,
+  },
   "design-print": {
     name: "Design → Printed: split screen, flat artwork to the real printed job (new)",
     description: "Left half a design canvas with the flat artwork, right half the real printed piece; three scrolls: visiting card, calendar, card box.",
