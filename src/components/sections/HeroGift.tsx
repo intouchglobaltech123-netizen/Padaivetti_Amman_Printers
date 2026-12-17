@@ -164,9 +164,9 @@ function Gift() {
             </div>
 
             <span className={s.shadow} />
-            {/* the finished piece: the real plant gift we printed */}
+            {/* the finished piece: the real gift sleeve we printed */}
             <div className={s.real}>
-              <Image src="/images/cut/plantgift.webp" alt="" fill sizes="220px" />
+              <Image src="/images/fold/gift-sleeve.webp" alt="" fill sizes="240px" />
             </div>
             {/* the sleeve: four petal-topped panels and a glue tab */}
             <div className={s.net}>
