@@ -11,6 +11,7 @@ import { HeroDesignPrint } from "@/components/sections/HeroDesignPrint";
 import { HeroPressSheet } from "@/components/sections/HeroPressSheet";
 import { HeroCarousel3D } from "@/components/sections/HeroCarousel3D";
 import { HeroFlyThrough } from "@/components/sections/HeroFlyThrough";
+import { HeroPress } from "@/components/sections/HeroPress";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -73,6 +74,11 @@ export const heroDesigns = {
     name: "Flip pad: a wall calendar whose printed sheets turn up and over (new)",
     description: "A wire-bound pad on the wall; each scroll flips the top sheet over the binding: visiting cards, calendars, packaging.",
     Component: HeroFlip,
+  },
+  press: {
+    name: "Fresh off the press: a real printer prints each job (new)",
+    description: "A real production printer on a royal-blue stage; each scroll is one print run, the next job slides out of the output tray.",
+    Component: HeroPress,
   },
   "fly-through": {
     name: "Royal gallery fly-through: glide through golden rings to each group (new)",
