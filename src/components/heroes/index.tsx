@@ -9,6 +9,7 @@ import { HeroSwatch } from "./HeroSwatch";
 import { HeroFlip } from "@/components/sections/HeroFlip";
 import { HeroDesignPrint } from "@/components/sections/HeroDesignPrint";
 import { HeroPressSheet } from "@/components/sections/HeroPressSheet";
+import { HeroCarousel3D } from "@/components/sections/HeroCarousel3D";
 import { HeroShowroom } from "./HeroShowroom";
 import { HeroStamp } from "./HeroStamp";
 import { TrustHighlights } from "@/components/sections/TrustHighlights";
@@ -71,6 +72,11 @@ export const heroDesigns = {
     name: "Flip pad: a wall calendar whose printed sheets turn up and over (new)",
     description: "A wire-bound pad on the wall; each scroll flips the top sheet over the binding: visiting cards, calendars, packaging.",
     Component: HeroFlip,
+  },
+  "turntable-3d": {
+    name: "3D turntable: nine real products on a rotating ring (new)",
+    description: "Real printed products stand in a 3D ring on a glossy stage; each scroll turns the ring once to bring the next group forward.",
+    Component: HeroCarousel3D,
   },
   "press-sheet": {
     name: "Press sheet: one huge word, the real product, an ink-roller wipe (new)",
