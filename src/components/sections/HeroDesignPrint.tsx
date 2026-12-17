@@ -48,9 +48,9 @@ const JOBS = [
 ] as const;
 
 /** the card box's flat dieline: base, four walls and glue tabs, in the box's stripe print */
-function Dieline() {
+export function Dieline({ className }: { className?: string } = {}) {
   return (
-    <svg className={s.dieline} viewBox="30 48 360 204" role="img" aria-label="Flat box dieline with stripe print">
+    <svg className={className ?? s.dieline} viewBox="30 48 360 204" role="img" aria-label="Flat box dieline with stripe print">
       <defs>
         <pattern id="dp-stripes" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
           <rect width="150" height="150" fill="#ffffff" />
