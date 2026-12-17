@@ -1,0 +1,483 @@
+/* ── Fresh off the press: a real printer that prints each job ── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  height: 100svh;
+  color: #fff;
+  background: #061338;
+}
+
+.bg {
+  --cx: 50%;
+  --cy: calc(var(--header-h) + (100% - var(--header-h)) * 0.42);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(40% 32% at var(--cx) var(--cy), rgba(240, 190, 100, 0.3) 0%, rgba(60, 110, 230, 0.16) 50%, transparent 75%),
+    radial-gradient(72% 58% at var(--cx) var(--cy), rgba(32, 84, 214, 0.55) 0%, transparent 70%),
+    radial-gradient(42% 38% at 6% 8%, rgba(40, 90, 230, 0.45) 0%, transparent 70%),
+    radial-gradient(42% 38% at 94% 8%, rgba(40, 90, 230, 0.4) 0%, transparent 70%),
+    linear-gradient(180deg, #0f2d8a 0%, #0b2270 38%, #071650 72%, #040c30 100%);
+}
+
+.bg > span {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* golden sunburst rays from behind the stage */
+.rays {
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg at var(--cx) var(--cy),
+    rgba(240, 196, 110, 0.11) 0deg 2.2deg,
+    transparent 2.2deg 7.5deg
+  );
+  mask: radial-gradient(70% 75% at var(--cx) var(--cy), #000 0%, rgba(0, 0, 0, 0.55) 40%, transparent 78%);
+}
+
+
+/* a fine royal trellis in gold, only towards the edges */
+.dots {
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(240, 200, 120, 0.9) 1.2px, transparent 1.8px) 0 0 / 34px 34px,
+    repeating-linear-gradient(45deg, rgba(240, 200, 120, 0.5) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(-45deg, rgba(240, 200, 120, 0.5) 0 1px, transparent 1px 24px);
+  opacity: 0.13;
+  mask: radial-gradient(62% 58% at 50% 46%, transparent 48%, #000 92%);
+}
+
+/* fixed specks of gold */
+.stars {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  box-shadow: 6vw 18vh 0 0.7px rgba(255,200,110,0.6), 13vw 36vh 0 0.4px rgba(255,226,180,0.4), 19vw 13vh 0 0.8px rgba(255,226,180,0.65), 27vw 26vh 0 0.4px rgba(255,200,110,0.35), 34vw 10vh 0 0.5px rgba(255,226,180,0.5), 41vw 33vh 0 0.4px rgba(255,226,180,0.3), 58vw 12vh 0 0.5px rgba(255,200,110,0.45), 66vw 28vh 0 0.4px rgba(255,226,180,0.35), 73vw 15vh 0 0.8px rgba(255,226,180,0.6), 81vw 34vh 0 0.4px rgba(255,200,110,0.4), 88vw 11vh 0 0.6px rgba(255,226,180,0.5), 94vw 25vh 0 0.4px rgba(255,226,180,0.45), 9vw 51vh 0 0.4px rgba(255,200,110,0.3), 91vw 48vh 0 0.5px rgba(255,226,180,0.35), 3vw 34vh 0 0.5px rgba(255,226,180,0.4), 97vw 39vh 0 0.4px rgba(255,200,110,0.3), 23vw 45vh 0 0.4px rgba(255,226,180,0.25), 77vw 44vh 0 0.4px rgba(255,226,180,0.25), 48vw 8vh 0 0.4px rgba(255,200,110,0.35), 53vw 23vh 0 0.3px rgba(255,226,180,0.3);
+}
+
+
+.vignette {
+  inset: 0;
+  background: radial-gradient(120% 95% at 50% 50%, transparent 55%, rgba(1, 6, 28, 0.72) 100%);
+}
+
+/* a glossy stage floor the printer stands on */
+.floor {
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h) + (100% - var(--header-h)) * 0.8);
+  bottom: 0;
+  background:
+    radial-gradient(60% 70% at 62% 0%, rgba(110, 160, 255, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(8, 26, 90, 0.2), rgba(2, 8, 34, 0.75));
+  border-top: 1px solid rgba(240, 200, 120, 0.35);
+  box-shadow: 0 -1px 40px rgba(240, 190, 110, 0.12);
+}
+
+/* ── copy, top left ── */
+.copy {
+  position: absolute;
+  z-index: 30;
+  left: clamp(20px, 5vw, 80px);
+  top: calc(var(--header-h) + clamp(20px, 5vh, 52px));
+  width: min(38vw, 470px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.title em {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.caption {
+  display: grid;
+  margin-top: clamp(14px, 2.4vh, 24px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(14px, 2.6vh, 26px);
+}
+
+/* ── the stage ── */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.printer {
+  position: absolute;
+  z-index: 5;
+  right: 2.5vw;
+  bottom: calc((100% - var(--header-h)) * 0.2 - 4px);
+  width: min(56vw, calc((100svh - var(--header-h)) * 0.58 * var(--r)));
+  aspect-ratio: var(--r);
+}
+
+.printer img {
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgba(0, 6, 30, 0.55));
+}
+
+.shadow {
+  position: absolute;
+  left: 4%;
+  right: 2%;
+  bottom: -3%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 4, 20, 0.7), transparent);
+  filter: blur(6px);
+}
+
+/* the touchscreen (top of the machine) lights up on each run */
+.screenGlow {
+  position: absolute;
+  left: 52%;
+  top: -6%;
+  width: 14%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(120, 210, 255, 0.55), transparent);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screenGlow[data-run="true"] {
+  animation: glow 1.3s ease-in-out;
+}
+
+/* the output slot glows while a print comes out */
+.slotGlow {
+  position: absolute;
+  left: 3%;
+  top: 22%;
+  width: 9%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 190, 0.85), rgba(255, 200, 120, 0.25) 55%, transparent);
+  filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slotGlow[data-run="true"] {
+  animation: glow 1.1s ease-in-out;
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* job status chip, like the machine's display */
+.status {
+  position: absolute;
+  left: 30%;
+  top: -14%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(6, 20, 70, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(120, 190, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3ee08f;
+  box-shadow: 0 0 8px #3ee08f;
+}
+
+.status b {
+  color: #8fd3ff;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #00aeef, #ec008c, #ffe600);
+  transform-origin: 0 50%;
+}
+
+.progress[data-run="true"] {
+  animation: fill 1.3s ease-in-out both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+.item img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 22px 22px rgba(0, 6, 30, 0.6)) drop-shadow(0 0 22px rgba(180, 210, 255, 0.12));
+}
+
+/* ── step rail, bottom centre ── */
+.rail {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: clamp(14px, 2.8vh, 28px);
+  transform: translateX(-50%);
+}
+
+.rail {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(8, 26, 90, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(232, 190, 110, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+
+.rail button b {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.rail button[data-on="true"] {
+  background: #fff;
+  color: var(--navy);
+}
+
+.rail button[data-on="true"] b {
+  color: var(--red);
+}
+
+.cta {
+  gap: 10px;
+}
+
+.ghost {
+  gap: 8px;
+  border: 1px solid rgba(232, 190, 110, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.capSlide {
+  grid-area: 1 / 1;
+  max-width: 360px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.capSlide[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+}
+
+.capSlide p {
+  margin: 0;
+}
+
+.capNo {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.capNo span {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.capKind {
+  margin-top: 6px !important;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.capLine {
+  margin-top: 6px !important;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+
+/* ── tablet ── */
+@media (max-width: 1100px) {
+  .printer {
+    width: min(70vw, calc((100svh - var(--header-h)) * 0.55 * var(--r)));
+  }
+
+  .status {
+    display: none;
+  }
+}
+
+/* ── phone ── */
+@media (max-width: 760px) {
+  .bg {
+    --cy: calc(var(--header-h) + (100% - var(--header-h)) * 0.42);
+  }
+
+  .floor {
+    top: calc(var(--header-h) + (100% - var(--header-h)) * 0.72);
+  }
+
+  .copy {
+    left: 18px;
+    right: 18px;
+    top: calc(var(--header-h) + 14px);
+    bottom: 76px;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .copy a {
+    pointer-events: auto;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .title em {
+    display: inline;
+  }
+
+  .caption {
+    display: none;
+  }
+
+  .actions {
+    margin-top: auto;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .actions a {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .printer {
+    right: -14vw;
+    bottom: auto;
+    top: calc(var(--header-h) + (100% - var(--header-h)) * 0.24);
+    width: 112vw;
+  }
+
+  .rail {
+    width: calc(100% - 36px);
+    justify-content: space-between;
+  }
+
+  .rail button {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
