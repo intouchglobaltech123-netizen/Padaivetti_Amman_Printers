@@ -497,10 +497,10 @@
 /* the real finished gift, which takes over once the sleeve is folded */
 .real {
   position: absolute;
-  left: 210px;
-  top: 30px;
-  width: 180px;
-  height: 447px;
+  left: 216px;
+  top: 158px;
+  width: 168px;
+  height: 315px;
   opacity: 0;
   transform: translateY(14px) scale(0.96);
   transition:
