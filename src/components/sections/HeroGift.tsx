@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { whatsappWith } from "@/data/site";
 import { HeroScroll, useHeroScroll } from "./HeroScroll";
+import { TrustHighlights } from "./TrustHighlights";
 import Image from "next/image";
 import s from "./HeroGift.module.css";
 
@@ -198,6 +199,11 @@ function Gift() {
           </button>
         ))}
       </nav>
+
+      {/* why choose us, on the hero itself */}
+      <div className={s.trust}>
+        <TrustHighlights tone="royal" />
+      </div>
     </section>
   );
 }

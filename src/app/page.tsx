@@ -7,7 +7,6 @@ import { HeroGift } from "@/components/sections/HeroGift";
 import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
-import { TrustHighlights } from "@/components/sections/TrustHighlights";
 import { Work } from "@/components/sections/Work";
 import { business, links } from "@/data/site";
 
@@ -50,7 +49,6 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <HeroGift />
-        <TrustHighlights />
         <Services />
         <Diaries />
         <Work />
