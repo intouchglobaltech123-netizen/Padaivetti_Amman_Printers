@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -49,11 +49,30 @@ const STAGES = [
 /** ring angle (deg) that puts the middle product of a group at the front */
 const angleFor = (stage: number) => -(stage * 3 + 1) * STEP;
 
+/** true on phone-sized screens, where the ring turns by itself */
+function usePhone() {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 760px)");
+    const on = () => setPhone(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return phone;
+}
+
+/** on phones, each group stays this long before the ring turns on (ms) */
+const AUTO = 3600;
+
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function Turntable() {
   const { active, stage, goToStage } = useHeroScroll();
-  const current = active ? stage : 0;
+  const phone = usePhone();
+  const [auto, setAuto] = useState(0);
+  const [autoKey, setAutoKey] = useState(0);
+  const current = phone ? auto : active ? stage : 0;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLDivElement | null)[]>([]);
@@ -67,11 +86,13 @@ function Turntable() {
       const el = stageRef.current;
       if (!el) return;
       const W = el.clientWidth;
-      const H = el.clientHeight;
-      const phone = W < 700;
+      // the header sits over the top of the hero: lay the ring out in the space below it
+      const top0 = parseFloat(getComputedStyle(el).getPropertyValue("--header-h")) || 80;
+      const H = el.clientHeight - top0;
+      const phone = W <= 760;
       const rx = phone ? W * 0.38 : Math.min(W * 0.4, 660);
       const ry = H * (phone ? 0.06 : 0.09);
-      const cy = H * (phone ? 0.54 : 0.62);
+      const cy = top0 + H * (phone ? 0.54 : 0.62);
       const front = H * (phone ? 0.34 : 0.46);
       const maxW = W * (phone ? 0.6 : 0.28);
 
@@ -104,10 +125,27 @@ function Turntable() {
     return () => ro.disconnect();
   }, []);
 
-  // one smooth turn per stage change
+  // phones: the ring turns by itself while the hero is on screen
   useEffect(() => {
-    const target = angleFor(current);
+    if (!phone) return;
+    const el = stageRef.current;
+    let seen = true;
+    const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.3 });
+    if (el) io.observe(el);
+    const id = window.setInterval(() => {
+      if (seen && !document.hidden) setAuto((a) => (a + 1) % STAGES.length);
+    }, AUTO);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+    };
+  }, [phone, autoKey]);
+
+  // one smooth turn per stage change, always the short way round
+  useEffect(() => {
     const from = theta.current;
+    const delta = ((((angleFor(current) - from) % 360) + 540) % 360) - 180;
+    const target = from + delta;
     if (Math.abs(target - from) < 0.01) return;
     if (anim.current) cancelAnimationFrame(anim.current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -135,13 +173,18 @@ function Turntable() {
   );
 
   return (
-    <section className={s.hero} id="top" aria-labelledby="top-title" data-stage={current}>
+    <section
+      className={s.hero}
+      id="top"
+      aria-labelledby="top-title"
+      data-stage={current}
+      data-header-dark=""
+      data-header-clear=""
+    >
       <div className={s.bg} aria-hidden="true">
+        <span className={s.rays} />
         <span className={s.halo} />
         <span className={s.dots} />
-        <span className={s.beamL} />
-        <span className={s.beamR} />
-        <span className={s.spot} />
         <span className={s.stars} />
         <span className={s.horizon} />
         <span className={s.vignette} />
@@ -189,7 +232,12 @@ function Turntable() {
               type="button"
               data-on={i === current}
               aria-current={i === current ? "step" : undefined}
-              onClick={() => goToStage(i)}
+              onClick={() => {
+                if (phone) {
+                  setAuto(i);
+                  setAutoKey((k) => k + 1);
+                } else goToStage(i);
+              }}
             >
               <b>{g.no}</b>
               <span>{g.kind}</span>
@@ -212,7 +260,7 @@ function Turntable() {
 
 export function HeroCarousel3D() {
   return (
-    <HeroScroll solo>
+    <HeroScroll solo under free>
       <Turntable />
     </HeroScroll>
   );

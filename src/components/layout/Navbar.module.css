@@ -491,3 +491,16 @@
 }
 
 
+
+/* see-through header over a hero that runs behind it */
+.header.onClear,
+.header.onClear.scrolled {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 960px) {
+  .header.onClear {
+    background: transparent;
+  }
+}

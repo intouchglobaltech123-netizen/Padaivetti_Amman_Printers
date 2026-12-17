@@ -49,3 +49,25 @@
     height: auto;
   }
 }
+
+/* a hero that starts behind a see-through header */
+.scroller[data-under] {
+  margin-top: calc(-1 * var(--header-h));
+}
+
+.scroller[data-under] .sticky {
+  top: 0;
+  height: 100svh;
+}
+
+/* phones: a free hero is not pinned, it plays by itself */
+@media (max-width: 760px) {
+  .scroller[data-free] {
+    height: auto;
+  }
+
+  .scroller[data-free] .sticky {
+    position: relative;
+    top: 0;
+  }
+}
