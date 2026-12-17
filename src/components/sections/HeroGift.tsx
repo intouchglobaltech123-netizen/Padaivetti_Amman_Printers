@@ -54,10 +54,9 @@ function Panel({ k }: { k: number | "tab" }) {
 }
 
 function Gift() {
-  const { active, stage, goToStage } = useHeroScroll();
+  const { active, stage } = useHeroScroll();
   const phone = usePhone();
   const [auto, setAuto] = useState(0);
-  const [autoKey, setAutoKey] = useState(0);
   const current = phone ? auto : active ? stage : 0;
 
   // scale the scene to fit the space it has
@@ -86,7 +85,7 @@ function Gift() {
       window.clearInterval(id);
       io.disconnect();
     };
-  }, [phone, autoKey]);
+  }, [phone]);
 
   const step = STEPS[current];
   const quote = whatsappWith(
@@ -180,25 +179,6 @@ function Gift() {
         </div>
       </div>
 
-      <nav className={s.rail} aria-label="Hero steps">
-        {STEPS.map((st, i) => (
-          <button
-            key={st.no}
-            type="button"
-            data-on={i === current}
-            aria-current={i === current ? "step" : undefined}
-            onClick={() => {
-              if (phone) {
-                setAuto(i);
-                setAutoKey((n) => n + 1);
-              } else goToStage(i);
-            }}
-          >
-            <b>{st.no}</b>
-            <span>{["Print", "Cut", "Fold"][i]}</span>
-          </button>
-        ))}
-      </nav>
 
       {/* why choose us, on the hero itself */}
       <div className={s.trust}>
