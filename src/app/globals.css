@@ -641,3 +641,12 @@ ol {
 .page-top {
   padding-top: calc(var(--header-h) + clamp(16px, 2.6vw, 36px));
 }
+
+/* v5: the header is sticky (it already takes its own space), so pages only need a small gap */
+.page-top {
+  padding-top: clamp(16px, 2.6vw, 36px);
+}
+
+.pad-header {
+  padding-top: 0;
+}

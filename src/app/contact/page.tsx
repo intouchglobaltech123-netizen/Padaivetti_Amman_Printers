@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
-import { Contact } from "@/components/sections/Contact";
+import { ContactEnvelope } from "@/components/pages/ContactEnvelope";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,7 +17,7 @@ export default function Page() {
       </a>
       <Navbar onHome={false} current="contact" />
       <main id="main" className="pad-header">
-        <Contact />
+        <ContactEnvelope />
       </main>
     </>
   );

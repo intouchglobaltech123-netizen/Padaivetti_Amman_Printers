@@ -705,3 +705,96 @@
 .formCard::before {
   display: none;
 }
+
+/* ── v5: one card, navy panel on the left joined to the form on the right ── */
+.layout {
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 40px 80px -46px rgba(7, 28, 67, 0.7);
+}
+
+.intro {
+  padding: clamp(30px, 4vw, 48px);
+  background: linear-gradient(160deg, #15399b 0%, #0a2160 55%, #071c43 100%);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.intro :global(.eyebrow) {
+  color: var(--gold);
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(32px, 3.4vw, 46px);
+}
+
+.lead {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.assurances {
+  gap: 0;
+  margin-top: 26px;
+}
+
+.assurances li {
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.tick {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--gold);
+}
+
+.quick {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.quickLabel {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.quickActions :global(.btn-ghost-light) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.quickActions :global(.btn-ghost-light):hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.formCard {
+  border-radius: 0;
+  background: #fffdf8;
+  box-shadow: none;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.layout {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.order.order {
+  padding-top: clamp(20px, 3vw, 36px);
+}
