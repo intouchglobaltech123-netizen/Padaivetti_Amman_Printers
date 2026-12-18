@@ -1,14 +1,23 @@
 import { Splash } from "@/components/ui/Splash";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Gelasio } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Gelasio } from "next/font/google";
 import { business } from "@/data/site";
 import "./globals.css";
 
+/* the loading screen keeps its Gelasio wordmark */
 const gelasio = Gelasio({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["700"],
   variable: "--font-gelasio",
+  display: "swap",
+});
+
+/* headings: Bricolage Grotesque */
+const heading = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -72,7 +81,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${gelasio.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${heading.variable} ${gelasio.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide scroll-reveal content only when JavaScript can reveal it again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
