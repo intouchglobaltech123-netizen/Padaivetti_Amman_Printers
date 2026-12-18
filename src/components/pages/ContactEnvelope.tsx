@@ -1,10 +1,12 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { business, links } from "@/data/site";
 import styles from "./ContactEnvelope.module.css";
 
 /** The Contact page: an envelope opens by itself and our visiting card rises out of it. */
 export function ContactEnvelope() {
+  // opens a new message to us in Gmail (web on laptops, the Gmail app on most phones)
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(business.email)}&su=${encodeURIComponent("Printing enquiry")}`;
   const address = `No. ${business.address.line1.replace(/^No\.\s*/, "")}, ${business.address.line2}, ${business.address.city} – ${business.address.postalCode}`;
   return (
     <section id="contact" className={styles.contact} aria-labelledby="contact-title">
@@ -14,29 +16,26 @@ export function ContactEnvelope() {
           <h1 id="contact-title" className={styles.title}>
             You&rsquo;ve got mail.
           </h1>
-          <p className={styles.lead}>
-            Visit our shop in {business.address.line2}, or reach us in one tap. We usually reply the same day.
-          </p>
-          <ul className={styles.facts}>
+          <p className={styles.lead}>{address}</p>
+          <ul className={styles.badges}>
             <li>
-              <MapPin size={18} aria-hidden="true" /> {address}
+              <span className={styles.dot} aria-hidden="true" /> {business.hoursShort}
             </li>
-            <li>
-              <Clock size={18} aria-hidden="true" /> {business.hoursShort}
-            </li>
+            <li>Same-day reply</li>
+            <li>{business.languages.replace(" & ", " · ").replace(", ", " · ")}</li>
           </ul>
           <div className={styles.actions}>
             <a href={links.tel} className={`${styles.btn} ${styles.call}`}>
-              <Phone size={18} aria-hidden="true" /> Call
+              <Phone size={22} aria-hidden="true" /> Call
             </a>
             <a href={links.whatsapp} className={`${styles.btn} ${styles.wa}`} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={18} /> WhatsApp
+              <WhatsAppIcon size={22} /> WhatsApp
             </a>
             <a href={links.maps} className={`${styles.btn} ${styles.dir}`} target="_blank" rel="noopener noreferrer">
-              <MapPin size={18} aria-hidden="true" /> Directions
+              <MapPin size={22} aria-hidden="true" /> Directions
             </a>
-            <a href={links.mailto} className={`${styles.btn} ${styles.mail}`}>
-              <Mail size={18} aria-hidden="true" /> Email
+            <a href={gmail} className={`${styles.btn} ${styles.mail}`} target="_blank" rel="noopener noreferrer">
+              <Mail size={22} aria-hidden="true" /> Email
             </a>
           </div>
         </div>
@@ -54,7 +53,7 @@ export function ContactEnvelope() {
                 </a>
               </li>
               <li>
-                <a href={links.mailto}>
+                <a href={gmail} target="_blank" rel="noopener noreferrer">
                   <Mail size={15} aria-hidden="true" /> {business.email}
                 </a>
               </li>

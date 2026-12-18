@@ -873,3 +873,19 @@
     font-size: 1.55rem;
   }
 }
+
+/* beige like the rest of the site, no colour bands */
+.page,
+.hero,
+.articleBand {
+  background: var(--beige);
+}
+
+.bands {
+  display: none;
+}
+
+.featuredLink,
+.cardLink {
+  background: #fffdf8;
+}

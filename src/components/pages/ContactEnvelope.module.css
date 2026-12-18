@@ -265,3 +265,75 @@
 .contact > .grid {
   width: 100%;
 }
+
+/* v6: heavier sans heading, badges and four equal buttons */
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.lead {
+  margin-top: 14px;
+  font-size: 17px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #fffdf8;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  box-shadow: 0 8px 18px -14px rgba(7, 28, 67, 0.5);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1fa855;
+  box-shadow: 0 0 0 4px rgba(31, 168, 85, 0.2);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 8px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+
+.mail {
+  border: 0;
+  background: var(--royal);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

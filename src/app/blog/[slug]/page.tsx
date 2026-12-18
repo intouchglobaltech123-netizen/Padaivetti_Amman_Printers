@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
           </ul>
         </section>
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

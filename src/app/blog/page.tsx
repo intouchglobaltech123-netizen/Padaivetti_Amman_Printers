@@ -106,7 +106,7 @@ export default function BlogPage() {
           </Link>
         </section>
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

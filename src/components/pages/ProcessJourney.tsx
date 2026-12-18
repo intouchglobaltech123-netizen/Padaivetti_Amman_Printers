@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Check, FileCheck2, MessagesSquare, PackageCheck, Printer } from "lucide-react";
+import { Check, FileCheck2, MessagesSquare, PackageCheck, Printer } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { quoteHref, steps } from "@/data/site";
+import { steps } from "@/data/site";
 import styles from "./ProcessJourney.module.css";
 
 const icons = [MessagesSquare, FileCheck2, Printer, PackageCheck];
@@ -37,12 +36,6 @@ export function ProcessJourney() {
                 Four clear steps. You approve the design before a single sheet is printed.
               </p>
             </div>
-            <Link href={quoteHref} className="hook-btn">
-              Start your order
-              <span className="hook-ico">
-                <ArrowRight size={18} aria-hidden="true" />
-              </span>
-            </Link>
           </div>
 
           <ol className={styles.steps}>
