@@ -55,14 +55,13 @@ export const whatsappWith = (message: string) =>
 
 export const navLinks = [
   { id: "home", label: "Home", href: "/" },
-  { id: "work", label: "Work", href: "/work" },
-  { id: "services", label: "Services", href: "/services" },
-  { id: "how-it-works", label: "How it works", href: "/how-it-works" },
   { id: "about", label: "About", href: "/about" },
+  { id: "services", label: "Services", href: "/services" },
+  { id: "blog", label: "Blog", href: "/blog" },
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
 
-export type PageId = (typeof navLinks)[number]["id"] | "blog";
+export type PageId = (typeof navLinks)[number]["id"] | "work" | "how-it-works";
 
 /** where every "Get a quote" button goes */
 export const quoteHref = "/quote";

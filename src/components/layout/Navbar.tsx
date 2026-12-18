@@ -121,15 +121,6 @@ export function Navbar({ onHome = true, current = onHome ? "home" : undefined }:
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/blog"
-                className={`${styles.navLink} ${current === "blog" ? styles.active : ""}`}
-                aria-current={current === "blog" ? "page" : undefined}
-              >
-                Blog
-              </Link>
-            </li>
           </ul>
         </nav>
 
@@ -171,12 +162,6 @@ export function Navbar({ onHome = true, current = onHome ? "home" : undefined }:
                 </Link>
               </li>
             ))}
-            <li style={{ "--i": navLinks.length } as React.CSSProperties}>
-              <Link href="/blog" onClick={close} className={current === "blog" ? styles.active : undefined}>
-                <span>Blog</span>
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </li>
           </ul>
           <div className={styles.mobileActions}>
             <Link href={quoteHref} className="btn btn-primary btn-block" onClick={close}>

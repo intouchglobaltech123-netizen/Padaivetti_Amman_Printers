@@ -37,7 +37,10 @@ export function Footer({ top }: { onHome?: boolean; /** colour of the section ab
               </li>
             ))}
             <li>
-              <Link href="/blog">Blog</Link>
+              <Link href="/work">Our work</Link>
+            </li>
+            <li>
+              <Link href="/how-it-works">How it works</Link>
             </li>
           </ul>
         </nav>
