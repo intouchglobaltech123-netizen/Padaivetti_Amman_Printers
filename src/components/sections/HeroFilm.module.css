@@ -1,0 +1,240 @@
+/* ── A film of the press, full screen, everything centred ── */
+.hero {
+  --trust-h: 112px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 680px;
+  height: 100svh;
+  color: #fff;
+  background: #040c2c;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* royal-blue grade: darker at the top and bottom where the words sit, clear in the middle */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 38, 0.82) 0%, rgba(3, 10, 38, 0.35) 30%, rgba(3, 10, 38, 0.05) 48%, rgba(3, 10, 38, 0.35) 66%, rgba(2, 7, 28, 0.9) 100%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(2, 7, 28, 0.55) 100%),
+    linear-gradient(0deg, rgba(20, 50, 150, 0.18), rgba(20, 50, 150, 0.18));
+}
+
+.center {
+  position: absolute;
+  inset: calc(var(--header-h) + clamp(18px, 4vh, 40px)) 24px calc(var(--trust-h) + clamp(14px, 3vh, 30px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.6vw, 72px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0, 6, 30, 0.6);
+}
+
+.title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* the chapter line, at the bottom, changes with each scroll */
+.chapters {
+  display: grid;
+  margin-top: auto;
+}
+
+.chapter {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.chapter[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+.chapter b {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.chTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.chLine {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(14px, 2.4vh, 22px);
+}
+
+.cta {
+  gap: 10px;
+}
+
+.ghost {
+  gap: 8px;
+  border: 1px solid rgba(232, 190, 110, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* three thin bars showing how far the film has gone */
+.progress {
+  display: flex;
+  gap: 8px;
+  margin-top: clamp(14px, 2.4vh, 22px);
+}
+
+.progress i {
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.6s var(--ease);
+}
+
+.progress i[data-on="true"] {
+  background: var(--gold);
+}
+
+/* why choose us, along the bottom */
+.trust {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--trust-h);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(2, 8, 30, 0) 0%, rgba(2, 8, 30, 0.7) 38%, rgba(2, 8, 30, 0.9) 100%);
+}
+
+.trust > section {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --trust-h: 84px;
+    min-height: 640px;
+  }
+
+  .center {
+    inset: calc(var(--header-h) + 16px) 16px calc(var(--trust-h) + 14px);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .chLine {
+    display: none;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  .actions a {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .trust ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding-block: 10px !important;
+  }
+
+  .trust li {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .trust li::before {
+    display: none !important;
+  }
+
+  .trust li > span:first-child {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .trust li strong {
+    font-size: 12px !important;
+  }
+
+  .trust li > span:last-child > span {
+    display: none;
+  }
+}

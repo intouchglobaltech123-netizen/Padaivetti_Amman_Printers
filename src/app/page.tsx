@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Diaries } from "@/components/sections/Diaries";
-import { HeroGift } from "@/components/sections/HeroGift";
+import { HeroFilm } from "@/components/sections/HeroFilm";
 import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
@@ -48,7 +48,7 @@ export default function Home() {
       </a>
       <Navbar />
       <main id="main">
-        <HeroGift />
+        <HeroFilm />
         <Services />
         <Diaries />
         <Work />
