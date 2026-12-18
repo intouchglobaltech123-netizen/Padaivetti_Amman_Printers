@@ -26,55 +26,52 @@ export function WorkShowcase() {
 
   return (
     <div className={styles.page}>
-      <section className={`page-top ${styles.intro}`} aria-labelledby="work-title">
-        <div className={`container ${styles.introGrid}`}>
-          <div>
-            <p className={styles.eyebrow}>Our work</p>
-            <h1 id="work-title" className={styles.title}>
-              Every job, printed <em>like it&rsquo;s our own.</em>
-            </h1>
-          </div>
-          <div className={styles.introSide}>
-            <p className={styles.lead}>
-              Packaging, calendars, cards and gifts for businesses across Erode. Tap any photo to see it up close.
-            </p>
+      <section className={`page-top ${styles.section}`} aria-labelledby="work-title">
+        <div className="container">
+          <div className="v3-head">
+            <div>
+              <p className="v3-eyebrow">Portfolio</p>
+              <h1 id="work-title" className="v3-title">
+                Our Work
+              </h1>
+              <p className="v3-lead">
+                A selection of packaging, calendars, cards and gifts printed for businesses across Erode.
+              </p>
+            </div>
             <dl className={styles.stats}>
               <div>
-                <dt>Projects</dt>
                 <dd>{String(workItems.length).padStart(2, "0")}</dd>
+                <dt>Projects</dt>
               </div>
               <div>
-                <dt>Kinds of print</dt>
                 <dd>{String(categories).padStart(2, "0")}</dd>
+                <dt>Print categories</dt>
               </div>
             </dl>
           </div>
+
+          <ul className={styles.grid}>
+            {workItems.map((item, i) => (
+              <Reveal as="li" key={item.id} className={styles.card} delay={(i % 3) * 80}>
+                <button type="button" className={styles.photo} onClick={() => setOpen(i)} aria-label={`View ${item.title} photo`}>
+                  <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
+                  <span className={styles.zoom} aria-hidden="true">
+                    <Expand size={16} />
+                  </span>
+                </button>
+                <div className={styles.body}>
+                  <p className={styles.cat}>{item.category}</p>
+                  <h2 className={styles.name}>{item.title}</h2>
+                  <p className={styles.blurb}>{blurbs[item.id]}</p>
+                  <Link href={quoteHref} className={styles.like}>
+                    Request a similar print <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
-
-      <ol className={`container ${styles.list}`}>
-        {workItems.map((item, i) => (
-          <Reveal as="li" key={item.id} className={`${styles.row} ${i % 2 ? styles.flip : ""}`}>
-            <button type="button" className={styles.photo} onClick={() => setOpen(i)} aria-label={`View ${item.title} photo`}>
-              <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 860px) 100vw, 640px" />
-              <span className={styles.zoom} aria-hidden="true">
-                <Expand size={18} />
-              </span>
-            </button>
-            <div className={styles.story}>
-              <span className={styles.no} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className={styles.cat}>{item.category}</p>
-              <h2 className={styles.name}>{item.title}</h2>
-              <p className={styles.blurb}>{blurbs[item.id]}</p>
-              <Link href={quoteHref} className={styles.like}>
-                Want something like this? <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </Reveal>
-        ))}
-      </ol>
 
       <WorkLightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </div>

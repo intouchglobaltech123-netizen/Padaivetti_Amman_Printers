@@ -527,3 +527,112 @@ ol {
     radial-gradient(40% 50% at 100% 0%, rgba(214, 180, 92, 0.22), transparent 65%),
     var(--beige);
 }
+
+/* ── v3: one clean button for every "see more" link ── */
+.hook-btn {
+  gap: 18px;
+  padding: 6px 6px 6px 22px;
+  border: 1.5px solid var(--navy);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+}
+
+.hook-btn .hook-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.hook-btn:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: none;
+  box-shadow: 0 16px 30px -18px rgba(7, 28, 67, 0.7);
+}
+
+.hook-btn:hover .hook-ico {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
+.hook-btn.is-light {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+}
+
+.hook-btn.is-light .hook-ico {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.hook-btn.is-light:hover {
+  background: #fff;
+  color: var(--navy);
+}
+
+.page-top {
+  padding-top: calc(var(--header-h) + clamp(20px, 3vw, 36px));
+}
+
+/* section headings used across the new pages */
+.v3-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.v3-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.v3-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+
+.v3-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+.v3-lead {
+  margin: 14px 0 0;
+  max-width: 36rem;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+
+/* pages whose first section sits right under the fixed header */
+.pad-header {
+  padding-top: var(--header-h);
+  background: var(--beige);
+}

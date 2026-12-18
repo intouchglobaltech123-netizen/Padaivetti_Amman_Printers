@@ -5,7 +5,7 @@
   align-items: center;
   min-height: calc(100svh - var(--header-h));
   padding-block: clamp(40px, 5vw, 64px);
-  background: var(--bg-soft);
+  background: radial-gradient(40% 50% at 100% 0%, rgba(214, 180, 92, 0.22), transparent 65%), var(--beige);
 }
 
 /* visiting-card bands in the top-left corner */

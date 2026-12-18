@@ -1,161 +1,109 @@
 .page {
-  background:
-    radial-gradient(40% 30% at 100% 0%, rgba(18, 52, 143, 0.12), transparent 70%),
-    linear-gradient(180deg, #fbf6ea 0%, #f4ecdc 100%);
+  padding-bottom: clamp(24px, 4vw, 40px);
+  background: var(--beige);
 }
 
-.intro {
-  padding-bottom: clamp(40px, 6vw, 72px);
-}
-
-.introGrid {
+.steps {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: end;
-}
-
-.eyebrow {
-  margin: 0 0 14px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--red);
-}
-
-.title {
+  gap: 16px;
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(40px, 6vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--navy);
-}
-
-.title em {
-  color: var(--royal);
-}
-
-.lead {
-  margin: 0 0 26px;
-  line-height: 1.75;
-  color: var(--text);
-}
-
-/* the journey: one line down the middle, cards on alternate sides */
-.journey {
-  position: relative;
-  display: grid;
-  gap: clamp(20px, 3vw, 36px);
-  margin: 0 auto;
-  padding-bottom: clamp(64px, 9vw, 112px);
+  padding: 0;
   list-style: none;
 }
 
-.journey::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: clamp(64px, 9vw, 112px);
-  left: 50%;
-  width: 3px;
-  margin-left: -1.5px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--red), var(--gold) 50%, var(--teal));
-}
-
 .step {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 88px;
+  grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 18px 40px -30px rgba(7, 28, 67, 0.5);
+  transition: transform 0.4s var(--ease);
 }
 
-.node {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-left: -30px;
-  border: 4px solid #fbf6ea;
-  border-radius: 50%;
+.step:hover {
+  transform: translateX(6px);
+}
+
+.num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background: var(--navy);
   color: var(--gold);
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 40px;
   font-weight: 700;
-  z-index: 1;
+  line-height: 1;
 }
 
-.card {
-  grid-column: 1;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 30px 60px -40px rgba(7, 28, 67, 0.55);
+.num small {
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.right .card {
-  grid-column: 2;
+.step:nth-child(2) .num {
+  background: #0d2a6e;
 }
 
-.cardHead {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.step:nth-child(3) .num {
+  background: #12348f;
+}
+
+.step:nth-child(4) .num {
+  background: var(--red);
+  color: #fff;
+}
+
+.main {
+  padding: 26px 28px;
 }
 
 .icon {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--royal), var(--navy));
-  color: var(--gold);
-}
-
-.kicker {
-  margin: 0;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--red);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: #8a6a1c;
 }
 
 .name {
-  margin: 2px 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(22px, 2.2vw, 28px);
+  margin: 14px 0 0;
+  font-size: 20px;
+  font-weight: 700;
   color: var(--navy);
 }
 
 .text {
-  margin: 16px 0 0;
-  line-height: 1.7;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
   color: var(--text);
 }
 
 .roles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 20px 0 0;
+  align-content: center;
+  margin: 0;
+  padding: 22px 26px 22px 0;
 }
 
 .roles div {
-  padding: 14px 16px;
-  border-radius: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
   background: var(--beige);
 }
 
 .roles div:last-child {
-  background: #e7edff;
+  background: #e8eeff;
 }
 
 .roles dt {
@@ -163,55 +111,44 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--royal);
-}
-
-.roles div:first-child dt {
   color: #8a6a1c;
 }
 
+.roles div:last-child dt {
+  color: var(--royal);
+}
+
 .roles dd {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--navy);
 }
 
-/* what to send us */
 .ready {
-  padding: clamp(56px, 8vw, 96px) 0;
-  background:
-    radial-gradient(40% 60% at 100% 0%, rgba(214, 180, 92, 0.2), transparent 65%),
-    var(--navy);
-  color: #fff;
-}
-
-.readyGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
   align-items: center;
-}
-
-.ready .eyebrow {
-  color: var(--gold);
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: clamp(26px, 4vw, 44px);
+  border-radius: 22px;
+  background: #fffdf8;
+  border: 1.5px dashed rgba(7, 28, 67, 0.2);
 }
 
 .readyTitle {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 3.4vw, 46px);
-  line-height: 1.1;
-  color: #fff;
-}
-
-.readyTitle em {
-  color: var(--gold);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+  color: var(--navy);
 }
 
 .check {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -220,56 +157,56 @@
 .check li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--beige);
+  font-size: 14.5px;
+  color: var(--navy);
 }
 
 .check span {
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--gold);
 }
 
-@media (max-width: 860px) {
-  .introGrid,
-  .readyGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .journey::before {
-    left: calc(var(--gutter) + 26px);
-  }
-
+@media (max-width: 960px) {
   .step {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .roles {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 20px 20px;
+  }
+
+  .ready {
     grid-template-columns: minmax(0, 1fr);
-    padding-left: 72px;
-  }
-
-  .node {
-    left: 26px;
-    top: 18px;
-    width: 52px;
-    height: 52px;
-    margin-left: -26px;
-    font-size: 17px;
-  }
-
-  .right .card,
-  .card {
-    grid-column: 1;
   }
 }
 
-@media (max-width: 520px) {
-  .roles {
+@media (max-width: 560px) {
+  .step {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .num {
+    font-size: 30px;
+  }
+
+  .main {
+    padding: 20px;
+  }
+
+  .roles,
+  .check {
     grid-template-columns: minmax(0, 1fr);
   }
 }

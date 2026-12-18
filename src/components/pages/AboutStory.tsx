@@ -28,7 +28,7 @@ export function AboutStory() {
           <Reveal>
             <p className={styles.eyebrow}>About us</p>
             <h1 id="about-title" className={styles.title}>
-              A printing press in Erode, <em>run with care.</em>
+              About PA Printers
             </h1>
             <p className={styles.lead}>
               {business.name} is a professional offset and digital printing company, established in{" "}

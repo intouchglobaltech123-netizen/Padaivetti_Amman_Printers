@@ -1,68 +1,42 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Phone } from "lucide-react";
+import { ArrowRight, Clock, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { business, links, quoteHref } from "@/data/site";
 import styles from "./QuoteBand.module.css";
 
-/** The "get a quote" card that closes the home page and the inner pages (sits on beige, flows into the footer). */
+/** The closing call to action on the home page and inner pages. */
 export function QuoteBand({ title = "Have something to print?" }: { title?: string }) {
   return (
     <section className={styles.band} aria-labelledby="quote-band-title">
       <div className="container">
         <div className={styles.card}>
+          <span className={styles.dots} aria-hidden="true" />
           <div className={styles.pitch}>
-            <p className={styles.eyebrow}>Get a quote</p>
+            <p className={styles.eyebrow}>Free quote</p>
             <h2 id="quote-band-title" className={styles.title}>
               {title}
             </h2>
             <p className={styles.lead}>
-              Tell us what you need. We reply with a price and a delivery date, usually the same day.
+              Share the product, size and quantity. We reply with the best options, a price and a delivery date.
             </p>
-            <span className={styles.stamp} aria-hidden="true">
-              Same-day
-              <br />
-              reply
-            </span>
+            <p className={styles.meta}>
+              <span>
+                <Clock size={15} aria-hidden="true" /> {business.hoursShort}
+              </span>
+              <a href={links.tel}>
+                <Phone size={15} aria-hidden="true" /> {business.phoneDisplay}
+              </a>
+            </p>
           </div>
 
-          <ul className={styles.tiles}>
-            <li>
-              <Link href={quoteHref} className={`${styles.tile} ${styles.quote}`}>
-                <span className={styles.ico}>
-                  <FileText size={22} aria-hidden="true" />
-                </span>
-                <span className={styles.text}>
-                  <strong>Request a quote</strong>
-                  <small>Fill a 1-minute form</small>
-                </span>
-                <ArrowUpRight className={styles.arrow} size={20} aria-hidden="true" />
-              </Link>
-            </li>
-            <li>
-              <a href={links.whatsapp} className={`${styles.tile} ${styles.wa}`} target="_blank" rel="noopener noreferrer">
-                <span className={styles.ico}>
-                  <WhatsAppIcon size={22} />
-                </span>
-                <span className={styles.text}>
-                  <strong>WhatsApp us</strong>
-                  <small>Send photos or files</small>
-                </span>
-                <ArrowUpRight className={styles.arrow} size={20} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={links.tel} className={`${styles.tile} ${styles.call}`}>
-                <span className={styles.ico}>
-                  <Phone size={22} aria-hidden="true" />
-                </span>
-                <span className={styles.text}>
-                  <strong>{business.phoneDisplay}</strong>
-                  <small>Mon–Sat, 9 AM – 7 PM</small>
-                </span>
-                <ArrowUpRight className={styles.arrow} size={20} aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
+          <div className={styles.actions}>
+            <Link href={quoteHref} className={styles.primary}>
+              Request a quote <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <a href={links.whatsapp} className={styles.secondary} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={18} /> Chat on WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>

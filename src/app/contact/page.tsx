@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
@@ -16,12 +16,11 @@ export default function Page() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Link href="/" className="back-home">
-        <ArrowLeft size={16} aria-hidden="true" /> Home
-      </Link>
-      <main id="main" className="solo-page">
+      <Navbar onHome={false} current="contact" />
+      <main id="main" className="pad-header">
         <Contact />
       </main>
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

@@ -1,11 +1,10 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { AboutHook } from "@/components/home/AboutHook";
 import { ProcessHook } from "@/components/home/ProcessHook";
 import { WorkHook } from "@/components/home/WorkHook";
 import { HeroFilm } from "@/components/sections/HeroFilm";
 import { QuoteBand } from "@/components/sections/QuoteBand";
-import { Services } from "@/components/sections/Services";
+import { ServicesHook } from "@/components/home/ServicesHook";
 import { business, links } from "@/data/site";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -48,10 +47,9 @@ export default function Home() {
       <main id="main">
         {/* the home page is the hook: a taste of each page, each with a link to the full page */}
         <HeroFilm />
-        <Services teaser />
+        <ServicesHook />
         <WorkHook />
         <ProcessHook />
-        <AboutHook />
         <QuoteBand />
       </main>
       <Footer top="var(--beige)" />

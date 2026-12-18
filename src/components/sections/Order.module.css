@@ -646,3 +646,48 @@
     min-height: 92px;
   }
 }
+
+/* v3: beige like the rest of the site */
+.order {
+  background:
+    radial-gradient(40% 50% at 100% 0%, rgba(214, 180, 92, 0.22), transparent 65%),
+    var(--beige);
+  color: var(--text);
+}
+
+.title {
+  color: var(--navy);
+}
+
+.intro :global(.eyebrow) {
+  color: var(--red);
+}
+
+.lead {
+  color: var(--text);
+}
+
+.assurances li {
+  color: var(--navy);
+}
+
+.tick {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+.quickLabel {
+  color: var(--muted);
+}
+
+.quickActions :global(.btn-ghost-light) {
+  border-color: rgba(7, 28, 67, 0.25);
+  background: #fffdf8;
+  color: var(--navy);
+}
+
+.quickActions :global(.btn-ghost-light):hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}

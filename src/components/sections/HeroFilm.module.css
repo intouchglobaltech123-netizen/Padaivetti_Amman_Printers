@@ -238,3 +238,54 @@
     display: none;
   }
 }
+
+/* ── text on the left, film on the right ── */
+.center {
+  left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  right: auto;
+  width: min(640px, calc(100vw - 2 * var(--gutter)));
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.shade {
+  background:
+    linear-gradient(90deg, rgba(3, 10, 38, 0.88) 0%, rgba(3, 10, 38, 0.62) 34%, rgba(3, 10, 38, 0.08) 62%, transparent 80%),
+    linear-gradient(180deg, rgba(3, 10, 38, 0.6) 0%, transparent 22%, transparent 70%, rgba(2, 7, 28, 0.85) 100%),
+    linear-gradient(0deg, rgba(20, 50, 150, 0.16), rgba(20, 50, 150, 0.16));
+}
+
+.title {
+  max-width: 13ch;
+  font-size: clamp(40px, 5vw, 78px);
+}
+
+.chapters {
+  margin-top: clamp(22px, 4vh, 40px);
+  padding-left: 18px;
+  border-left: 3px solid var(--gold);
+}
+
+.chapter {
+  align-items: flex-start;
+}
+
+.actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .center {
+    justify-content: flex-end;
+  }
+
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(3, 10, 38, 0.55) 0%, rgba(3, 10, 38, 0.15) 30%, rgba(3, 10, 38, 0.7) 62%, rgba(2, 7, 28, 0.95) 100%);
+  }
+
+  .title {
+    font-size: 38px;
+  }
+}

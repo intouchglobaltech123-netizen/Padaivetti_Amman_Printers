@@ -16,22 +16,24 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   cover: Package,
 };
 
-/** The Services page: a printer's rate-card style menu, with the intro pinned on the left. */
+/** The Services page: every service as a clean card, with an enquiry button on each. */
 export function ServicesMenu() {
   return (
     <section className={`page-top ${styles.menu}`} aria-labelledby="services-title">
-      <div className={`container ${styles.layout}`}>
-        <aside className={styles.side}>
-          <p className={styles.eyebrow}>What we print</p>
-          <h1 id="services-title" className={styles.title}>
-            Everything your business needs <em>on paper.</em>
-          </h1>
-          <p className={styles.lead}>
-            Offset and digital printing with precise colour and consistent quality, from a box of visiting cards to a
-            festival order.
-          </p>
+      <div className="container">
+        <div className="v3-head">
+          <div>
+            <p className="v3-eyebrow">What we print</p>
+            <h1 id="services-title" className="v3-title">
+              Our Services
+            </h1>
+            <p className="v3-lead">
+              Offset and digital printing with precise colour and consistent quality, from a box of visiting cards to a
+              festival order.
+            </p>
+          </div>
           <div className={styles.actions}>
-            <Link href={quoteHref} className="hook-btn is-light">
+            <Link href={quoteHref} className="hook-btn">
               Get a quote
               <span className="hook-ico">
                 <ArrowRight size={18} aria-hidden="true" />
@@ -41,21 +43,21 @@ export function ServicesMenu() {
               <Phone size={16} aria-hidden="true" /> {business.phoneDisplay}
             </a>
           </div>
-        </aside>
+        </div>
 
-        <ol className={styles.list}>
+        <ul className={styles.grid}>
           {services.map((service, i) => {
             const Icon = icons[service.icon];
             return (
-              <Reveal as="li" key={service.id} className={styles.item} delay={(i % 4) * 60}>
-                <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={styles.icon}>
-                  <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              <Reveal as="li" key={service.id} className={styles.card} delay={(i % 4) * 70}>
+                <span className={styles.top}>
+                  <span className={styles.icon}>
+                    <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
                 </span>
-                <span className={styles.body}>
-                  <h2 className={styles.name}>{service.title}</h2>
-                  <p className={styles.text}>{service.description}</p>
-                </span>
+                <h2 className={styles.name}>{service.title}</h2>
+                <p className={styles.text}>{service.description}</p>
                 <EnquireLink service={service.formValue} className={styles.enquire}>
                   Enquire <ArrowRight size={15} aria-hidden="true" />
                   <span className="sr-only"> about {service.title}</span>
@@ -63,7 +65,7 @@ export function ServicesMenu() {
               </Reveal>
             );
           })}
-        </ol>
+        </ul>
       </div>
     </section>
   );
