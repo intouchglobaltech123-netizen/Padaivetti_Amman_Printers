@@ -1,9 +1,7 @@
 .contact {
   min-height: calc(100svh - var(--header-h));
   padding: clamp(16px, 2.6vw, 36px) 0 clamp(48px, 7vw, 88px);
-  background:
-    radial-gradient(40% 50% at 100% 0%, rgba(214, 180, 92, 0.22), transparent 65%),
-    var(--beige);
+  background: var(--paper-bg);
 }
 
 .grid {

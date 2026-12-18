@@ -52,7 +52,7 @@ export default function Home() {
         <ProcessHook />
         <QuoteBand />
       </main>
-      <Footer top="var(--beige)" />
+      <Footer top="#f7efdf" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

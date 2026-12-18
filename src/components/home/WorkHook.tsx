@@ -7,11 +7,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { workItems } from "@/data/site";
 import styles from "./WorkHook.module.css";
 
-/** Home page: a project spotlight. Pick a job from the list and its photo fills the frame. */
+/** Home page: recent jobs as tall panels side by side; the one you point at opens wide. */
 export function WorkHook() {
   const picks = workItems.slice(0, 5);
   const [active, setActive] = useState(0);
-  const current = picks[active];
 
   return (
     <section id="work" className={`section ${styles.work}`} aria-labelledby="work-title">
@@ -31,50 +30,44 @@ export function WorkHook() {
           </Link>
         </div>
 
-        <div className={styles.stage}>
-          <div className={styles.frame}>
-            {picks.map((item, i) => (
-              <Image
-                key={item.id}
-                src={item.photo.src}
-                alt={item.photo.alt}
-                fill
-                sizes="(max-width: 900px) 100vw, 720px"
-                className={i === active ? styles.on : undefined}
-                aria-hidden={i !== active}
-              />
-            ))}
-            <div className={styles.label}>
-              <span className={styles.cat}>{current.category}</span>
-              <span className={styles.name}>{current.title}</span>
-            </div>
-            <span className={styles.count} aria-hidden="true">
-              {String(active + 1).padStart(2, "0")} / {String(picks.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          <ol className={styles.list}>
-            {picks.map((item, i) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  className={`${styles.row} ${i === active ? styles.current : ""}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  aria-pressed={i === active}
-                >
-                  <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className={styles.rowText}>
-                    <strong>{item.title}</strong>
-                    <small>{item.category}</small>
-                  </span>
-                  <ArrowUpRight className={styles.arrow} size={18} aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ul className={styles.panels}>
+          {picks.map((item, i) => (
+            <li
+              key={item.id}
+              className={`${styles.panel} ${i === active ? styles.open : ""}`}
+              onMouseEnter={() => setActive(i)}
+            >
+              <Link
+                href="/work"
+                className={styles.link}
+                onClick={(e) => {
+                  // first tap on a closed panel (phones) just opens it
+                  if (i !== active) {
+                    e.preventDefault();
+                    setActive(i);
+                  }
+                }}
+                aria-label={`${item.title}: ${item.category}`}
+              >
+                <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 760px) 100vw, 620px" />
+                <span className={styles.shade} aria-hidden="true" />
+                <span className={styles.no} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.side} aria-hidden="true">
+                  {item.title}
+                </span>
+                <span className={styles.caption}>
+                  <span className={styles.cat}>{item.category}</span>
+                  <span className={styles.name}>{item.title}</span>
+                </span>
+                <span className={styles.go} aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

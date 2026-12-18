@@ -1,6 +1,6 @@
 .menu {
   padding-bottom: clamp(24px, 4vw, 48px);
-  background: var(--beige);
+  background: var(--paper-bg);
 }
 
 .grid {

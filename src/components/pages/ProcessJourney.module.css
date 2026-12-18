@@ -1,6 +1,6 @@
 .page {
   padding-bottom: clamp(24px, 4vw, 40px);
-  background: var(--beige);
+  background: var(--paper-bg);
 }
 
 .steps {

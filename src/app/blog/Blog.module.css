@@ -878,7 +878,7 @@
 .page,
 .hero,
 .articleBand {
-  background: var(--beige);
+  background: var(--paper-bg);
 }
 
 .bands {

@@ -649,9 +649,7 @@
 
 /* v3: beige like the rest of the site */
 .order {
-  background:
-    radial-gradient(40% 50% at 100% 0%, rgba(214, 180, 92, 0.22), transparent 65%),
-    var(--beige);
+  background: var(--paper-bg);
   color: var(--text);
 }
 

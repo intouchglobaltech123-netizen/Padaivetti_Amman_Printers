@@ -658,3 +658,44 @@ h3,
 .section-title {
   letter-spacing: -0.02em;
 }
+
+/* v6: richer "printed paper" background instead of flat beige —
+   warm gold glow, faint teal glow, halftone dots and a soft paper grain */
+:root {
+  --paper-tex:
+    radial-gradient(rgba(7, 28, 67, 0.085) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-bg:
+    radial-gradient(55% 60% at 0% 0%, rgba(214, 180, 92, 0.30), transparent 70%),
+    radial-gradient(45% 55% at 100% 100%, rgba(21, 150, 181, 0.11), transparent 70%),
+    radial-gradient(35% 40% at 100% 8%, rgba(209, 13, 37, 0.06), transparent 70%),
+    var(--paper-tex),
+    linear-gradient(180deg, #f6efe1 0%, #f1e6d1 100%);
+  --paper-bg-alt:
+    radial-gradient(55% 60% at 100% 0%, rgba(214, 180, 92, 0.30), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgba(18, 52, 143, 0.10), transparent 70%),
+    var(--paper-tex),
+    linear-gradient(180deg, #f1e6d1 0%, #f6efe1 100%);
+  --paper-bg-deep:
+    radial-gradient(50% 60% at 0% 100%, rgba(214, 180, 92, 0.32), transparent 70%),
+    radial-gradient(40% 50% at 100% 0%, rgba(21, 150, 181, 0.10), transparent 70%),
+    var(--paper-tex),
+    #ece0c7;
+}
+.pad-header { background: var(--paper-bg); }
+
+/* v7: glossy gold-foil background (replaces the printed-paper look) */
+:root {
+  --paper-bg:
+    linear-gradient(115deg, transparent 0 30%, rgba(214, 180, 92, 0.28) 38%, rgba(255, 240, 200, 0.55) 42%, rgba(214, 180, 92, 0.28) 46%, transparent 54%),
+    linear-gradient(115deg, transparent 0 68%, rgba(214, 180, 92, 0.22) 74%, rgba(255, 244, 214, 0.35) 76%, transparent 82%),
+    linear-gradient(180deg, #f7efdf, #efe2c6);
+  --paper-bg-alt:
+    linear-gradient(65deg, transparent 0 18%, rgba(214, 180, 92, 0.24) 24%, rgba(255, 244, 214, 0.45) 27%, transparent 34%),
+    linear-gradient(65deg, transparent 0 56%, rgba(214, 180, 92, 0.3) 64%, rgba(255, 240, 200, 0.55) 68%, rgba(214, 180, 92, 0.28) 72%, transparent 80%),
+    linear-gradient(180deg, #efe2c6, #f7efdf);
+  --paper-bg-deep:
+    linear-gradient(115deg, transparent 0 40%, rgba(214, 180, 92, 0.32) 48%, rgba(255, 240, 200, 0.5) 52%, rgba(214, 180, 92, 0.3) 56%, transparent 64%),
+    linear-gradient(115deg, transparent 0 8%, rgba(255, 244, 214, 0.35) 12%, transparent 18%),
+    linear-gradient(180deg, #ecdcba, #e6d2a8);
+}

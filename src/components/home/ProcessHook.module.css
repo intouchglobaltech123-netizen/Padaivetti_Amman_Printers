@@ -1,5 +1,5 @@
 .process {
-  background: #efe4cc;
+  background: var(--paper-bg-deep);
 }
 
 .layout {
