@@ -255,3 +255,13 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* keep the whole block centred in the screen under the navbar */
+.contact {
+  display: flex;
+  align-items: center;
+}
+
+.contact > .grid {
+  width: 100%;
+}
