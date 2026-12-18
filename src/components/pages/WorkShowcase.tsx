@@ -53,14 +53,19 @@ export function WorkShowcase() {
           <ul className={styles.grid}>
             {workItems.map((item, i) => (
               <Reveal as="li" key={item.id} className={styles.card} delay={(i % 3) * 80}>
-                <button type="button" className={styles.photo} onClick={() => setOpen(i)} aria-label={`View ${item.title} photo`}>
-                  <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
+                <button type="button" className={styles.frame} onClick={() => setOpen(i)} aria-label={`View ${item.title} photo`}>
+                  <span className={styles.photo}>
+                    <Image src={item.photo.src} alt={item.photo.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
+                  </span>
                   <span className={styles.zoom} aria-hidden="true">
                     <Expand size={16} />
                   </span>
                 </button>
                 <div className={styles.body}>
-                  <p className={styles.cat}>{item.category}</p>
+                  <p className={styles.meta}>
+                    <span className={styles.no}>No. {String(i + 1).padStart(2, "0")}</span>
+                    <span className={styles.cat}>{item.category}</span>
+                  </p>
                   <h2 className={styles.name}>{item.title}</h2>
                   <p className={styles.blurb}>{blurbs[item.id]}</p>
                   <Link href={quoteHref} className={styles.like}>

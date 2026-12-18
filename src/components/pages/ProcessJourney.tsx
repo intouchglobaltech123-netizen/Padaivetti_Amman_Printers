@@ -49,18 +49,20 @@ export function ProcessJourney() {
             {steps.map((step, i) => {
               const Icon = icons[i];
               return (
-                <Reveal as="li" key={step.number} className={styles.step} delay={i * 70}>
-                  <span className={styles.num}>
-                    <small>Step</small>
+                <Reveal as="li" key={step.number} className={`${styles.step} ${styles["s" + i] ?? ""}`} delay={(i % 2) * 90}>
+                  <span className={styles.mark} aria-hidden="true">
                     {step.number}
                   </span>
-                  <div className={styles.main}>
+                  <div className={styles.head}>
                     <span className={styles.icon}>
                       <Icon size={22} aria-hidden="true" />
                     </span>
-                    <h2 className={styles.name}>{step.title}</h2>
-                    <p className={styles.text}>{step.text}</p>
+                    <div>
+                      <p className={styles.kicker}>Step {step.number}</p>
+                      <h2 className={styles.name}>{step.title}</h2>
+                    </div>
                   </div>
+                  <p className={styles.text}>{step.text}</p>
                   <dl className={styles.roles}>
                     <div>
                       <dt>You</dt>

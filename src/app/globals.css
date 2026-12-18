@@ -636,3 +636,8 @@ ol {
   padding-top: var(--header-h);
   background: var(--beige);
 }
+
+/* v4: about 50px between the navbar and the first heading on every inner page */
+.page-top {
+  padding-top: calc(var(--header-h) + clamp(16px, 2.6vw, 36px));
+}

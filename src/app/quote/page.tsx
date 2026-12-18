@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Order } from "@/components/sections/Order";
 
@@ -20,7 +19,6 @@ export default function Page() {
       <main id="main" className="pad-header">
         <Order />
       </main>
-      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

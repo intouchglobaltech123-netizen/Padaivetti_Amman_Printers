@@ -1,42 +1,26 @@
 .menu {
-  padding-bottom: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(24px, 4vw, 48px);
   background: var(--beige);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-}
-
-.call {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: none;
-}
-
-.call:hover {
-  color: var(--red);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .card {
+  --tone: var(--navy);
+  --ink: var(--gold);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 26px 24px 24px;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 64px;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 132px;
   border-radius: 18px;
   background: #fffdf8;
   box-shadow: 0 18px 40px -30px rgba(7, 28, 67, 0.5);
@@ -45,105 +29,132 @@
     box-shadow 0.45s var(--ease);
 }
 
-.card::after {
-  content: "";
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: transform 0.45s var(--ease);
+.t1 {
+  --tone: var(--red);
+  --ink: #fff;
+}
+
+.t2 {
+  --tone: var(--teal);
+  --ink: #fff;
+}
+
+.t3 {
+  --tone: var(--gold);
+  --ink: var(--navy);
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 30px 50px -28px rgba(7, 28, 67, 0.55);
 }
 
-.card:hover::after {
-  transform: scaleX(1);
-}
-
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.icon {
+/* the coloured panel with the icon, cut like a ticket edge */
+.panel {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--navy);
-  color: var(--gold);
-  transition: background-color 0.35s var(--ease);
+  background: var(--tone);
+  color: var(--ink);
 }
 
-.card:hover .icon {
-  background: var(--red);
-  color: #fff;
+.panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  bottom: 0;
+  width: 16px;
+  background: radial-gradient(circle at 8px 8px, #fffdf8 5px, transparent 5.5px) 0 0 / 16px 16px repeat-y;
+}
+
+.panel svg {
+  transition: transform 0.45s var(--ease);
+}
+
+.card:hover .panel svg {
+  transform: scale(1.12) rotate(-6deg);
 }
 
 .no {
-  font-size: 13px;
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #b89a4a;
+  opacity: 0.75;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 8px 22px 28px;
 }
 
 .name {
-  margin: 20px 0 0;
-  font-size: 18px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--navy);
 }
 
 .text {
-  margin: 8px 0 18px;
+  margin: 6px 0 0;
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--muted);
 }
 
 .enquire {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  margin-top: auto;
-  padding: 9px 16px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1.5px solid rgba(7, 28, 67, 0.2);
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
   color: var(--navy);
-  text-decoration: none;
   transition:
     background-color 0.3s var(--ease),
     color 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.enquire::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .card:hover .enquire {
   border-color: var(--navy);
   background: var(--navy);
   color: #fff;
+  transform: rotate(-45deg);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 900px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 560px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 520px) {
+  .card {
+    grid-template-columns: 84px minmax(0, 1fr) 52px;
+  }
+
+  .body {
+    padding: 18px 4px 18px 20px;
+  }
+
+  .name {
+    font-size: 18px;
   }
 }

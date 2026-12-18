@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -19,6 +20,14 @@ export function QuoteBand({ title = "Have something to print?" }: { title?: stri
             <p className={styles.lead}>
               Share the product, size and quantity. We reply with the best options, a price and a delivery date.
             </p>
+            <div className={styles.actions}>
+              <Link href={quoteHref} className={styles.primary}>
+                Request a quote <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a href={links.whatsapp} className={styles.secondary} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon size={18} /> Chat on WhatsApp
+              </a>
+            </div>
             <p className={styles.meta}>
               <span>
                 <Clock size={15} aria-hidden="true" /> {business.hoursShort}
@@ -29,13 +38,8 @@ export function QuoteBand({ title = "Have something to print?" }: { title?: stri
             </p>
           </div>
 
-          <div className={styles.actions}>
-            <Link href={quoteHref} className={styles.primary}>
-              Request a quote <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <a href={links.whatsapp} className={styles.secondary} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={18} /> Chat on WhatsApp
-            </a>
+          <div className={styles.visual} aria-hidden="true">
+            <Image src="/images/book-gifts.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 420px" />
           </div>
         </div>
       </div>

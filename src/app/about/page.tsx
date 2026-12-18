@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { AboutStory } from "@/components/pages/AboutStory";
-import { QuoteBand } from "@/components/sections/QuoteBand";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,7 +19,6 @@ export default function Page() {
       <Navbar onHome={false} current="about" />
       <main id="main">
         <AboutStory />
-        <QuoteBand />
       </main>
       <Footer onHome={false} top="var(--beige)" />
     </>

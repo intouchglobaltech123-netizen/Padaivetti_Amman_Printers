@@ -1,13 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { workItems } from "@/data/site";
 import styles from "./WorkHook.module.css";
 
-/** Home page: five recent jobs in a tidy grid, one large and four small, with a link to the full portfolio. */
+/** Home page: a project spotlight. Pick a job from the list and its photo fills the frame. */
 export function WorkHook() {
   const picks = workItems.slice(0, 5);
+  const [active, setActive] = useState(0);
+  const current = picks[active];
+
   return (
     <section id="work" className={`section ${styles.work}`} aria-labelledby="work-title">
       <div className="container">
@@ -17,7 +22,6 @@ export function WorkHook() {
             <h2 id="work-title" className="v3-title">
               Recent Projects
             </h2>
-            <p className="v3-lead">Packaging, calendars and cards we have printed for businesses across Erode.</p>
           </div>
           <Link href="/work" className="hook-btn">
             View portfolio
@@ -27,26 +31,50 @@ export function WorkHook() {
           </Link>
         </div>
 
-        <ul className={styles.grid}>
-          {picks.map((item, i) => (
-            <Reveal as="li" key={item.id} className={`${styles.card} ${i === 0 ? styles.big : ""}`} delay={i * 70} variant="scale">
-              <Link href="/work" className={styles.link}>
-                <span className={styles.photo}>
-                  <Image
-                    src={item.photo.src}
-                    alt={item.photo.alt}
-                    fill
-                    sizes={i === 0 ? "(max-width: 860px) 100vw, 560px" : "(max-width: 860px) 50vw, 280px"}
-                  />
-                </span>
-                <span className={styles.caption}>
-                  <span className={styles.cat}>{item.category}</span>
-                  <span className={styles.name}>{item.title}</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
+        <div className={styles.stage}>
+          <div className={styles.frame}>
+            {picks.map((item, i) => (
+              <Image
+                key={item.id}
+                src={item.photo.src}
+                alt={item.photo.alt}
+                fill
+                sizes="(max-width: 900px) 100vw, 720px"
+                className={i === active ? styles.on : undefined}
+                aria-hidden={i !== active}
+              />
+            ))}
+            <div className={styles.label}>
+              <span className={styles.cat}>{current.category}</span>
+              <span className={styles.name}>{current.title}</span>
+            </div>
+            <span className={styles.count} aria-hidden="true">
+              {String(active + 1).padStart(2, "0")} / {String(picks.length).padStart(2, "0")}
+            </span>
+          </div>
+
+          <ol className={styles.list}>
+            {picks.map((item, i) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={`${styles.row} ${i === active ? styles.current : ""}`}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  aria-pressed={i === active}
+                >
+                  <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={styles.rowText}>
+                    <strong>{item.title}</strong>
+                    <small>{item.category}</small>
+                  </span>
+                  <ArrowUpRight className={styles.arrow} size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

@@ -504,3 +504,20 @@
     background: transparent;
   }
 }
+
+/* v4: logo and name stand on their own, no tile or border */
+.brand,
+.scrolled .brand,
+.brand:hover {
+  padding-left: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .brand {
+    background: transparent;
+    box-shadow: none;
+  }
+}
