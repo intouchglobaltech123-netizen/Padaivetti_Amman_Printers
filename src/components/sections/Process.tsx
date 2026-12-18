@@ -1,4 +1,5 @@
-import { FileCheck2, MessagesSquare, PackageCheck, Printer } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, FileCheck2, MessagesSquare, PackageCheck, Printer } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { steps } from "@/data/site";
 import { ProcessTimeline } from "./ProcessTimeline";
@@ -6,7 +7,8 @@ import styles from "./Process.module.css";
 
 const stepIcons = [MessagesSquare, FileCheck2, Printer, PackageCheck];
 
-export function Process() {
+/** `teaser`: on the home page the heading links to the full How it works page */
+export function Process({ teaser = false }: { teaser?: boolean }) {
   return (
     <section id="how-it-works" className={`section ${styles.process}`} aria-labelledby="process-title">
       <div className="container">
@@ -14,6 +16,13 @@ export function Process() {
           eyebrow="How it works"
           title="From idea to print in four simple steps."
           titleId="process-title"
+          action={
+            teaser ? (
+              <Link href="/how-it-works" className="text-link">
+                How we work <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            ) : undefined
+          }
         />
 
         <ProcessTimeline>

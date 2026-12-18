@@ -54,13 +54,18 @@ export const whatsappWith = (message: string) =>
   `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 export const navLinks = [
-  { id: "top", label: "Home" },
-  { id: "work", label: "Work" },
-  { id: "services", label: "Services" },
-  { id: "how-it-works", label: "How it works" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "work", label: "Work", href: "/work" },
+  { id: "services", label: "Services", href: "/services" },
+  { id: "how-it-works", label: "How it works", href: "/how-it-works" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
+
+export type PageId = (typeof navLinks)[number]["id"] | "blog";
+
+/** where every "Get a quote" button goes */
+export const quoteHref = "/contact#order";
 
 /**
  * Photography. Unsplash images are used as placeholders for real PAP work.
@@ -250,6 +255,6 @@ export const serviceShortNames = [
  * "cinema" | "bento" | "magazine" | "diagonal" | "marquee" | "orbit" | "desk" | "search" | "foil"
  * | "quote" | "deck" | "compare" | "stats" | "process" | "mosaic"
  * | "letterpress" | "roller" | "ink" | "halftone" | "flipboard" | "brochure"
- * | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
+ * | "gift" | "fold" | "roll" | "press" | "fly-through" | "turntable-3d" | "press-sheet" | "design-print" | "premium-photo" | "swatch" | "stamp" | "showroom" | "card-studio" | "proof" | "film-scroll" | "scroll-photo" | "scroll-video" | "scroll-3d" | "scroll-diary"
  */
-export const activeHero = "proof" as const;
+export const activeHero = "film" as const;

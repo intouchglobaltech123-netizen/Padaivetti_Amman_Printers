@@ -1,11 +1,9 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Diaries } from "@/components/sections/Diaries";
 import { HeroFilm } from "@/components/sections/HeroFilm";
-import { Order } from "@/components/sections/Order";
 import { Process } from "@/components/sections/Process";
+import { QuoteBand } from "@/components/sections/QuoteBand";
 import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
 import { business, links } from "@/data/site";
@@ -48,14 +46,13 @@ export default function Home() {
       </a>
       <Navbar />
       <main id="main">
+        {/* the home page is the hook: a taste of each page, each with a link to the full page */}
         <HeroFilm />
-        <Services />
-        <Diaries />
-        <Work />
-        <Process />
-        <About />
-        <Order />
-        <Contact />
+        <Services teaser />
+        <Work teaser />
+        <Process teaser />
+        <About teaser />
+        <QuoteBand />
       </main>
       <Footer />
       <script

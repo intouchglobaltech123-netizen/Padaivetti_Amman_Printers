@@ -253,3 +253,17 @@
 
 .avatar { overflow: hidden; padding: 0; width: 64px; height: 64px; border: 2px solid var(--gold); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* home page: the company story alone, with a link to the full About page */
+.teaser {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 880px;
+}
+
+.teaser .title {
+  max-width: 22ch;
+}
+
+.more {
+  margin-top: 28px;
+}

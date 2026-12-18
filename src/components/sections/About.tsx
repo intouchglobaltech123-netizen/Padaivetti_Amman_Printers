@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Quote } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { business } from "@/data/site";
@@ -7,10 +8,11 @@ import styles from "./About.module.css";
 
 const pillars = ["Design", "Print", "Brand", "Grow"];
 
-export function About() {
+/** `teaser`: the home page shows the company story only and links to the About page */
+export function About({ teaser = false }: { teaser?: boolean }) {
   return (
     <section id="about" className={`section ${styles.about}`} aria-labelledby="about-title">
-      <div className={`container ${styles.layout}`}>
+      <div className={`container ${styles.layout} ${teaser ? styles.teaser : ""}`}>
         <Reveal className={styles.company}>
           <p className="eyebrow">About us</p>
           <h2 id="about-title" className={`section-title ${styles.title}`}>
@@ -50,8 +52,14 @@ export function About() {
               </li>
             ))}
           </ul>
+          {teaser && (
+            <Link href="/about" className={`text-link ${styles.more}`}>
+              Our story &amp; founder <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          )}
         </Reveal>
 
+        {!teaser && (
         <Reveal as="article" className={styles.founder} delay={120}>
           <div className={styles.founderHead}>
             <span className={styles.avatar}>
@@ -83,6 +91,7 @@ export function About() {
             their brand.
           </p>
         </Reveal>
+        )}
       </div>
     </section>
   );

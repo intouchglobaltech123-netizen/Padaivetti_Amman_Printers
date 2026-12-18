@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Expand } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,9 +16,11 @@ const sizes: Record<string, string> = {
   wide: "(max-width: 1024px) 100vw, 1200px",
 };
 
-export function Work() {
+/** `teaser`: the home page shows five pieces and links to the full gallery */
+export function Work({ teaser = false }: { teaser?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
-  const items = workItems.map((w) => ({ src: w.photo.src, alt: w.photo.alt, title: w.title, category: w.category }));
+  const list = teaser ? workItems.slice(0, 5) : workItems;
+  const items = list.map((w) => ({ src: w.photo.src, alt: w.photo.alt, title: w.title, category: w.category }));
   return (
     <section id="work" className={`section ${styles.work}`} aria-labelledby="work-title">
       <div className="container">
@@ -31,14 +34,20 @@ export function Work() {
           }
           titleId="work-title"
           action={
-            <a href="#order" className="text-link">
-              Start your project <ArrowRight size={17} aria-hidden="true" />
-            </a>
+            teaser ? (
+              <Link href="/work" className="text-link">
+                See all our work <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link href="/contact#order" className="text-link">
+                Start your project <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            )
           }
         />
 
         <ul className={styles.grid}>
-          {workItems.map((item, i) => (
+          {list.map((item, i) => (
             <Reveal
               as="li"
               key={item.id}

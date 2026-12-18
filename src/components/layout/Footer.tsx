@@ -4,8 +4,8 @@ import { Logo } from "@/components/brand/Logo";
 import { business, fullAddress, links, navLinks, services } from "@/data/site";
 import styles from "./Footer.module.css";
 
-export function Footer({ onHome = true }: { onHome?: boolean }) {
-  const base = onHome ? "" : "/";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Footer(_props: { onHome?: boolean } = {}) {
   const year = new Date().getFullYear();
 
   return (
@@ -20,7 +20,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.brandCol}>
-          <a href={onHome ? "#top" : "/"} className={styles.logoTile} aria-label={`${business.name} — back to top`}>
+          <a href="/" className={styles.logoTile} aria-label={`${business.name} — back to top`}>
             <Logo decorative />
           </a>
           <p className={styles.about}>
@@ -34,7 +34,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
           <ul>
             {navLinks.map((l) => (
               <li key={l.id}>
-                <Link href={`${base}#${l.id}`}>{l.label}</Link>
+                <Link href={l.href}>{l.label}</Link>
               </li>
             ))}
             <li>
@@ -48,7 +48,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
           <ul>
             {services.slice(0, 6).map((s) => (
               <li key={s.id}>
-                <Link href={`${base}#services`}>{s.title}</Link>
+                <Link href="/services">{s.title}</Link>
               </li>
             ))}
           </ul>
@@ -86,7 +86,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
           © {year} {business.name} ({business.legalName}). All rights reserved.
         </p>
         <p className={styles.gst}>GSTIN: {business.gstin}</p>
-        <a href={onHome ? "#top" : "#"} className={styles.toTop}>
+        <a href="#" className={styles.toTop}>
           Back to top <ArrowUp size={16} aria-hidden="true" />
         </a>
       </div>

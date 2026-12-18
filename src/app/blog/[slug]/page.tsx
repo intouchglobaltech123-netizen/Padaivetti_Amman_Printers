@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <p className={styles.sideLabel}>Need this printed?</p>
                 <p className={styles.quoteTitle}>Get a quote for your order</p>
                 <p className={styles.quoteText}>Share your size, paper and quantity — we&rsquo;ll suggest the best option.</p>
-                <Link href="/#order" className="btn btn-primary btn-sm btn-block">
+                <Link href="/contact#order" className="btn btn-primary btn-sm btn-block">
                   Get a Quote <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <div className={styles.quoteLinks}>

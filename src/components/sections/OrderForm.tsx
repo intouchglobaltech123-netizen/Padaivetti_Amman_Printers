@@ -36,6 +36,12 @@ export function OrderForm() {
   const fid = (f: EnquiryField) => `${uid}-${f}`;
   const eid = (f: EnquiryField) => `${uid}-${f}-error`;
 
+  // arriving from a service card on another page: /contact?service=…#order
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service) setValues((v) => ({ ...v, service }));
+  }, []);
+
   // "Enquire now" links on service cards pre-select the service
   useEffect(() => {
     const onSelect = (e: Event) => {

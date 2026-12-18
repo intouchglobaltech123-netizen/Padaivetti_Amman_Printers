@@ -1,4 +1,5 @@
-import { Flower2, IdCard, Mails, Newspaper, Package, Printer, Receipt, Sticker, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Flower2, IdCard, Mails, Newspaper, Package, Printer, Receipt, Sticker, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services, type ServiceIcon } from "@/data/site";
@@ -16,7 +17,9 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   cover: Package,
 };
 
-export function Services() {
+/** `teaser`: the home page shows the first four with a link to the full page */
+export function Services({ teaser = false }: { teaser?: boolean }) {
+  const list = teaser ? services.slice(0, 4) : services;
   return (
     <section id="services" className={`section ${styles.services}`} aria-labelledby="services-title">
       <div className="container">
@@ -25,10 +28,17 @@ export function Services() {
           title="Our Services"
           titleId="services-title"
           lead="From visiting cards to festival prints — everything your business and events need on paper, printed with precise colour and consistent quality."
+          action={
+            teaser ? (
+              <Link href="/services" className="text-link">
+                All {services.length} services <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            ) : undefined
+          }
         />
 
         <ul className={styles.grid}>
-          {services.map((service, i) => {
+          {list.map((service, i) => {
             const Icon = icons[service.icon];
             return (
               <Reveal as="li" key={service.id} className={styles.card} delay={(i % 4) * 80}>

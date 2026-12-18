@@ -4,21 +4,20 @@ import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { business, links, navLinks } from "@/data/site";
+import { business, links, navLinks, quoteHref, type PageId } from "@/data/site";
 import styles from "./Navbar.module.css";
 
 type NavbarProps = {
-  /** false on other pages (e.g. /blog): section links then point back to the home page */
+  /** false on the inner pages */
   onHome?: boolean;
-  /** highlights the Blog link */
-  current?: "blog";
+  /** the page we are on: its link is highlighted */
+  current?: PageId;
 };
 
-export function Navbar({ onHome = true, current }: NavbarProps) {
-  const base = onHome ? "" : "/";
+export function Navbar({ onHome = true, current = onHome ? "home" : undefined }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const active: string = current ?? "";
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -37,7 +36,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
       let dark = false;
       let see = false;
       let paper: string | null = null;
-      if (onHome) {
+      {
         document.querySelectorAll<HTMLElement>("[data-header-tint]").forEach((hero) => {
           const r = hero.getBoundingClientRect();
           if (r.height > 0 && r.bottom > 72) paper = hero.dataset.headerTint || null;
@@ -68,37 +67,6 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
       watch.disconnect();
       window.clearTimeout(stopWatching);
     };
-  }, [onHome]);
-
-  // Scroll-spy: highlight the section currently in view
-  useEffect(() => {
-    if (!onHome) return;
-    const sections = navLinks
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!sections.length) return;
-
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
-          else visible.delete(entry.target.id);
-        });
-        let best = "";
-        let bestRatio = 0;
-        visible.forEach((ratio, id) => {
-          if (ratio > bestRatio) {
-            best = id;
-            bestRatio = ratio;
-          }
-        });
-        setActive(best);
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
   }, [onHome]);
 
   // Mobile panel: close on Escape, on resize to desktop; lock page scroll while open
@@ -132,7 +100,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
       style={tint && !open ? { background: tint, boxShadow: "none" } : undefined}
     >
       <div className={styles.bar}>
-        <Link href={onHome ? "#top" : "/"} className={styles.brand} aria-label={`${business.name} — back to top`} onClick={close}>
+        <Link href="/" className={styles.brand} aria-label={`${business.name} — back to top`} onClick={close}>
           <Logo decorative />
           <span className={styles.wordmark}>
             <span className={styles.wordName}>PA Printers</span>
@@ -145,9 +113,9 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
             {navLinks.map((link) => (
               <li key={link.id}>
                 <Link
-                  href={`${base}#${link.id}`}
+                  href={link.href}
                   className={`${styles.navLink} ${active === link.id ? styles.active : ""}`}
-                  aria-current={active === link.id ? "true" : undefined}
+                  aria-current={active === link.id ? "page" : undefined}
                 >
                   {link.label}
                 </Link>
@@ -166,7 +134,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
         </nav>
 
         <div className={styles.cta}>
-          <Link href={`${base}#order`} className={`btn btn-primary btn-sm ${styles.quote}`}>
+          <Link href={quoteHref} className={`btn btn-primary btn-sm ${styles.quote}`}>
             Get a Quote <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <a href={links.tel} className={styles.callBtn} aria-label={`Call ${business.phoneDisplay}`}>
@@ -197,7 +165,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
           <ul className={styles.mobileList}>
             {navLinks.map((link, i) => (
               <li key={link.id} style={{ "--i": i } as React.CSSProperties}>
-                <Link href={`${base}#${link.id}`} onClick={close} className={active === link.id ? styles.active : undefined}>
+                <Link href={link.href} onClick={close} className={active === link.id ? styles.active : undefined}>
                   <span>{link.label}</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
@@ -211,7 +179,7 @@ export function Navbar({ onHome = true, current }: NavbarProps) {
             </li>
           </ul>
           <div className={styles.mobileActions}>
-            <Link href={`${base}#order`} className="btn btn-primary btn-block" onClick={close}>
+            <Link href={quoteHref} className="btn btn-primary btn-block" onClick={close}>
               Get a Quote <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a href={links.tel} className="btn btn-outline btn-block">

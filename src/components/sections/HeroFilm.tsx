@@ -128,7 +128,7 @@ function Film() {
           <a href={quote} className={`btn btn-primary ${s.cta}`} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> Get a quote
           </a>
-          <a href="#work" className={`btn ${s.ghost}`}>
+          <a href="/work" className={`btn ${s.ghost}`}>
             See our work <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>

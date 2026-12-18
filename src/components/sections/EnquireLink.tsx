@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export const SELECT_SERVICE_EVENT = "pap:select-service";
 
-/** Jumps to the order form and pre-selects the chosen service. */
+/** Opens the order form (on the contact page) with the chosen service pre-selected. */
 export function EnquireLink({
   service,
   className,
@@ -16,7 +16,7 @@ export function EnquireLink({
 }) {
   return (
     <a
-      href="#order"
+      href={`/contact?service=${encodeURIComponent(service)}#order`}
       className={className}
       onClick={() => {
         window.dispatchEvent(new CustomEvent<string>(SELECT_SERVICE_EVENT, { detail: service }));
