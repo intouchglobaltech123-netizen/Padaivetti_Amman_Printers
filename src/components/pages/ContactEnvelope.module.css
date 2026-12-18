@@ -153,7 +153,7 @@
 
 @keyframes rise {
   to {
-    transform: translateY(calc(var(--pocket) * -0.64));
+    transform: translateY(calc(var(--pocket) * -0.76));
   }
 }
 
@@ -235,7 +235,7 @@
 
   .card {
     animation: none;
-    transform: translateY(calc(var(--pocket) * -0.64));
+    transform: translateY(calc(var(--pocket) * -0.76));
   }
 }
 
