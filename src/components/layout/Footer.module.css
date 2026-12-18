@@ -1,7 +1,7 @@
 .footer {
   --wave: clamp(70px, 9vw, 120px);
   position: relative;
-  background: linear-gradient(#051533, #051533) bottom / 100% calc(100% - var(--wave) + 2px) no-repeat, var(--bg-soft);
+  background: linear-gradient(#051533, #051533) bottom / 100% calc(100% - var(--wave) + 2px) no-repeat, var(--footer-top, var(--bg-soft));
   color: rgba(255, 255, 255, 0.68);
   font-size: 15px;
 }

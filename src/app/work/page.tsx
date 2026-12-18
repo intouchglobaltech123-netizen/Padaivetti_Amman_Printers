@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { WorkShowcase } from "@/components/pages/WorkShowcase";
 import { QuoteBand } from "@/components/sections/QuoteBand";
-import { Work } from "@/components/sections/Work";
 
 export const metadata: Metadata = {
   title: "Our Work",
@@ -20,16 +19,10 @@ export default function Page() {
       </a>
       <Navbar onHome={false} current="work" />
       <main id="main">
-        <PageHeader
-          eyebrow="Selected work"
-          crumb="Work"
-          title={<>Work we are <em>proud of.</em></>}
-          lead="Gift packaging, visiting cards, calendars and more, printed for businesses across Erode."
-        />
-        <Work />
+        <WorkShowcase />
         <QuoteBand title="Like what you see? Let’s print yours." />
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

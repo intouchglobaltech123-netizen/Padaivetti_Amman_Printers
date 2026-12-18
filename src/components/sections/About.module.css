@@ -267,3 +267,16 @@
 .more {
   margin-top: 28px;
 }
+
+
+/* ── home page: soft royal-blue tint ── */
+.about[data-tone="royal"] {
+  background:
+    radial-gradient(45% 70% at 90% 20%, rgba(214, 180, 92, 0.22), transparent 65%),
+    linear-gradient(180deg, #dbe5ff 0%, #e9efff 100%);
+}
+
+.about[data-tone="royal"] .facts > div {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(28, 64, 170, 0.14);
+}

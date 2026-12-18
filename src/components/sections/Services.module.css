@@ -222,3 +222,50 @@
       "icon text";
   }
 }
+
+
+/* ── home page hook: beige paper ── */
+.services[data-tone="royal"] {
+  background:
+    radial-gradient(40% 60% at 100% 0%, rgba(214, 180, 92, 0.28), transparent 65%),
+    radial-gradient(40% 60% at 0% 100%, rgba(18, 52, 143, 0.08), transparent 65%),
+    var(--beige);
+}
+
+.services[data-tone="royal"] .card {
+  background: #fffdf8;
+  border-color: var(--beige-deep);
+  box-shadow: 0 14px 30px -22px rgba(7, 28, 67, 0.35);
+  padding-top: 36px;
+}
+
+.services[data-tone="royal"] .card:hover {
+  box-shadow: 0 30px 50px -26px rgba(7, 28, 67, 0.45);
+}
+
+.services[data-tone="royal"] .index {
+  top: 14px;
+  right: 18px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(214, 180, 92, 0.32);
+}
+
+.services[data-tone="royal"] .icon {
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  box-shadow: 0 0 0 6px rgba(214, 180, 92, 0.18);
+}
+
+.services[data-tone="royal"] .card:hover .icon {
+  background: var(--red);
+  color: #fff;
+}
+
+.hookRow {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 4vw, 48px);
+}

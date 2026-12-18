@@ -10,7 +10,7 @@ const stepIcons = [MessagesSquare, FileCheck2, Printer, PackageCheck];
 /** `teaser`: on the home page the heading links to the full How it works page */
 export function Process({ teaser = false }: { teaser?: boolean }) {
   return (
-    <section id="how-it-works" className={`section ${styles.process}`} aria-labelledby="process-title">
+    <section id="how-it-works" className={`section ${styles.process}`} data-tone={teaser ? "royal" : undefined} aria-labelledby="process-title">
       <div className="container">
         <SectionHeading
           eyebrow="How it works"

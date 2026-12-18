@@ -65,7 +65,7 @@ export const navLinks = [
 export type PageId = (typeof navLinks)[number]["id"] | "blog";
 
 /** where every "Get a quote" button goes */
-export const quoteHref = "/contact#order";
+export const quoteHref = "/quote";
 
 /**
  * Photography. Unsplash images are used as placeholders for real PAP work.

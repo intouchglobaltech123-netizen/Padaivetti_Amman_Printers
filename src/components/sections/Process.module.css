@@ -258,3 +258,11 @@
     line-height: 1.55;
   }
 }
+
+
+/* ── home page: warm cream with royal accents ── */
+.process[data-tone="royal"] {
+  background:
+    radial-gradient(45% 60% at 100% 100%, rgba(28, 63, 168, 0.12), transparent 65%),
+    linear-gradient(180deg, #fbf6ea 0%, #f3ead3 100%);
+}

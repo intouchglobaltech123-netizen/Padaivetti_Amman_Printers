@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { About } from "@/components/sections/About";
+import { AboutStory } from "@/components/pages/AboutStory";
 import { QuoteBand } from "@/components/sections/QuoteBand";
 
 export const metadata: Metadata = {
@@ -20,16 +19,10 @@ export default function Page() {
       </a>
       <Navbar onHome={false} current="about" />
       <main id="main">
-        <PageHeader
-          eyebrow="About us"
-          crumb="About"
-          title={<>The people behind <em>your prints.</em></>}
-          lead="PA Printers is an offset and digital printing company in Erode, established in 2025 by Hirishraj B."
-        />
-        <About />
+        <AboutStory />
         <QuoteBand />
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

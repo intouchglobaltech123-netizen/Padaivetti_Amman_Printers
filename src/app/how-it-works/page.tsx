@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Process } from "@/components/sections/Process";
+import { ProcessJourney } from "@/components/pages/ProcessJourney";
 import { QuoteBand } from "@/components/sections/QuoteBand";
 
 export const metadata: Metadata = {
@@ -20,16 +19,10 @@ export default function Page() {
       </a>
       <Navbar onHome={false} current="how-it-works" />
       <main id="main">
-        <PageHeader
-          eyebrow="How it works"
-          crumb="How it works"
-          title={<>Simple, clear and <em>on time.</em></>}
-          lead="Share your idea, approve the proof, we print, and you collect or we deliver."
-        />
-        <Process />
+        <ProcessJourney />
         <QuoteBand title="Ready for step one?" />
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

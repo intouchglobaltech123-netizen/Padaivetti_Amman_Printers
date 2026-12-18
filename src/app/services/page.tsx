@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { ServicesMenu } from "@/components/pages/ServicesMenu";
 import { Diaries } from "@/components/sections/Diaries";
 import { QuoteBand } from "@/components/sections/QuoteBand";
-import { Services } from "@/components/sections/Services";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -21,17 +20,11 @@ export default function Page() {
       </a>
       <Navbar onHome={false} current="services" />
       <main id="main">
-        <PageHeader
-          eyebrow="What we print"
-          crumb="Services"
-          title={<>Everything your business needs <em>on paper.</em></>}
-          lead="Visiting cards, bill books, letterheads, stickers, festival prints, covers and customised diaries, with precise colour and consistent quality."
-        />
-        <Services />
+        <ServicesMenu />
         <Diaries />
         <QuoteBand />
       </main>
-      <Footer onHome={false} />
+      <Footer onHome={false} top="var(--beige)" />
     </>
   );
 }

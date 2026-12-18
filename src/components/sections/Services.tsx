@@ -21,20 +21,13 @@ const icons: Record<ServiceIcon, LucideIcon> = {
 export function Services({ teaser = false }: { teaser?: boolean }) {
   const list = teaser ? services.slice(0, 4) : services;
   return (
-    <section id="services" className={`section ${styles.services}`} aria-labelledby="services-title">
+    <section id="services" className={`section ${styles.services}`} data-tone={teaser ? "royal" : undefined} aria-labelledby="services-title">
       <div className="container">
         <SectionHeading
           eyebrow="What we print"
           title="Our Services"
           titleId="services-title"
           lead="From visiting cards to festival prints — everything your business and events need on paper, printed with precise colour and consistent quality."
-          action={
-            teaser ? (
-              <Link href="/services" className="text-link">
-                All {services.length} services <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            ) : undefined
-          }
         />
 
         <ul className={styles.grid}>
@@ -57,6 +50,17 @@ export function Services({ teaser = false }: { teaser?: boolean }) {
             );
           })}
         </ul>
+
+        {teaser && (
+          <div className={styles.hookRow}>
+            <Link href="/services" className="hook-btn">
+              Explore all {services.length} services
+              <span className="hook-ico">
+                <ArrowRight size={18} aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

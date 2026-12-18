@@ -101,7 +101,7 @@ export default function BlogPage() {
             <h2>Have a print job in mind?</h2>
             <p>Share your requirement and we&rsquo;ll suggest the right paper, finish and price.</p>
           </div>
-          <Link href="/contact#order" className="btn btn-primary">
+          <Link href="/quote" className="btn btn-primary">
             Get a Quote <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </section>

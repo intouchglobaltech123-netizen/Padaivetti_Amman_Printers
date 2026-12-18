@@ -11,7 +11,7 @@ const pillars = ["Design", "Print", "Brand", "Grow"];
 /** `teaser`: the home page shows the company story only and links to the About page */
 export function About({ teaser = false }: { teaser?: boolean }) {
   return (
-    <section id="about" className={`section ${styles.about}`} aria-labelledby="about-title">
+    <section id="about" className={`section ${styles.about}`} data-tone={teaser ? "royal" : undefined} aria-labelledby="about-title">
       <div className={`container ${styles.layout} ${teaser ? styles.teaser : ""}`}>
         <Reveal className={styles.company}>
           <p className="eyebrow">About us</p>

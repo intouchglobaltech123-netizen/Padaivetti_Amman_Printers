@@ -36,7 +36,7 @@ export function OrderForm() {
   const fid = (f: EnquiryField) => `${uid}-${f}`;
   const eid = (f: EnquiryField) => `${uid}-${f}-error`;
 
-  // arriving from a service card on another page: /contact?service=…#order
+  // arriving from a service card on another page: /quote?service=…
   useEffect(() => {
     const service = new URLSearchParams(window.location.search).get("service");
     if (service) setValues((v) => ({ ...v, service }));

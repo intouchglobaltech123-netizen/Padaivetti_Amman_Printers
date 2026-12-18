@@ -269,3 +269,27 @@
   outline: 3px solid var(--gold);
   outline-offset: -3px;
 }
+
+
+/* ── home page: royal-blue band ── */
+.work[data-tone="royal"] {
+  background:
+    radial-gradient(50% 70% at 10% 0%, rgba(214, 180, 92, 0.25), transparent 60%),
+    linear-gradient(160deg, #1b3fa6 0%, #12317f 55%, #0f2a6e 100%);
+}
+
+.work[data-tone="royal"] :global(.section-title) {
+  color: #fff;
+}
+
+.work[data-tone="royal"] :global(.eyebrow) {
+  color: var(--gold);
+}
+
+.work[data-tone="royal"] :global(.text-link) {
+  color: var(--gold);
+}
+
+.work[data-tone="royal"] .figure {
+  box-shadow: 0 18px 40px rgba(4, 16, 54, 0.35);
+}

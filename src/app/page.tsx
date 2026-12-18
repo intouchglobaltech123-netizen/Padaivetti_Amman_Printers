@@ -1,11 +1,11 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { About } from "@/components/sections/About";
+import { AboutHook } from "@/components/home/AboutHook";
+import { ProcessHook } from "@/components/home/ProcessHook";
+import { WorkHook } from "@/components/home/WorkHook";
 import { HeroFilm } from "@/components/sections/HeroFilm";
-import { Process } from "@/components/sections/Process";
 import { QuoteBand } from "@/components/sections/QuoteBand";
 import { Services } from "@/components/sections/Services";
-import { Work } from "@/components/sections/Work";
 import { business, links } from "@/data/site";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -49,12 +49,12 @@ export default function Home() {
         {/* the home page is the hook: a taste of each page, each with a link to the full page */}
         <HeroFilm />
         <Services teaser />
-        <Work teaser />
-        <Process teaser />
-        <About teaser />
+        <WorkHook />
+        <ProcessHook />
+        <AboutHook />
         <QuoteBand />
       </main>
-      <Footer />
+      <Footer top="var(--beige)" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

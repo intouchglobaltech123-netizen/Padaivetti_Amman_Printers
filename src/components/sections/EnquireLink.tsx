@@ -16,7 +16,7 @@ export function EnquireLink({
 }) {
   return (
     <a
-      href={`/contact?service=${encodeURIComponent(service)}#order`}
+      href={`/quote?service=${encodeURIComponent(service)}`}
       className={className}
       onClick={() => {
         window.dispatchEvent(new CustomEvent<string>(SELECT_SERVICE_EVENT, { detail: service }));

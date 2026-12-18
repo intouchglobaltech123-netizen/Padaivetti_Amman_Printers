@@ -22,7 +22,7 @@ export function Work({ teaser = false }: { teaser?: boolean }) {
   const list = teaser ? workItems.slice(0, 5) : workItems;
   const items = list.map((w) => ({ src: w.photo.src, alt: w.photo.alt, title: w.title, category: w.category }));
   return (
-    <section id="work" className={`section ${styles.work}`} aria-labelledby="work-title">
+    <section id="work" className={`section ${styles.work}`} data-tone={teaser ? "royal" : undefined} aria-labelledby="work-title">
       <div className="container">
         <SectionHeading
           eyebrow="Selected work"
@@ -39,7 +39,7 @@ export function Work({ teaser = false }: { teaser?: boolean }) {
                 See all our work <ArrowRight size={17} aria-hidden="true" />
               </Link>
             ) : (
-              <Link href="/contact#order" className="text-link">
+              <Link href="/quote" className="text-link">
                 Start your project <ArrowRight size={17} aria-hidden="true" />
               </Link>
             )

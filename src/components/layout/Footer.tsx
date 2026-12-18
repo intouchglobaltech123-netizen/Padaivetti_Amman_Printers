@@ -4,12 +4,11 @@ import { Logo } from "@/components/brand/Logo";
 import { business, fullAddress, links, navLinks, services } from "@/data/site";
 import styles from "./Footer.module.css";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function Footer(_props: { onHome?: boolean } = {}) {
+export function Footer({ top }: { onHome?: boolean; /** colour of the section above, shown behind the wave */ top?: string } = {}) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} style={top ? ({ "--footer-top": top } as React.CSSProperties) : undefined}>
       <svg className={styles.wave} viewBox="0 0 1280 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 120 C300 20 800 0 1280 60 L1280 120Z" fill="#D6B45C" />
         <path d="M0 120 C300 30 800 12 1280 72 L1280 120Z" fill="#FFFFFF" />
